@@ -186,11 +186,13 @@ Gives an existing name a second, usually public, name. It can open up anything i
 
 ## Segment layout
 
+`.org`, `.pad` and `.align` each take one [expression](/compiler/expressions): the rest of the line up to a comment, spaces included, eg `.pad MAX_ITEMS * 4`. They move everything after them, so the value has to be known where it's used: numbers, and constants defined above the line. A constant defined further down is an error.
+
 ### .org
 
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
-| `address` | number | Address to advance the write position to. |
+| `address` | expression | Address to advance the write position to. |
 
 Moves the segment write position forward to `address`. Errors if the position is already past it.
 
@@ -200,7 +202,7 @@ Moves the segment write position forward to `address`. Errors if the position is
 
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
-| `size` | number | Number of bytes to skip. |
+| `size` | expression | Number of bytes to skip. |
 
 Advances the write position by `size` bytes.
 
@@ -210,7 +212,7 @@ Advances the write position by `size` bytes.
 
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
-| `boundary` | number | Alignment boundary. |
+| `boundary` | expression | Alignment boundary. |
 
 Advances the write position until it is a multiple of `boundary`.
 
