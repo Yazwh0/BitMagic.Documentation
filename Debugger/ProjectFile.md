@@ -80,6 +80,7 @@ Relative paths in a project file are resolved against one of two folders:
 | `windowScale` | float | `1` | Multiplier for the emulator display window. |
 | `windowPosition` | `{ "x": int, "y": int }` | *(last position)* | Screen position of the emulator display window's client area. If not set, the window opens where it was last closed. If the position is off screen, the window is centred on the main monitor. |
 | `muteAudio` | bool | `false` | Don't play audio. Only the output is silenced, emulation is unaffected. |
+| `hotKeys` | bool | `false` | Let the emulator window use the [hot keys](/emulator#nmi-button-and-hot-keys), eg Menu + Left Ctrl + N to press the NMI button. Off by default, so every key goes to the X16. |
 | `basePath` | string | *(workspace folder)* | Base path that other relative paths are resolved against. A relative `basePath` is itself relative to the workspace folder. See [Paths](#paths). |
 | `files` | [file](#files)[] | `[]` | Additional files to compile and debug. |
 
