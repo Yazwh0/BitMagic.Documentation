@@ -68,12 +68,13 @@ To start from scratch, let the extension write a project for you:
 2. Pick a folder for it, an empty one or one you've just made.
 3. The folder opens, in a new window if you already had one open.
 
-It writes two files:
+It writes three files:
 
 | File | What it is |
 | ---- | ---------- |
 | `main.p8` | A small program with a struct, an array, a subroutine and a loop, to try breakpoints, stepping and the *Variables* pane on. |
 | `.vscode/launch.json` | A launch configuration that compiles and debugs `main.p8`. |
+| `.gitignore` | Leaves the `build` folder out of git, as it's all made again on each build. |
 
 Files that are already there are left alone, and you're told which. Open `main.p8`, set a breakpoint and press `F5`.
 
