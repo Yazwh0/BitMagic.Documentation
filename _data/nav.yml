@@ -77,6 +77,14 @@
     - title: Settings
       url: /oscar64/settings
 
+- title: Prog8
+  url: /prog8/
+  children:
+    - title: Debugging
+      url: /prog8/debugging
+    - title: Settings
+      url: /prog8/settings
+
 - title: Emulator
   url: /emulator
   children:
