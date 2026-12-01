@@ -54,7 +54,8 @@ The extension always passes `-target cx16`, `-dumpvars` and `-asmlist` to `prog8
 | Name | Type | Optional | Description |
 | ---- | ---- | -------- | ----------- |
 | `bitMagicX16Prog8.compilerPath` | string | Yes | A `prog8c-*-all.jar`, the folder it's in, or a `prog8c` launcher. If empty: `PROG8C`, a copy the extension downloaded, a `prog8c` launcher or `prog8c-*-all.jar` in a `PATH` folder, or else the extension offers to download Prog8 12.3.5. |
-| `bitMagicX16Prog8.prog8Version` | string | Yes | The Prog8 to build with, downloaded from its GitHub releases the first time it's needed: empty for the version the debugger is tested with (12.3.5), `latest` for the newest release, `latest-beta` for the newest including betas, or a version such as `14.0-BETA4`. *X16 Prog8: Choose Prog8 Version* picks from the list. `compilerPath` wins over it if set. |
+| `bitMagicX16Prog8.prog8Version` | string | Yes | The Prog8 to build with, a dropdown in the Settings page, downloaded from its GitHub releases as soon as it's set: the version the debugger is tested with (12.3.5, the default), the latest release (`latest`), the latest including betas (`latest-beta`), a particular release, or *Other* (`other`). `compilerPath` wins over it if set. |
+| `bitMagicX16Prog8.prog8VersionOther` | string | Yes | The version to build with when `prog8Version` is *Other*, typed in: eg `14.0-BETA5`, a release newer than the extension's list. |
 | `bitMagicX16Prog8.javaPath` | string | Yes | `java`, or a JDK folder, Java 17 or later. If empty: `JAVA_HOME`, the `PATH`, then the usual install folders (Adoptium, Oracle, Microsoft, Zulu, Corretto, Liberica, Semeru), using the first that's new enough. |
 | `bitMagicX16Prog8.tass64Path` | string | Yes | `64tass`, or the folder it's in, 1.58 or later. If empty: `TASS64`, then the `PATH`. |
 | `bitMagicX16Prog8.compilerArgs` | string[] | Yes | `prog8c` arguments for every build, eg `["-srcdirs", "lib"]`. |
@@ -66,7 +67,7 @@ The extension always passes `-target cx16`, `-dumpvars` and `-asmlist` to `prog8
 
 ## Using a different Prog8
 
-The debugger is made and tested with Prog8 12.3.5, and that's what the extension uses unless you say otherwise. It supports 12.3.1 and later, including the 14.0 betas; older versions write the files it reads differently. To use another supported version, run *X16 Prog8: Choose Prog8 Version*: it lists those releases from GitHub, with the betas, the latest and the tested one marked, and downloads the one you pick. Setting `bitMagicX16Prog8.prog8Version` in the Settings page downloads it straight away too, and its description has a link to the same list. `latest` and `latest-beta` follow new releases as they come out (the list is checked twice a day).
+The debugger is made and tested with Prog8 12.3.5, and that's what the extension uses unless you say otherwise. It supports 12.3.1 and later, including the 14.0 betas; older versions write the files it reads differently. To use another supported version, run *X16 Prog8: Choose Prog8 Version*: it lists those releases from GitHub, with the betas, the latest and the tested one marked, and downloads the one you pick. Or open the Settings page and pick it from the *Prog8 Version* dropdown, which lists the supported releases that were out when the extension was made; for a newer one, pick *Other* and type the version into *Prog8 Version Other* just below. Either way it's downloaded straight away. `latest` and `latest-beta` follow new releases as they come out (the list is checked twice a day).
 
 ```json
 {
