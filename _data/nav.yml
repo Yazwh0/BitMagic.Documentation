@@ -85,6 +85,20 @@
     - title: Settings
       url: /prog8/settings
 
+- title: Remote Debugging
+  url: /remote/
+  children:
+    - title: Setting Up
+      url: /remote/setup
+    - title: Debugging New Hardware
+      url: /remote/newhardware
+    - title: Files and Unloading
+      url: /remote/files
+    - title: Command Line
+      url: /remote/commandline
+    - title: How It Works
+      url: /remote/howitworks
+
 - title: Emulator
   url: /emulator
   children:
