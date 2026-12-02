@@ -27,7 +27,7 @@ The X16 dials the PC, rather than the other way round, as that's what the WiFi c
 | Interrupt handler | `$0342` to `$0369` | 40 bytes the vectors point at. It's in low RAM so it's there whatever bank is switched in. |
 | The stub | `$a000` in a bank of high RAM | 63 by default, set with `x16remote.bank`. |
 | Its stack | `$0100` to `$0117` | Only while stopped. The bytes there are saved and put back, so your stack isn't touched. |
-| Vectors | `$0314`, `$0316`, `$0318` | IRQ, BRK and NMI all go to the handler. |
+| Vectors | `$0314`, `$0316`, `$0318` | IRQ, BRK and NMI all go to the handler. Only BRK is essential: IRQ is for Pause, NMI for the NMI button. |
 | WiFi card | `$9fe0` to `$9fe7` | The link to the PC. |
 
 `DEBUG.PRG` itself is only needed to start: once the debugger is running, your program can overwrite it.

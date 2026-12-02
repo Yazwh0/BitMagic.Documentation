@@ -65,7 +65,7 @@ The BitMagic emulator has the [WiFi card](/emulator/wificard) too, so you can tr
 
 - **Your program can't use the WiFi card** while it's being debugged, as that's how it talks to VSCode.
 - **Time doesn't stop.** While the program is stopped, timers, audio and your hardware carry on, and interrupts that come in are lost rather than replayed.
-- **It needs the IRQ, BRK and NMI vectors.** A program that replaces them takes the debugger with it. [How It Works](/remote/howitworks) lists everything it uses.
+- **It needs the BRK vector.** Breakpoints and stepping go through it, so a program that replaces it takes the debugger with it. The IRQ and NMI vectors are only for pausing: replace the IRQ one without chaining on and Pause stops working, replace the NMI one and the NMI button does. [How It Works](/remote/howitworks) lists everything it uses.
 - **Breakpoints can't go in ROM**, and stepping treats a `jsr` into ROM as a single step.
 - **I/O is only read where you say.** The memory view, variables and watches skip `$9f00` to `$9fff`, as reading a register can change it, unless you list a range in `ioAccess`. The WiFi card is always off limits. See [Debugging New Hardware](/remote/newhardware).
 

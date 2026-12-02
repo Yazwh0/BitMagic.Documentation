@@ -20,7 +20,7 @@ Expansion cards sit in the I/O area at `$9f60` to `$9fff` (see the [X16Community
 | Interrupt handler | `$0342` to `$0369` | Always there while debugging. |
 | The debugger | a bank of high RAM, 63 by default | Change it with `x16remote.bank` if your program needs 63. |
 | Its stack | `$0100` to `$0117` | Only while stopped. What was there is put back before your program runs again. |
-| Vectors | `$0314`, `$0316`, `$0318` | IRQ, BRK and NMI. |
+| Vectors | `$0314`, `$0316`, `$0318` | IRQ (for Pause), BRK (breakpoints and stepping) and NMI (the NMI button). |
 
 ## How to let the debugger see your card
 
@@ -114,7 +114,7 @@ A loop waiting for a status bit that never comes is the classic new hardware bug
 - **Pause** (`F6`) stops the program wherever it is, so you can see which loop it's in and what it last read.
 - **The NMI button** stops it even when interrupts are off. If Pause gets no answer after a few seconds, VSCode tells you to use it.
 
-Note: pause works through the IRQ. If your program installs its own handler at `$0314`, chain on to the previous one when you're done (as you should anyway) and pause keeps working. Breakpoints use the BRK vector, so they're not affected either way.
+Note: pause works through the IRQ. If your program installs its own handler at `$0314`, chain on to the previous one when you're done (as you should anyway) and pause keeps working. If it doesn't chain on, Pause can't reach the program, but the NMI button still stops it: it has its own vector, `$0318`, so it doesn't depend on your IRQ handler. Breakpoints use the BRK vector, so they're not affected either way.
 
 ## Things that are different on hardware
 
