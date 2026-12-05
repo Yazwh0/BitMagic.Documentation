@@ -229,7 +229,7 @@ Set `emulatorDirectory` to an X16 emulator checkout and the ROM-bank symbol file
 | `displayCode` | bool | Show generated code. |
 | `displayData` | bool | Show generated data. |
 | `rebuild` | bool | Force a full rebuild. |
-| `binFolder` | string | Folder for the built template assemblies. If omitted, generated files land directly in the project's base path rather than a `bin` subfolder; the scaffolded project sets this to `bin` explicitly. |
+| `binFolder` | string | Folder for the built template assemblies and generated files, relative to the base path. Default `bin`, whether it's left out, empty, or there's no `compileOptions` at all. |
 | `saveGeneratedBmasm` | bool | Write the generated `.bmasm` to the bin folder. Default `true`. |
 | `saveGeneratedTemplate` | bool | Write the generated template C# to the bin folder. Default `false`. |
 | `savePreGeneratedTemplate` | bool | Write the pre-template intermediate to the bin folder. Default `false`. |
