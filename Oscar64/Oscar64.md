@@ -22,6 +22,7 @@ It's a separate extension, *BitMagic X16 Oscar64*, built on the [debugger](/debu
 - **Change a variable** while stopped.
 - **Stop on a `BRK`** at the C line it was on.
 - **See the X16's screen** in a VSCode tab, and type into it.
+- **Hover over a register** (`vera.ctrl`, your own register macro, `0x9f25`) to see its entry in the Programmer's Reference Guide, and press `Ctrl+F1` to open it, with the [X16 Reference](/reference/) installed.
 
 Compiler errors and warnings show in the *Problems* view.
 
@@ -92,6 +93,28 @@ The `launch.json` is the simplest there is:
 ```
 
 You don't need one to debug a C file (`F5` works without), but it's where you add [settings](/oscar64/settings) such as extra compiler arguments.
+
+## Looking up registers
+
+With the [X16 Reference](/reference/) installed, hover over a register in your C and you see its entry in the Programmer's Reference Guide; `Ctrl+F1` opens it beside your code.
+
+```c
+#include <cx16/vera.h>
+#define MY_CTRL (*(volatile char *)0x9f25)
+
+vera.ctrl = 0;          // ctrl in VERA, at $9F25: VERA's CTRL register
+vera.dcborder = 2;      // DC_BORDER, at $9F2C
+MY_CTRL = 1;            // your own register macro: CTRL again
+__asm { jsr $ffd2 }     // the kernal's BSOUT (CHROUT is its other name)
+```
+
+The addresses come from the headers, so there's no need to build first. The extension reads `#define NAME (*(TYPE *)ADDRESS)` macros and the fields of the struct one points at: `vera` is a `VERA` at `$9F20`, so `vera.ctrl` is `$9F25`. It looks in Oscar64's own headers, the ones beside your file, and any `-i=` folders in `bitMagicX16Oscar64.compilerArgs`.
+
+A few things to know:
+
+- Numbers are only looked up when they're I/O (`$9F00` to `$9FFF`) or kernal (`$FE00` to `$FFFF`) addresses, so `0x0400` doesn't get a hover.
+- It only does this in files for the X16: those that include a `cx16/` header, or that a build in the workspace used. Other C you have open, an STM32 project's register macros say, is left alone.
+- It's a hover and `Ctrl+F1` only. *Look Up in the X16 Reference* isn't on the right-click menu for C, as it would be there in every C file.
 
 ## Find out more
 
