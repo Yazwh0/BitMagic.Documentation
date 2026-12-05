@@ -47,6 +47,7 @@ The API never downloads the guide by itself. Until the user has opened the X16 R
 | `hoverMarkdown(entry, options?)` | string | No | Hover-ready Markdown for an entry, ending with a link that opens it in the reader. `{ brief: true }` leaves out the details. |
 | `showLink(target)` | string | No | A `command:` link that opens a target, for your own Markdown. |
 | `show(target, options?)` | `Promise<boolean>` | No | Opens the reader at a target, beside the editor with `{ beside: true }`. |
+| `registerLookupProvider(languageId, provider)` | `Disposable` | Yes | Tells look up what's under the cursor in your language. From version 0.1.3; see [below](#how-to-tell-look-up-whats-under-the-cursor). |
 
 A target is a place in the guide, or something to find in it: `{ name: "CHROUT" }`, `{ address: 0xFFD2 }` or `{ query: "sprites" }`.
 
@@ -65,6 +66,19 @@ To have *Look Up in the X16 Reference* on the right-click menu in your language,
 ```
 
 It's read from your `package.json`, so neither extension has to be running for it.
+
+## How to tell look up what's under the cursor
+
+`Ctrl+F1` guesses the word from the text, but your extension knows your language better: BASIC's `LOAD` isn't the kernal's `LOAD`. Register a provider and look up asks it first:
+
+```ts
+docs.registerLookupProvider?.("x16basic", (document, position) => {
+    const keyword = keywordAt(document, position);   // your own parsing
+    return keyword ? { name: keyword, kind: "basic" } : undefined;
+});
+```
+
+Return any target; `{ address: 0x9F20 }` suits names that don't match the guide's. Return `undefined` where there's nothing, and look up falls back to its guess. The `?.` is because it arrived in version 0.1.3, so your extension still works with older ones.
 
 ## How to add your own docs
 
