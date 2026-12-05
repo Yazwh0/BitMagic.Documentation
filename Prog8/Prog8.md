@@ -21,6 +21,7 @@ It's a separate extension, *BitMagic X16 Prog8*, built on the [debugger](/debugg
 - **Change a variable** while stopped.
 - **Stop on a `BRK`** at the Prog8 line it was on.
 - **See the X16's screen** in a VSCode tab, and type into it.
+- **Hover over a subroutine** (`txt.print`, or your own) for its declaration and the comments that describe it, over a variable for its type, or over a constant for its value, and press `F12` to go to it.
 - **Hover over a register or ROM routine** (`cx16.VERA_CTRL`, `cbm.CHROUT`, or your own) to see its address, and with the [X16 Reference](/reference/) installed press `Ctrl+F1` to open its entry in the Programmer's Reference Guide.
 
 Compiler errors and warnings show in the *Problems* view each time you save.
@@ -69,13 +70,15 @@ To start from scratch, let the extension write a project for you:
 2. Pick a folder for it, an empty one or one you've just made.
 3. The folder opens, in a new window if you already had one open.
 
-It writes three files:
+It writes these files:
 
 | File | What it is |
 | ---- | ---------- |
 | `main.p8` | A small program with a struct, an array, a subroutine and a loop, to try breakpoints, stepping and the *Variables* pane on. |
 | `.vscode/launch.json` | A launch configuration that compiles and debugs `main.p8`. |
+| `.vscode/extensions.json` | Recommends this extension and the [X16 Reference](/reference/), so VSCode offers them when someone opens the project without them. |
 | `.gitignore` | Leaves the `build` folder out of git, as it's all made again on each build. |
+| `cspell.json` and `.vscode/prog8-words.txt` | Prog8's words (`ubyte`, `asmsub`, `kernalsafe`, `textio` and the rest) for [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker), so it doesn't flag them. Add your own words to the list, or let its *Add to dictionary* quick fix do it. |
 
 Files that are already there are left alone, and you're told which. Open `main.p8`, set a breakpoint and press `F5`.
 
@@ -97,6 +100,39 @@ The `launch.json` is the simplest there is:
 
 You don't need one to debug a Prog8 file (`F5` works without), but it's where you add [settings](/prog8/settings) such as extra compiler arguments.
 
+## Help on subroutines, variables and constants
+
+Hover over a call to a subroutine, the library's or your own, and you see its declaration and the comments that describe it:
+
+```prog8
+txt.print("hello")    ; asmsub print(str text @ AY) clobbers(A,Y)
+                      ; print zero terminated string, in PETSCII encoding, from A/Y
+```
+
+The help is the comment on the declaration's line, the comment lines that start the subroutine's body (the library's `; ---- prints a string` style), or failing those the comment lines just above it. So your own subroutines get help the same way:
+
+```prog8
+; Draws the board. Call it after clearing the screen.
+sub draw_board() {
+    ...
+}
+```
+
+About three quarters of the library's routines have a comment like this. The rest still show their declaration, which tells you the parameters and the registers they go in.
+
+Variables and constants work the same way. A variable shows its declaration, so its type; a subroutine's parameter says whose it is; and a constant shows its value, worked out by Prog8, which is handy when it's made from others:
+
+```prog8
+const ubyte boardOffsetX = 14
+const ubyte startXpos = boardOffsetX + 3    ; hover: = 17 ($11)
+uword score                                 ; hover over score anywhere: uword score
+sub move(ubyte direction) { ... }           ; hover over direction: ubyte direction, a parameter of main.move
+```
+
+A variable's value while the program runs is the debugger's job: while you're debugging, its hover shows the value instead.
+
+`F12` (*Go to Definition*, or `Ctrl+click`) on a subroutine, variable, constant, register or ROM routine opens its declaration: your own file, or the library's source. The library's comes from the copy the debugger steps into, written by `prog8c -libdump` the first time it's needed.
+
 ## Looking up registers and ROM routines
 
 Hover over a memory-mapped variable or a ROM routine, the library's or your own, and you see its declaration and where it is:
@@ -114,7 +150,7 @@ vera {
 }
 ```
 
-The extension doesn't read your source to find these; it takes them from what Prog8 writes, with the addresses already worked out. So it knows them once the program has been compiled, which happens in the background when you open a program and [each time you save](/prog8/settings#compiling-when-you-save). A new declaration is there a second or two after you save.
+The extension doesn't parse your source to find these, or the subroutines above; it takes them from what Prog8 writes, with the addresses already worked out and where each one is declared. So it knows them once the program has been compiled, which happens in the background when you open a program and [each time you save](/prog8/settings#compiling-when-you-save). A new declaration is there a second or two after you save.
 
 The banked audio routines (`cx16.audio_init` and the rest) have no entries of their own in the guide, so `Ctrl+F1` on one opens a search, which finds the audio API section.
 
