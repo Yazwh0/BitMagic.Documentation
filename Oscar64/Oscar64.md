@@ -67,12 +67,14 @@ To start from scratch, let the extension write a project for you:
 2. Pick a folder for it, an empty one or one you've just made.
 3. The folder opens, in a new window if you already had one open.
 
-It writes two files:
+It writes these files:
 
 | File | What it is |
 | ---- | ---------- |
 | `main.c` | A small program with a struct array, a function and a loop, to try breakpoints, stepping and the *Variables* pane on. |
 | `.vscode/launch.json` | A launch configuration that compiles and debugs `main.c`. |
+| `.vscode/extensions.json` | Recommends this extension and the [X16 Reference](/reference/), so VSCode offers them when someone opens the project without them. |
+| `cspell.json` and `.vscode/oscar64-words.txt` | Oscar64's and the X16's words (`dcborder`, `__striped`, `VSPRMODE` and the rest) for [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker), so it doesn't flag them. Add your own words to the list, or let its *Add to dictionary* quick fix do it. |
 
 Files that are already there are left alone, and you're told which. Open `main.c`, set a breakpoint and press `F5`.
 
