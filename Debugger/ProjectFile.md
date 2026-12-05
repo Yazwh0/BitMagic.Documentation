@@ -11,6 +11,31 @@ A project file is the easiest way to control a debug session. It is a JSON file;
 
 Property names are `camelCase`. An empty `{}` is valid and boots to the BASIC prompt.
 
+## Editing with the settings page
+
+If you'd rather not edit the JSON by hand, the extension has a settings page for `project.json`, much like VSCode's own settings editor. Every setting is listed with its description and default, grouped by what it's for, so it's also a good way to find out what a project can do.
+
+To open it:
+
+- Click **Open Project Settings** at the top of `project.json`, or the gear in the editor's title bar.
+- Right-click `project.json` in the explorer and choose **Open Project Settings**.
+- Run **BitMagic: Open Project Settings** from the command palette. If the workspace has more than one `project.json`, it asks which.
+- Click **Project Settings** in the BitMagic sidebar.
+
+**Open JSON**, or the `{}` in the title bar, takes you back to the text.
+
+How it works:
+
+- It edits the file itself, so undo, saving and source control work as normal, and you can have the JSON open alongside it.
+- Only settings that differ from their default are written. Set one back to its default, or click its reset button, and it's taken out of the file. A section left empty, such as `compileOptions`, goes too.
+- Comments, formatting and anything the page doesn't know about are kept as they are.
+- Settings that are in the file have a bar down the left. **Only show settings in the file** hides the rest, and the search box filters by name, description or value.
+- File and folder settings have a browse button. The path is written relative to `basePath`, or the workspace folder if that isn't set.
+- Number fields take `$c000`, `0xc000`, `%1010` or decimal.
+- Lists such as `symbols` and `sdCardFiles` show each entry folded to one line; click one to open it.
+
+If the file isn't valid JSON, the page shows the error and won't change anything until it's fixed.
+
 ## Paths
 
 Relative paths in a project file are resolved against one of two folders:
@@ -158,8 +183,8 @@ See [ca65 Projects](/debugger/ca65) for how to build and debug a ca65 program.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `start` | string | Start address of the jump table. |
-| `end` | string | End address of the jump table. |
+| `start` | string | Start address of the jump table, in hex: `"0xfebd"`, `"$febd"` or `"febd"`. |
+| `end` | string | End address of the jump table, in hex. |
 | `type` | string | Only `jumptable` is supported. |
 
 ### About symbol files
@@ -192,7 +217,7 @@ Set `emulatorDirectory` to an X16 emulator checkout and the ROM-bank symbol file
 | ---- | ---- | ----------- |
 | `filename` | string | File to load. |
 | `bank` | int | ROM bank to load it into. |
-| `address` | string \| int | Address within the bank. Default `"0"`. |
+| `address` | string \| int | Address within the bank, eg `49152`. A string is read as an expression. The settings page turns `$c000` or `0xc000` into a number for you. Default `"0"`. |
 
 ## compileOptions
 
