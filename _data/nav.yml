@@ -99,6 +99,16 @@
     - title: How It Works
       url: /remote/howitworks
 
+- title: X16 Reference
+  url: /reference/
+  children:
+    - title: Using It
+      url: /reference/using
+    - title: Settings
+      url: /reference/settings
+    - title: From Other Extensions
+      url: /reference/extensions
+
 - title: Emulator
   url: /emulator
   children:

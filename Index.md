@@ -30,6 +30,7 @@ Install it from the [VSCode marketplace](vscode:extension/yazwh0.bitmagic) or [O
 - [C with Oscar64](/oscar64/): debugging C compiled with Oscar64, with the X16 Oscar64 extension.
 - [Prog8](/prog8/): debugging Prog8 programs, with the X16 Prog8 extension.
 - [Remote Debugging](/remote/): debugging on a real X16 over its WiFi card, including code for hardware the emulator doesn't have, with the X16 Remote extension.
+- [X16 Reference](/reference/): the Commander X16 Programmer's Reference Guide inside VSCode, to read, search and look things up from your code, with the X16 Documentation extension.
 - [The Emulator](/emulator): running the X16 standalone.
 - [MCP Agent](/mcpagent): letting an AI agent drive a debug session, or just compile `.bmasm`, for you.
 
