@@ -60,10 +60,32 @@ The extension always passes `-target cx16`, `-dumpvars` and `-asmlist` to `prog8
 | `bitMagicX16Prog8.tass64Path` | string | Yes | `64tass`, or the folder it's in, 1.58 or later. If empty: `TASS64`, then the `PATH`. |
 | `bitMagicX16Prog8.compilerArgs` | string[] | Yes | `prog8c` arguments for every build, eg `["-srcdirs", "lib"]`. |
 | `bitMagicX16Prog8.optimise` | bool | Yes | Let Prog8 optimise. `false` by default. |
+| `bitMagicX16Prog8.compileOnSave` | bool | Yes | Compile a program in the background when you save one of its files; see [Compiling when you save](#compiling-when-you-save). `true` by default. |
 | `bitMagicX16Prog8.stepIntoLibrary` | bool | Yes | Step into the Prog8 library. `false` by default. |
 | `bitMagicX16Prog8.showRunButtons` | bool | Yes | Show *Debug* and *Run on the X16* in the editor title for Prog8 files. `true` by default. |
 | `bitMagicX16Prog8.openScreen` | bool | Yes | Open the X16 Screen tab when a program starts debugging. `true` by default. |
 | `bitMagicX16Prog8.debugModePath` | string | Yes | A debugger build to use instead of the extension's, for working on the debugger itself. |
+
+## Compiling when you save
+
+When you save a Prog8 file, the extension compiles its program in the background, the same way `F5` would. That's what keeps [hovers and look ups](/prog8/#looking-up-registers-and-rom-routines) up to date, and it puts the compiler's errors and warnings in the *Problems* view without you pressing `F5`.
+
+- It works out which program a file belongs to from earlier builds, so saving a module compiles the programs that import it. A file with a `main` block is compiled itself, and also when you open it if it hasn't been built yet.
+- It uses the same `compilerArgs` and `optimise` as `F5`: the settings, and a `launch.json` configuration for that program if there is one.
+- The output goes in the extension's own storage, not your `build` folder, so it never gets in the way of a debug session that's running.
+- Each compile takes a second or two, most of it Java starting up. If Java, 64tass or Prog8 is missing it quietly does nothing; the check when the folder opens tells you about those.
+
+`F5` uses the work. If nothing has changed since the last build, it doesn't compile at all; if the program was compiled when you saved, it copies that build into the output folder instead of compiling again. *X16 Prog8: Compile Prog8 File* always compiles.
+
+To turn it off:
+
+```json
+{
+    "bitMagicX16Prog8.compileOnSave": false
+}
+```
+
+Hovers then come from your last `F5` build, and `F5` still skips compiling when nothing has changed.
 
 ## Using a different Prog8
 
@@ -87,6 +109,7 @@ Next to `game.prg` in the output folder you'll find what the debugger reads:
 | `game.list` | 64tass, via Prog8 | Only its first lines are used: how 64tass was run. |
 | `game.vice-mon-list` | 64tass, via Prog8 | The labels: where each subroutine and variable is. |
 | `game.p8vars` | the extension | Prog8's `-dumpvars` output, the type of every variable. |
+| `game.p8build.json` | the extension | How it was compiled and from which source files, so `F5` can tell whether it needs to compile again. |
 | `game.lines.list` | the debugger | A listing made with 64tass's `--line-numbers`, which ties each address to its line of the assembly. Made the first time you debug a build. |
 
 So a `.prg` you've built yourself can't be debugged unless it has a `.p8vars`; let the extension build it.

@@ -15,7 +15,7 @@ It's a separate extension, *BitMagic X16 Documentation*. It works on its own, wi
 
 - **Read the guide** in an editor tab, in your theme's colours, with back and forward, links between chapters, an outline of the page and find in page.
 - **Search it** as you type: names (`CHROUT`, `ADDRx_L`, `POKE`), addresses (`$FFD2`) or words (`sprite attributes`).
-- **Look up the word under the cursor** with `Ctrl+F1`, and the entry opens beside your code. It knows kernal and math library routines, BASIC keywords, VERA registers, memory addresses and 65c02 instructions.
+- **Look up the word under the cursor** with `Ctrl+F1`, and the entry opens beside your code. It knows kernal and math library routines, BASIC keywords, VERA registers, memory addresses and 65c02 instructions. With the [X16 BASIC](/basic/) and [X16 Prog8](/prog8/#looking-up-registers-and-rom-routines) extensions it knows what's under the cursor in those languages too: BASIC's `LOAD` rather than the kernal's, and Prog8's `cx16.VERA_CTRL` as VERA's `CTRL` register.
 - **Ask Copilot Chat** with `#x16docs`, and it answers from the guide.
 
 ## Getting started

@@ -21,8 +21,9 @@ It's a separate extension, *BitMagic X16 Prog8*, built on the [debugger](/debugg
 - **Change a variable** while stopped.
 - **Stop on a `BRK`** at the Prog8 line it was on.
 - **See the X16's screen** in a VSCode tab, and type into it.
+- **Hover over a register or ROM routine** (`cx16.VERA_CTRL`, `cbm.CHROUT`, or your own) to see its address, and with the [X16 Reference](/reference/) installed press `Ctrl+F1` to open its entry in the Programmer's Reference Guide.
 
-Compiler errors and warnings show in the *Problems* view.
+Compiler errors and warnings show in the *Problems* view each time you save.
 
 ## Getting started
 
@@ -32,7 +33,7 @@ Prog8 needs Java 17 or later and the [64tass](https://sourceforge.net/projects/t
 2. Open a folder with a `.p8` file.
 3. Press `F5`.
 
-The file is compiled into a `build` folder next to it, loaded into the emulator and run. If the Prog8 compiler isn't installed, the extension offers to download it.
+The file is compiled into a `build` folder next to it, loaded into the emulator and run. If the Prog8 compiler isn't installed, the extension offers to download it. Press `F5` again without changing anything and it starts straight away, without compiling.
 
 Here's something to try it on:
 
@@ -95,6 +96,27 @@ The `launch.json` is the simplest there is:
 ```
 
 You don't need one to debug a Prog8 file (`F5` works without), but it's where you add [settings](/prog8/settings) such as extra compiler arguments.
+
+## Looking up registers and ROM routines
+
+Hover over a memory-mapped variable or a ROM routine, the library's or your own, and you see its declaration and where it is:
+
+```prog8
+cx16.VERA_CTRL = 0    ; &ubyte VERA_CTRL = VERA_BASE + $0005, at $9F25
+cbm.CHROUT('a')       ; extsub $FFD2 = CHROUT(ubyte character @ A), a ROM routine at $FFD2
+```
+
+With the [X16 Reference](/reference/) installed, the hover adds the guide's entry for what's at that address, and `Ctrl+F1` opens it beside your code. `cbm.CHROUT` opens the kernal's `BSOUT` (`CHROUT` is its other name), and `cx16.VERA_CTRL` opens VERA's `CTRL` register. Your own names work too:
+
+```prog8
+vera {
+    &ubyte ctrl = $9F25   ; Ctrl+F1 on vera.ctrl opens VERA's CTRL register
+}
+```
+
+The extension doesn't read your source to find these; it takes them from what Prog8 writes, with the addresses already worked out. So it knows them once the program has been compiled, which happens in the background when you open a program and [each time you save](/prog8/settings#compiling-when-you-save). A new declaration is there a second or two after you save.
+
+The banked audio routines (`cx16.audio_init` and the rest) have no entries of their own in the guide, so `Ctrl+F1` on one opens a search, which finds the audio API section.
 
 ## Find out more
 
