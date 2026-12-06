@@ -14,9 +14,9 @@ This page explains what the [remote debugger](/remote/) does on the X16, so you 
 VSCode  <-- debug protocol -->  the adapter (on the PC)  <-- TCP -->  WiFi card  <-- UART -->  the X16
 ```
 
-- **The extension** starts the adapter and writes SD cards.
+- **The extension** starts the adapter and writes SD cards. While a BitMagic workspace is open it also waits for the X16 itself, as the adapter only runs during a session: it holds the X16's connection, and hands it to the adapter when a session starts. When the session ends it lets the connection go, so the X16 dials straight back in and is held again.
 - **The adapter** does the work on the PC: it builds your project with the BitMagic compiler, waits for the X16 to dial in, and turns VSCode's requests into commands for the X16.
-- **The stub** is about 2KB of 65c02 on the X16 that answers those commands.
+- **The stub** is about 3.5KB of 65c02 on the X16 that answers those commands.
 
 The X16 dials the PC, rather than the other way round, as that's what the WiFi card's modem firmware can do.
 
@@ -24,13 +24,27 @@ The X16 dials the PC, rather than the other way round, as that's what the WiFi c
 
 | What | Where | Description |
 | ---- | ----- | ----------- |
-| Interrupt handler | `$0342` to `$0369` | 40 bytes the vectors point at. It's in low RAM so it's there whatever bank is switched in. |
+| Interrupt handler | `$0342` to `$0358` on R47 and later, `$07E9` to `$07FF` on R46 and earlier | 23 bytes the vectors point at. It's in fixed RAM so it's there whatever bank is switched in. See [where the handler goes](#where-the-handler-goes). |
 | The stub | `$a000` in a bank of high RAM | 63 by default, set with `x16remote.bank`. |
-| Its stack | `$0100` to `$0117` | Only while stopped. The bytes there are saved and put back, so your stack isn't touched. |
+| Its stack | `$0100` to `$0117` | Only while stopped. The bytes there are saved and put back, so your stack isn't touched. The bottom ten bytes hold the code for reading other banks of RAM. |
 | Vectors | `$0314`, `$0316`, `$0318` | IRQ, BRK and NMI all go to the handler. Only BRK is essential: IRQ is for Pause, NMI for the NMI button. |
 | WiFi card | `$9fe0` to `$9fe7` | The link to the PC. |
 
 `DEBUG.PRG` itself is only needed to start: once the debugger is running, your program can overwrite it.
+
+## Where the handler goes
+
+The handler is the only part of the debugger that has to be in fixed RAM, outside the banks. It's entered by the IRQ, BRK and NMI vectors, when your program's RAM bank is in, so it saves that bank and switches to the debugger's. It also holds the `brk` a finished program returns to. Everything else lives in the debugger's bank of high RAM, and the two bits that have to run outside it (getting back to your program, and reading other banks) are written into page 1 when they're needed and gone again afterwards.
+
+Where the 23 bytes go depends on the ROM, and `DEBUG.PRG` says where when it starts (`HANDLER AT $0342, 23 BYTES`):
+
+| ROM | Where | Why |
+| --- | ----- | --- |
+| R47 and later | `$0342` to `$0358` | Free, between the KERNAL's vectors and the screen editor's variables. |
+| R46 and earlier | `$07E9` to `$07FF`, the top of golden RAM | The screen editor keeps a byte per screen row at `$0334` to `$0371`, and `$0200` to `$03FF` has no other room. |
+| Any, with `x16remote.handlerAddress` set | wherever you say | For a program that needs the RAM it would take. Anywhere in fixed RAM from `$0200` to `$9EFF`. |
+
+`DEBUG.PRG` reads the ROM's version from the KERNAL to choose. On R46 and earlier, a handler at `$0342` would sit in the screen editor's row table: rows would look joined, so a carriage return skips a row, and clearing or scrolling the screen would overwrite the handler.
 
 ## How it stops
 
@@ -57,4 +71,6 @@ The 65c02 has no breakpoint or single step hardware, so the debugger uses `brk`:
 
 ## When the connection drops
 
-If the WiFi drops, the stub sees the card's `NO CARRIER` and dials again, with your program still stopped and its breakpoints intact. Stopping a debug session works the same way: the X16 waits, and the next `F5` picks it up where it was.
+If the WiFi drops, the stub sees the card's `NO CARRIER` and dials again, with your program still stopped and its breakpoints intact.
+
+Stopping a debug session is different: the program is ended first, as if it had returned. The debugger puts the stack back as it was before the program started and lets the X16 run into the handler's exit `brk`, so nothing is left part way through and the KERNAL (and so the SD card) is free. What the program changed, in memory or VERA, stays as it left it.

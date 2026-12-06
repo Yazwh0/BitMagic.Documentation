@@ -28,13 +28,15 @@ The emulator is the quickest way to work, so use it while you can. Some things c
 - **Memory and disassembly views**, read from the X16, and hovers that show a label's address and value.
 - **The screen is left alone.** While it's stopped, the debugger doesn't touch VERA, so whatever your program drew is still there.
 - **The SD card**, in an *X16 SD Card* view in VSCode's Explorer, or over FTP from the command line tool. See [Files and Unloading](/remote/files).
+- **Which X16 you're on**: its name on your network (or its address) in the status bar, the call stack and the SD card view. The X16 shows which PC it connected to.
 
 ## Getting started
 
 1. Install *BitMagic X16 Remote* from the VSCode Marketplace, or from Open VSX for VSCodium. It installs the [BitMagic extension](/getting-started) too.
 2. Put the debugger on the X16's SD card with *X16 Remote: Write the Debugger to an SD Card*. See [Setting Up](/remote/setup) for that and the WiFi card.
-3. On the X16, `LOAD "DEBUG.PRG"` and `RUN`. It dials VSCode, and keeps trying until you start debugging.
-4. Open your BitMagic project in VSCode and press `F5`.
+3. Open your BitMagic project in VSCode. While a workspace with `.bmasm` files is open, VSCode waits for the X16 in the background, and the status bar says so.
+4. On the X16, `LOAD "DEBUG.PRG"` and `RUN`. It dials VSCode, and the status bar changes to show the X16 has connected.
+5. Press `F5`. The session uses the connection straight away.
 
 If there's no `launch.json`, `F5` debugs the folder's `project.json`, or the open `.bmasm` file. To make one, add this:
 
@@ -55,18 +57,19 @@ If there's no `launch.json`, `F5` debugs the folder's `project.json`, or the ope
 | `port` | number | true | The port the X16 dials. Defaults to the `x16remote.port` setting, `6464`. |
 | `ioAccess` | string array | true | Parts of the I/O area the debugger may read and write, eg `[ "$9f60-$9f6f" ]`. None by default. See [Debugging New Hardware](/remote/newhardware). |
 
-When you stop debugging, the X16 stops your program and waits. Press `F5` again and it carries on with the next session, with no need to touch the X16. To take the debugger off the X16, see [Files and Unloading](/remote/files).
+When you stop debugging, the program on the X16 is ended, as if it had returned, and the X16 waits for the next session with its SD card free to use. Press `F5` again to run your program afresh, with no need to touch the X16. To take the debugger off the X16, see [Files and Unloading](/remote/files).
 
 ## Trying it without an X16
 
-The BitMagic emulator has the [WiFi card](/emulator/wificard) too, so you can try the whole thing on one machine. Run the stub project from the extension's repository, `x16/stub/project.json`, in the emulator: its `DEBUGHOST.TXT` makes it dial `127.0.0.1:6464`. Then press `F5` on your project in a second VSCode window.
+The BitMagic emulator has the [WiFi card](/emulator/wificard) too, so you can try the whole thing on one machine. Run the stub project from the extension's repository, `x16/stub/project.json`, in the emulator: its `DEBUGHOST.TXT` makes it dial `127.0.0.1:6465`, the port the extension's tests use, so a real X16 on your network can't get in their way. Set `x16remote.port` to `6465` (or change the file to `6464`), then press `F5` on your project in a second VSCode window.
 
 ## What it can't do
 
 - **Your program can't use the WiFi card** while it's being debugged, as that's how it talks to VSCode.
 - **Time doesn't stop.** While the program is stopped, timers, audio and your hardware carry on, and interrupts that come in are lost rather than replayed.
 - **It needs the BRK vector.** Breakpoints and stepping go through it, so a program that replaces it takes the debugger with it. The IRQ and NMI vectors are only for pausing: replace the IRQ one without chaining on and Pause stops working, replace the NMI one and the NMI button does. [How It Works](/remote/howitworks) lists everything it uses.
+- **It needs 23 bytes of fixed RAM** for its interrupt handler: `$0342` to `$0358` on ROM R47 and later, `$07E9` to `$07FF` on R46 and earlier. Your program mustn't use them, or move the handler with `x16remote.handlerAddress`. See [How It Works](/remote/howitworks).
 - **Breakpoints can't go in ROM**, and stepping treats a `jsr` into ROM as a single step.
 - **I/O is only read where you say.** The memory view, variables and watches skip `$9f00` to `$9fff`, as reading a register can change it, unless you list a range in `ioAccess`. The WiFi card is always off limits. See [Debugging New Hardware](/remote/newhardware).
 
-So far it's been tested against the emulator's WiFi card. If something doesn't work on your X16, let me know.
+It's been tested with ROM R46, as shipped on many X16s, and R49. If something doesn't work on your X16, let me know.

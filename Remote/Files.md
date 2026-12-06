@@ -10,15 +10,15 @@ While `DEBUG.PRG` is running, the X16's SD card can be reached from your PC as w
 
 ## When files can be reached
 
-Files go through the X16's own DOS, using the KERNAL. While a program is part way through, the KERNAL's state is the program's, so files are only available when nothing is: just after `DEBUG.PRG` has connected, or after a program has finished. If a debug session ended with the program stopped part way, files come back once it finishes, or after a reset and running `DEBUG.PRG` again.
+Files go through the X16's own DOS, using the KERNAL. While a program is part way through, the KERNAL's state is the program's, so files are only available when nothing is: just after `DEBUG.PRG` has connected, after a program has finished, or after you've stopped debugging (which ends the program). If the connection was lost with a program part way through, files come back once it finishes, or after a reset and running `DEBUG.PRG` again.
 
 ## The SD card in VSCode
 
-Open the *X16 SD Card* view in the Explorer and click *Connect to the X16*, or run *X16 Remote: Open the X16's SD Card*. This starts a session that connects to the X16 and runs nothing. Once `DEBUG.PRG` dials in, the card's folders and files appear.
+Open the *X16 SD Card* view in the Explorer and click *Connect to the X16*, or run *X16 Remote: Open the X16's SD Card*. This starts a session that connects to the X16 and runs nothing. Once `DEBUG.PRG` dials in (or straight away, if VSCode is already holding its connection), the card's folders and files appear. The view's title says which X16 it's on: its name on your network, or its address.
 
 - **Open a file** to see it, edit it and save it back.
 - **Copy files in** by dragging them from the Explorer or Windows onto the view, or with the upload button. Dragging within the view moves files between folders.
-- **Right click** a file to save it to your PC, rename it or delete it, and a folder to make a new one inside it.
+- **Right click** a file to save it to your PC, rename it or delete it, and a folder to make a new one inside it. On ROM R46 and earlier, renaming says it can't: those ROMs can only rename a file in the X16's current folder, by its name alone, so rename it on the X16 instead (`DOS"CD:/FOLDER"` then `DOS"R:NEW.PRG=OLD.PRG"`).
 - **Stop the session** (`Shift+F5`) when you're done.
 
 You can also add this to `launch.json`:

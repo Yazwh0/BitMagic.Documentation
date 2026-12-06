@@ -17,9 +17,9 @@ Expansion cards sit in the I/O area at `$9f60` to `$9fff` (see the [X16Community
 | What | Where | Description |
 | ---- | ----- | ----------- |
 | WiFi card | `$9fe0` to `$9fe7` | How the X16 talks to VSCode. Your card can't use these addresses. |
-| Interrupt handler | `$0342` to `$0369` | Always there while debugging. |
+| Interrupt handler | `$0342` to `$0358` on ROM R47 and later, `$07E9` to `$07FF` on R46 and earlier | 23 bytes, always there while debugging. Move it with `x16remote.handlerAddress` if your program needs that RAM. |
 | The debugger | a bank of high RAM, 63 by default | Change it with `x16remote.bank` if your program needs 63. |
-| Its stack | `$0100` to `$0117` | Only while stopped. What was there is put back before your program runs again. |
+| Its stack | `$0100` to `$0117` | Only while stopped. What was there is put back before your program runs again. Leaving, it also writes 7 bytes just under your stack pointer, which is free space. |
 | Vectors | `$0314`, `$0316`, `$0318` | IRQ (for Pause), BRK (breakpoints and stepping) and NMI (the NMI button). |
 
 ## How to let the debugger see your card

@@ -20,7 +20,7 @@ dotnet tool install -g BitMagic.X16Remote.Tool
 
 | Argument | Description |
 | -------- | ----------- |
-| `deploy [<from>] <to> [--host <address>] [--port 6464] [--bank 63]` | Writes `DEBUG.PRG`, `DBGSTUB.BIN`, `DBGTRAMP.BIN` and `DEBUGHOST.TXT` to `<to>`, the SD card or a folder. `<from>` defaults to the copy that comes with the tool. Without `--host`, the X16 dials this PC's name if your network's DNS knows it, with its address as the fallback, else just the address. |
+| `deploy [<from>] <to> [--host <address>] [--port 6464] [--bank 63] [--handler <address>]` | Writes `DEBUG.PRG`, `DBGSTUB.BIN`, `DBGTRAMP.BIN` and `DEBUGHOST.TXT` to `<to>`, the SD card or a folder. `<from>` defaults to the copy that comes with the tool. Without `--host`, the X16 dials this PC's name if your network's DNS knows it, with its address as the fallback, else just the address. `--handler $1000` puts the debugger's 23 byte interrupt handler there instead of where it chooses ([How It Works](/remote/howitworks#where-the-handler-goes)). |
 | `hostfile <to> [--host <address>] [--port 6464]` | Writes only `DEBUGHOST.TXT`, to point a card that already has the debugger at this PC (worked out the same way) or at `--host`. |
 | `build <project.json or .bmasm> [<to>]` | Builds a BitMagic project and writes every file it makes to `<to>`, or the project's `outputFolder`. |
 | `[--port 6464] [--script <file>] [--io <range>]...` | Waits for the X16 to dial in, then takes debugger commands, typed or from a file. Each `--io` (eg `--io $9f60-$9f6f`) lets `m` and `w` read and write that part of the I/O area, never the WiFi card. |
