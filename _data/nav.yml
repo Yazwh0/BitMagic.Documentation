@@ -55,6 +55,16 @@
     - title: ca65 Projects
       url: /debugger/ca65
 
+- title: Emulator
+  url: /emulator
+  children:
+    - title: ROM
+      url: /emulator/rom
+    - title: SD Card
+      url: /emulator/sdcard
+    - title: WiFi Card
+      url: /emulator/wificard
+
 - title: BASIC
   url: /basic/
   children:
@@ -124,16 +134,6 @@
       url: /reference/settings
     - title: From Other Extensions
       url: /reference/extensions
-
-- title: Emulator
-  url: /emulator
-  children:
-    - title: ROM
-      url: /emulator/rom
-    - title: SD Card
-      url: /emulator/sdcard
-    - title: WiFi Card
-      url: /emulator/wificard
 
 - title: MCP Agent
   url: /mcpagent
