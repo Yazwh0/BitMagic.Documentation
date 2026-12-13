@@ -112,6 +112,8 @@
   children:
     - title: Installing a VERA Image
       url: /veraimages/installing
+    - title: How the Image Selector Works
+      url: /veraimages/selector
 
 - title: X16 Reference
   url: /reference/

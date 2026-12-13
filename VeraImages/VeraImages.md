@@ -61,7 +61,7 @@ Each one is tested in simulation with [VERA Testing](/veratest/).
 
 ## The image selector
 
-Writing CTRL (`$9F25`) with bit 7 set reloads VERA from the image in bits 1 and 0: `$80` to `$83` for images 0 to 3. Afterwards VERA is as it is at power on, so the screen needs setting up again: see [switching between images](/veraimages/installing#switching-between-images).
+Writing CTRL (`$9F25`) with bit 7 set reloads VERA from the image in bits 1 and 0: `$80` to `$83` for images 0 to 3. Afterwards VERA is as it is at power on, so the screen needs setting up again: see [switching between images](/veraimages/installing#switching-between-images). [How the Image Selector Works](/veraimages/selector) has the details.
 
 ## A note on timing
 
