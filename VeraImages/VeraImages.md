@@ -1,0 +1,66 @@
+---
+layout: page
+title: VERA Images
+permalink: /veraimages/
+description: VERA images for the Commander X16, the official releases and builds with the image selector and the latest fixes, plus VERAFLASH.PRG to install them.
+---
+# VERA Images
+
+VERA is the X16's video chip, an FPGA that loads its design (its *image*, or bitstream) from a flash chip when the X16 starts. You can replace that image from the X16 itself, to update VERA or to try a newer one.
+
+Two kinds of image are here as well as the official releases:
+
+- **With the image selector:** VERA can hold up to four images in its flash and switch between them without a reset. Keep one you trust as the one the X16 starts with, and switch to the others to try them. Reset always comes back.
+- **With the fixes:** 48.0.1 with three fixes that aren't in a release yet (see [below](#the-fixes)).
+
+To install any of them, see [Installing a VERA Image](/veraimages/installing).
+
+## The images
+
+| Version | Based on | Image selector | Fixes | Download |
+| ------- | -------- | :------------: | :---: | -------- |
+| 0.3.2 | The official v0.3.2, as fitted to X16s | | | [Official release](https://github.com/X16Community/vera-module/releases/tag/v0.3.2) (`VERA_FX_V0.3.2.BIN`) |
+| 0.3.201 | 0.3.2 | Yes | | [VERA_0.3.201.zip](/VeraImages/files/VERA_0.3.201.zip) |
+| 48.0.1 | The official v48.0.1, the latest release | | | [Official release](https://github.com/X16Community/vera-module/releases/tag/v48.0.1) (`VERA_48.0.1.BIN`) |
+| 48.0.101 | 48.0.1 | Yes | | [VERA_48.0.101.zip](/VeraImages/files/VERA_48.0.101.zip) |
+| 48.0.110 | 48.0.1 | | Yes | [VERA_48.0.110.zip](/VeraImages/files/VERA_48.0.110.zip) |
+| 48.0.111 | 48.0.1 | Yes | Yes | [VERA_48.0.111.zip](/VeraImages/files/VERA_48.0.111.zip) |
+
+Our builds keep the official version and add two digits to the build number: `01` for the image selector, `10` for the fixes and `11` for both. `HELP` in BASIC shows which VERA is running.
+
+All four of our builds have been run on an X16 with the test programs below, and behaved as expected: the fixes builds pass every test, and the others show the bugs the fixes are for.
+
+**Which one?** For the latest VERA with everything, and the option to switch, 48.0.111. To keep the VERA your X16 came with but be able to try others, 0.3.201.
+
+## The tools
+
+[VERA_TOOLS.zip](/VeraImages/files/VERA_TOOLS.zip) has the programs to install and test the images. Copy them to the X16's SD card.
+
+| Program | Description |
+| ------- | ----------- |
+| `VERAFLASH.PRG` | Backs up VERA's flash, writes images, installs the boot table for switching, and switches. See [Installing a VERA Image](/veraimages/installing). |
+| `VERABUS.PRG` | Writes and reads back VRAM through both data ports and checks the address registers. 0 errors on any good VERA. |
+| `VERA816.PRG` | 65C816 only: 16-bit reads and writes to VERA's registers. 0 errors needs the back to back fix. |
+| `VERASOAK.PRG` | `VERABUS`'s tests over and over, until a key is pressed, with running totals. |
+| `FXLINE.PRG` | Draws 16 lines with FX line draw in 4-bit mode. Needs the 4bpp line fix for them all to be straight. |
+| `PALETTE.PRG` | Two 1bpp bitmap layers with palette offsets. Needs the palette offset fix for them to be dark red and teal rather than white. |
+
+`FXLINE` and `PALETTE` wait for a key, then print VERA's version and what you should have seen.
+
+## The fixes
+
+| Fix | Description | Pull request |
+| --- | ----------- | ------------ |
+| 4bpp FX line draw | Steep lines drawn with FX line draw in 4-bit mode came out vertical, or stepped two pixels at a time. | [#39](https://github.com/X16Community/vera-module/pull/39) |
+| 1bpp palette offset | 1bpp bitmap layers ignored the palette offset, and were always colour 1. | [#40](https://github.com/X16Community/vera-module/pull/40) |
+| 65C816 back to back accesses | 16-bit loads and stores from a 65C816 read or wrote the wrong register for the second byte. | [#41](https://github.com/X16Community/vera-module/pull/41) |
+
+Each one is tested in simulation with [VERA Testing](/veratest/).
+
+## The image selector
+
+Writing CTRL (`$9F25`) with bit 7 set reloads VERA from the image in bits 1 and 0: `$80` to `$83` for images 0 to 3. Afterwards VERA is as it is at power on, so the screen needs setting up again: see [switching between images](/veraimages/installing#switching-between-images).
+
+## A note on timing
+
+How VERA picks up the CPU's bus isn't covered by its timing constraints, so it varies from build to build of the same design. One build of 48.0.101 corrupted writes from a 65C816 while working on a 65C02. Every build here has had its bus timing checked as placed, with at least 4 ns of margin holding the written data, and was then run on hardware.

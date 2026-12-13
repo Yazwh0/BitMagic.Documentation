@@ -107,6 +107,12 @@
     - title: Building and Testing on Hardware
       url: /veratest/hardware
 
+- title: VERA Images
+  url: /veraimages/
+  children:
+    - title: Installing a VERA Image
+      url: /veraimages/installing
+
 - title: X16 Reference
   url: /reference/
   children:
