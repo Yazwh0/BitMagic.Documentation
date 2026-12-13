@@ -26,6 +26,8 @@ To install any of them, see [Installing a VERA Image](/veraimages/installing).
 | 48.0.110 | 48.0.1 | | Yes | [VERA_48.0.110.zip](/VeraImages/files/VERA_48.0.110.zip) |
 | 48.0.111 | 48.0.1 | Yes | Yes | [VERA_48.0.111.zip](/VeraImages/files/VERA_48.0.111.zip) |
 
+The source for each of our builds is a branch of [Yazwh0/vera-module](https://github.com/Yazwh0/vera-module): [0.3.201](https://github.com/Yazwh0/vera-module/tree/v0.3.2-selector), [48.0.101](https://github.com/Yazwh0/vera-module/tree/boot-image-select-101), [48.0.110](https://github.com/Yazwh0/vera-module/tree/fixes-110) and [48.0.111](https://github.com/Yazwh0/vera-module/tree/fixes-selector-111).
+
 Our builds keep the official version and add two digits to the build number: `01` for the image selector, `10` for the fixes and `11` for both. `HELP` in BASIC shows which VERA is running.
 
 All four of our builds have been run on an X16 with the test programs below, and behaved as expected: the fixes builds pass every test, and the others show the bugs the fixes are for.
@@ -34,7 +36,7 @@ All four of our builds have been run on an X16 with the test programs below, and
 
 ## The tools
 
-[VERA_TOOLS.zip](/VeraImages/files/VERA_TOOLS.zip) has the programs to install and test the images. Copy them to the X16's SD card.
+[VERATOOLS.zip](/VeraImages/files/VERATOOLS.zip) has the programs to install and test the images. Copy them to the X16's SD card.
 
 | Program | Description |
 | ------- | ----------- |

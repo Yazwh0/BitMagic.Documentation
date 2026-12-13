@@ -15,7 +15,7 @@ Writing VERA's flash can leave VERA unable to start if it goes wrong at the wron
 
 ## What you need
 
-- `VERAFLASH.PRG` (in VERA_TOOLS.zip) and the VERA images you want, from the [VERA images](/veraimages/) page, on your X16's SD card.
+- `VERAFLASH.PRG` (in [VERATOOLS.zip](/VeraImages/files/VERATOOLS.zip)) and the VERA images you want, from the [VERA images](/veraimages/) page, on your X16's SD card.
 - A jumper for VERA's **JP1**. With JP1 closed, VERA's SPI goes to its flash chip instead of the SD card. That's how the flash is written, and why the SD card can't be used while it's closed. The tool asks you to close and open it.
 
 ## How the flash is laid out
