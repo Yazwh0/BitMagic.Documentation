@@ -60,3 +60,22 @@ q
 ```
 
 Keep each `vm` read to 512 bytes or less over WiFi.
+
+## Switching between bitstreams
+
+VERA's flash can hold four bitstreams. With a VERA that supports it ([boot-image-select](https://github.com/Yazwh0/vera-module/tree/boot-image-select)), writing `$80` to `$83` to CTRL (`$9f25`) reloads VERA from image 0 to 3, and reset always comes back to image 0. That means a test build can be tried on the X16 without touching the VERA it starts with.
+
+`hardware/veraflash` is a BitMagic program that writes the flash from the X16, through VERA's SPI registers with JP1 closed:
+
+| Key | Description |
+| --- | ----------- |
+| `S` | What's in the flash. |
+| `B` | Back up `$000000` to `$01ffff`, the VERA it ships with, to `VERABAK.BIN`. |
+| `I` | Install, once: `VERA0.BIN` as image 0 at `$020000`, then the header at `$000000`. |
+| `1`, `2`, `3` | Write `VERA1.BIN` to `VERA3.BIN` to images 1 to 3. |
+| `R` | Restart VERA from an image. |
+
+Every erase and write goes through one check that refuses anything outside what that job may change, and everything written is read back. Install is the step that matters: between erasing the first 4K and writing the header VERA wouldn't start, so don't reset until it says it's done.
+
+The [emulator has VERA's flash](/debugger/projectfile#veras-flash) too, so you can try all of this there first.
+

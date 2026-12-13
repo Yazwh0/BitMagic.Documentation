@@ -96,6 +96,9 @@ Relative paths in a project file are resolved against one of two folders:
 | `wifi` | bool | `false` | Enable the [WiFi card](/emulator/wificard) at `$9fe0`. |
 | `rtc` | string | `"host"` | What the RTC starts at: `"host"` (the host's local date and time), `"stopped"` (stopped at 2000-01-01, as the chip is at power on) or a date and time, eg `"2026-01-01T12:00:00"`. The clock then runs with the emulated CPU, so it stops while the debugger is paused. Setting the time from the X16 never changes the host's. |
 | `fxFixed` | bool | `false` | Make VERA FX behave like the official emulator where it differs from the hardware. Off matches the hardware. See [FX fixed mode](#fx-fixed-mode). |
+| `veraFlash` | string | `""` | VERA's SPI flash (2MB, which holds its bitstreams) at the start, from a file. It's only read. Without it the flash starts erased. See [VERA's flash](#veras-flash). |
+| `veraFlashOutput` | string | `""` | Where to save all of VERA's flash when the session ends. |
+| `veraJp1` | bool | `false` | Start with VERA's JP1 jumper closed, which sends VERA's SPI chip select to its flash rather than the SD card. |
 | `debugMode` | [DebugMode](/basic/projectfile#debugging-basic-without-the-extension) | `null` | Debug something other than the 6502 code with a plug-in, eg BASIC or C. See [BASIC Project Files](/basic/projectfile#debugging-basic-without-the-extension) and [Oscar64 Settings](/oscar64/settings#using-it-without-the-extension). |
 | `romSource` | [RomSource](#romsource)[] | `[]` | Files to load into ROM banks. |
 | `compileOptions` | [CompileOptions](#compileoptions) | `null` | Compilation options. |
@@ -122,6 +125,27 @@ The emulator's VERA FX follows the VERA Verilog ([`addr_data.v`](https://github.
 A program that relies on `fxFixed` won't behave the same on a real X16, so leave it off to see what the hardware does.
 
 The [FX Line Draw 4bpp](/examples/fx-line-draw-4bpp) example draws a line in each direction to compare the two line draw behaviours.
+
+## VERA's flash
+
+VERA loads its bitstream from a 2MB SPI flash chip, a W25Q16. On the X16 it's reached through VERA's SPI registers (`$9f3e` and `$9f3f`) with VERA's JP1 jumper closed, which is how VERA is updated from the X16. With JP1 open, as normal, the same registers reach the SD card.
+
+The emulator has the flash too, so a program that writes it can be tried safely:
+
+- `veraFlash` is the starting contents. The file is never written, so it can be a backup of a real VERA's flash.
+- `veraFlashOutput` is where the contents are saved when the session ends, to compare or to start the next session from.
+- JP1 starts as `veraJp1` says. Change it while running with *JP1 Closed* in the *VERA* scope of the Variables view, or the MCP's `set_vera_jp1`. The *Flash* entry next to it shows the contents, as does the memory space `veraflash`.
+
+```json
+{
+    "veraFlash": "flash/vera-backup.bin",
+    "veraFlashOutput": "flash/vera-after.bin"
+}
+```
+
+The flash answers the commands flash tools use: read ID (`$9f`), unique ID (`$4b`), status (`$05`), write enable and disable (`$06`, `$04`), read (`$03`), fast read (`$0b`), page program (`$02`), and 4K and 64K erase (`$20`, `$d8`). It's never busy. As on the chip, programming only clears bits and wraps within its 256 byte page, and an erase or program needs a write enable first.
+
+The emulator doesn't reload VERA from the flash: what's written there doesn't change how VERA behaves.
 
 ## files
 
