@@ -99,6 +99,14 @@
     - title: How It Works
       url: /remote/howitworks
 
+- title: VERA Testing
+  url: /veratest/
+  children:
+    - title: Writing Tests
+      url: /veratest/writingtests
+    - title: Building and Testing on Hardware
+      url: /veratest/hardware
+
 - title: X16 Reference
   url: /reference/
   children:
