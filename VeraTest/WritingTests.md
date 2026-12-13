@@ -12,32 +12,12 @@ A test is a folder in `tests/` with a BitMagic project in it. This page shows ho
 
 The program has two `stp`s. Before the first, set VERA up; between the two, do what's being tested.
 
-```bmasm
-import BM="bm.bmasm";
-
-BM.X16Header();
-
-    sei                 ; keep the kernal's interrupt handler away from VERA
-
-    lda #$40            ; 2x scale, 320x240
-    sta $9F2A
-    sta $9F2B
-    ; ... the rest of the set up
-
-    stp                 ; VERA's state here is where the simulation starts
-
-    lda #$01            ; what's being tested
-    sta $9F38
-    ; ...
-
-    stp                 ; the emulator's screen here is what VERA has to match
-    rts
-```
+{% include generated/veratest-program.html %}
 
 The reads and writes between the two `stp`s are worked out from the emulator's instruction history, so there are a few rules:
 
-- **Keep to simple loads and stores** for VERA's registers: `lda $9F23`, `sta $9F23`, `sta $9F20,x` and the like. Indirect addressing can't be followed.
-- **No read-modify-write instructions** on VERA's registers (`inc $9F23` and so on).
+- **Keep to simple loads and stores** for VERA's registers: `lda $9f23`, `sta $9f23`, `sta $9f20,x` and the like. Indirect addressing can't be followed.
+- **No read-modify-write instructions** on VERA's registers (`inc $9f23` and so on).
 - **Keep interrupts off** with `sei`.
 
 Reads into A, X or Y are checked against what the emulator read.
@@ -80,6 +60,7 @@ frame frame.ppm    # draw a frame (a test.txt ends with this)
 | `skew <ns>` | Move the CPU's clock against VERA's, to try every phase between the two. |
 | `mark` / `at <n>` | Count CPU cycles from the mark, and wait until cycle `n`. |
 | `vsync` | Wait for vsync. |
+| `signal <name> <value>` | Check a register inside VERA, by its name in `top.v`, such as `signal fpga_boot_image_r 2`. |
 | `frame <file>` | Wait for the next whole frame, and save it. |
 
 `sim/bench/bus.sh <snapshot> <script>` runs a script on its own, starting from a BitMagic snapshot saved from the [debugger](/debugger/) or by X16E.

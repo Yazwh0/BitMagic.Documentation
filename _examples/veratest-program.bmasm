@@ -1,0 +1,19 @@
+import BM="bm.bmasm";
+
+BM.X16Header();
+
+    sei             ; keep the kernal's interrupt handler away from VERA
+
+    lda #$40        ; 2x scale, 320x240
+    sta $9f2a
+    sta $9f2b
+    ; ... the rest of the set up
+
+    stp             ; VERA's state here is where the simulation starts
+
+    lda #$01        ; what's being tested
+    sta $9f38
+    ; ...
+
+    stp             ; the emulator's screen here is what VERA has to match
+    rts

@@ -1,0 +1,19 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">import</span><span style="color:#EAEAEA"> BM=</span><span style="color:#E6DB74">"bm.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">BM.X16Header()</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    sei</span><span style="color:#8F8F8F;font-style:italic">             ; keep the kernal's interrupt handler away from VERA</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$40</span><span style="color:#8F8F8F;font-style:italic">        ; 2x scale, 320x240</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f2a</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f2b</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; ... the rest of the set up</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    stp</span><span style="color:#8F8F8F;font-style:italic">             ; VERA's state here is where the simulation starts</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$01</span><span style="color:#8F8F8F;font-style:italic">        ; what's being tested</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f38</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    stp</span><span style="color:#8F8F8F;font-style:italic">             ; the emulator's screen here is what VERA has to match</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span></code></pre>
