@@ -57,7 +57,7 @@ KNOWN  fx_line_4bpp: steep 4bpp lines from FX line draw go straight down, or two
 | `KNOWN` | It fails, but the test is for a bug VERA is known to have. |
 | `FIXED` | A test for a known bug passes, so the VERA being tested fixes it. |
 
-Each test's folder gets `frame.png` (what VERA drew), `reference.png` (the emulator) and `diff.png`, with matching pixels dimmed and differences in magenta.
+Each test's folder gets `frame.png` (what VERA drew), `reference.png` (the emulator) and `diff.png`, with matching pixels dimmed. Differences are red where only VERA drew something, green where only the emulator did, and yellow where both did but in different colours.
 
 ## Testing a change to VERA
 
@@ -73,6 +73,6 @@ Or change the Verilog in `vera` directly: the simulation is rebuilt whenever any
 
 ## Example
 
-The 4bpp line draw test, run on VERA as released. It draws 16 lines with FX line draw in 4-bit mode, in every direction. The shallow ones are right (dimmed, as they match), but the steep ones (magenta) don't match the emulator: going right they come out vertical, and going left they move two pixels at a time.
+The 4bpp line draw test, run on VERA as released. It draws 16 lines with FX line draw in 4-bit mode, in every direction. The shallow ones are right (dimmed, as they match), but the steep ones don't match the emulator. VERA's (red) come out vertical going right, and move two pixels at a time going left, where the emulator's (green) are the right diagonals.
 
 ![The 4bpp line test's diff on VERA as released](/Images/VeraTestDiff.png)
