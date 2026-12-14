@@ -54,6 +54,7 @@ The extension always passes `-tm=x16 -g -n` to Oscar64, and `-O0` unless your ar
 | `bitMagicX16Oscar64.compilerArgs` | string[] | Yes | Oscar64 arguments for every build, eg `["-i=include"]`. |
 | `bitMagicX16Oscar64.showRunButtons` | bool | Yes | Show *Debug* and *Run on the X16* in the editor title for C files. `true` by default. |
 | `bitMagicX16Oscar64.openScreen` | bool | Yes | Open the X16 Screen tab when a program starts debugging. `true` by default. |
+| `bitMagicX16Oscar64.screenScale` | string | Yes | How big the X16 Screen tab draws the display: `fit` makes it as big as the tab (the default), and `1`, `2` or `3` give a fixed 1, 2 or 3 times its 640x480, scrolling if the tab is smaller. The Scale dropdown in the tab's toolbar sets it too. |
 | `bitMagicX16Oscar64.debugModePath` | string | Yes | A debugger build to use instead of the extension's, for working on the debugger itself. |
 
 ## Debugging a .prg from your own build

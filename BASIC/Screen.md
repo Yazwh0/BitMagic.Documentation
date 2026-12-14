@@ -23,9 +23,21 @@ Across the top of the tab:
 - a light that's green while the program is *Running*, amber when it's *Paused* in the debugger, and grey when nothing is being debugged;
 - *Re-run*, which runs your program again from the start without restarting the emulator (see [Debugging](/basic/debugging#running-it-again));
 - *Open as BASIC*, which opens the program in the emulator's memory in a new editor;
-- *Save as PRG*, which saves it as a `.prg`.
+- *Save as PRG*, which saves it as a `.prg`;
+- *Scale*, for the size of the screen (see below).
 
 The buttons work on the program as BASIC has it now, including lines typed at `READY`. See [Saving and Opening PRGs](/basic/prg).
+
+### The screen size
+
+*Scale* in the toolbar sets how big the screen is drawn:
+
+| Scale | Size |
+| ----- | ---- |
+| *Fit* | As big as the tab, keeping the X16's shape. Make the tab bigger and the screen grows. This is the default. |
+| *1×*, *2×*, *3×* | A fixed 1, 2 or 3 times the X16's 640x480, so every X16 pixel is the same size. If the tab is smaller, it scrolls. |
+
+The choice is remembered, as the `bitMagicX16Basic.screenScale` setting (see [Settings](/basic/settings)).
 
 ### Typing
 

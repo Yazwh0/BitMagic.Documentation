@@ -46,6 +46,7 @@ To keep a configuration, add one to `.vscode/launch.json`:
 | Name | Type | Optional | Description |
 | ---- | ---- | -------- | ----------- |
 | `bitMagicX16Basic.openScreen` | bool | Yes | Open the [X16 Screen](/basic/screen) tab when debugging starts. `true` by default. |
+| `bitMagicX16Basic.screenScale` | string | Yes | How big the [X16 Screen](/basic/screen#the-screen-size) tab draws the display: `fit` makes it as big as the tab (the default), and `1`, `2` or `3` give a fixed 1, 2 or 3 times its 640x480. The Scale dropdown in the tab's toolbar sets it too. |
 | `bitMagicX16Basic.charset` | string | Yes | `upper` (the default) or `mixed`: the character set used when [saving or opening a PRG](/basic/prg). |
 | `bitMagicX16Basic.debugModePath` | string | Yes | Use this `BitMagic.X16Basic.Debugger.dll` instead of the one that comes with the extension. Only for working on the debugger itself. |
 
