@@ -7,7 +7,7 @@ import BM="bm.bmasm";
 // the program just copies it into VRAM at $10000 and turns the copper on. The list sets palette entry 6 (BASIC's
 // blue background) a different colour on every line.
 
-// ---- The copper's instructions: each writes one 32-bit word, low byte first --------------------------------------
+// The copper's instructions: each writes one 32-bit word, low byte first
 
 void Word(uint w)
 {
@@ -41,7 +41,7 @@ void End() => Word(5u << 29);
 // IRQ: raise the line interrupt
 void Irq() => Word(6u << 29);
 
-// ---- The sky -------------------------------------------------------------------------------------------------------
+// The sky
 
 // the sky's colour on each line, 12-bit $0RGB: deep blue at the top, through blue to a pale glow at the bottom,
 // dithered a line at a time to hide the steps between colours
@@ -60,16 +60,10 @@ int Sky(int line)
 
 const int PALETTE_6 = 0x1fa0c;
 
-// ---- The program ---------------------------------------------------------------------------------------------------
+// The program
 
 BM.X16Header();
     jmp main
-
-.const ADDR_L $9f20
-.const ADDR_M $9f21
-.const ADDR_H $9f22
-.const DATA0 $9f23
-.const CTRL $9f25
 
 .segment ZP $22 $23
     .padvar ushort src
@@ -86,11 +80,11 @@ BM.X16Header();
     stz $9f29               ; copper off
     stz CTRL
     lda #$0c                ; palette entry 6 back to BASIC's blue, $00A
-    sta ADDR_L
+    sta ADDRx_L
     lda #$fa
-    sta ADDR_M
+    sta ADDRx_M
     lda #$11                ; increment 1, bank 1
-    sta ADDR_H
+    sta ADDRx_H
     lda #$0a
     sta DATA0
     stz DATA0
@@ -101,10 +95,10 @@ BM.X16Header();
     sei                     ; so the KERNAL's interrupt doesn't move ADDR0 while we write
 
     ; copy the list to VRAM $10000, through DATA0
-    stz ADDR_L
-    stz ADDR_M
+    stz ADDRx_L
+    stz ADDRx_M
     lda #$11                ; increment 1, bank 1
-    sta ADDR_H
+    sta ADDRx_H
     lda #<copper_list
     sta src
     lda #>copper_list
@@ -136,7 +130,7 @@ BM.X16Header();
     rts
 .endproc
 
-// ---- The copper list -----------------------------------------------------------------------------------------------
+// The copper list
 
 .copper_list:
 // line 0's colour, set in vertical blank so it's there from the top

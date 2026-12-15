@@ -7,7 +7,7 @@
 <span class="line"><span style="color:#8F8F8F;font-style:italic">// the program just copies it into VRAM at $10000 and turns the copper on. The list sets palette entry 6 (BASIC's</span></span>
 <span class="line"><span style="color:#8F8F8F;font-style:italic">// blue background) a different colour on every line.</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8F8F8F;font-style:italic">// ---- The copper's instructions: each writes one 32-bit word, low byte first --------------------------------------</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// The copper's instructions: each writes one 32-bit word, low byte first</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#B5E853">void</span><span style="color:#EAEAEA"> Word(</span><span style="color:#B5E853">uint</span><span style="color:#EAEAEA"> w)</span></span>
 <span class="line"><span style="color:#EAEAEA">{</span></span>
@@ -41,7 +41,7 @@
 <span class="line"><span style="color:#8F8F8F;font-style:italic">// IRQ: raise the line interrupt</span></span>
 <span class="line"><span style="color:#B5E853">void</span><span style="color:#EAEAEA"> Irq() </span><span style="color:#B5E853">=></span><span style="color:#EAEAEA"> Word(</span><span style="color:#FF79C6">6u</span><span style="color:#B5E853"> &#x3C;&#x3C;</span><span style="color:#FF79C6"> 29</span><span style="color:#EAEAEA">)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8F8F8F;font-style:italic">// ---- The sky -------------------------------------------------------------------------------------------------------</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// The sky</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#8F8F8F;font-style:italic">// the sky's colour on each line, 12-bit $0RGB: deep blue at the top, through blue to a pale glow at the bottom,</span></span>
 <span class="line"><span style="color:#8F8F8F;font-style:italic">// dithered a line at a time to hide the steps between colours</span></span>
@@ -60,16 +60,10 @@
 <span class="line"></span>
 <span class="line"><span style="color:#B5E853">const</span><span style="color:#B5E853"> int</span><span style="color:#EAEAEA"> PALETTE_6 </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> 0x1fa0c</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8F8F8F;font-style:italic">// ---- The program ---------------------------------------------------------------------------------------------------</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// The program</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#EAEAEA">BM.X16Header()</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
 <span class="line"><span style="color:#B5E853">    jmp</span><span style="color:#EAEAEA"> main</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> ADDR_L </span><span style="color:#FF79C6">$9f20</span></span>
-<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> ADDR_M </span><span style="color:#FF79C6">$9f21</span></span>
-<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> ADDR_H </span><span style="color:#FF79C6">$9f22</span></span>
-<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> DATA0 </span><span style="color:#FF79C6">$9f23</span></span>
-<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> CTRL </span><span style="color:#FF79C6">$9f25</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> ZP </span><span style="color:#FF79C6">$22</span><span style="color:#FF79C6"> $23</span></span>
 <span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> src</span></span>
@@ -86,11 +80,11 @@
 <span class="line"><span style="color:#B5E853">    stz</span><span style="color:#FF79C6"> $9f29</span><span style="color:#8F8F8F;font-style:italic">               ; copper off</span></span>
 <span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> CTRL</span></span>
 <span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$0c</span><span style="color:#8F8F8F;font-style:italic">                ; palette entry 6 back to BASIC's blue, $00A</span></span>
-<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_L</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_L</span></span>
 <span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$fa</span></span>
-<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_M</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_M</span></span>
 <span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$11</span><span style="color:#8F8F8F;font-style:italic">                ; increment 1, bank 1</span></span>
-<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_H</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_H</span></span>
 <span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$0a</span></span>
 <span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
 <span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> DATA0</span></span>
@@ -101,10 +95,10 @@
 <span class="line"><span style="color:#B5E853">    sei</span><span style="color:#8F8F8F;font-style:italic">                     ; so the KERNAL's interrupt doesn't move ADDR0 while we write</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#8F8F8F;font-style:italic">    ; copy the list to VRAM $10000, through DATA0</span></span>
-<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> ADDR_L</span></span>
-<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> ADDR_M</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> ADDRx_L</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> ADDRx_M</span></span>
 <span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$11</span><span style="color:#8F8F8F;font-style:italic">                ; increment 1, bank 1</span></span>
-<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_H</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_H</span></span>
 <span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">copper_list</span></span>
 <span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> src</span></span>
 <span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">copper_list</span></span>
@@ -136,7 +130,7 @@
 <span class="line"><span style="color:#B5E853">    rts</span></span>
 <span class="line"><span style="color:#B5E853">.endproc</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#8F8F8F;font-style:italic">// ---- The copper list -----------------------------------------------------------------------------------------------</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// The copper list</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#EAEAEA">.copper_list:</span></span>
 <span class="line"><span style="color:#8F8F8F;font-style:italic">// line 0's colour, set in vertical blank so it's there from the top</span></span>
