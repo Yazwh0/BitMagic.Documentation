@@ -81,7 +81,7 @@ These are the same names as a BitMagic project's `files`, which does the same fo
 2. puts each one on the SD card as its `outputFilename`, fresh from the build;
 3. runs the first one, unless `run` is `false`.
 
-From then on, whichever program the X16 loads is the one debugged: see [Debugging several programs](/oscar64/debugging#debugging-several-programs).
+From then on, whichever program the X16 loads is the one debugged: see [Debugging several programs](/oscar64/debugging#debugging-several-programs), which has [an example](/oscar64/debugging#an-example-a-menu-that-loads-the-game) of a menu that loads the game.
 
 *Compile C File with Oscar64* builds a file with its own program's `compilerArgs`, and *Debug C File on the X16* debugs that file by itself.
 

@@ -97,6 +97,51 @@ The debugger recognises a program by its bytes, not its name, so a copy under an
 
 This works with one program too: set `run` to `false`, put the program on the SD card, and `LOAD` and `RUN` it yourself, or from your own `AUTOBOOT.X16`.
 
+### An example: a menu that loads the game
+
+[`samples/menu-and-game`](https://github.com/Yazwh0/BitMagic.X16Oscar64/tree/main/samples/menu-and-game) is two programs: a menu that chooses a level and then loads and runs the game, all from its own code. Its project file lists both:
+
+```json
+{
+    "debugMode": {
+        "package": "BitMagic.X16Oscar64.Debugger",
+        "settings": {
+            "programs": [
+                { "filename": "menu.c" },
+                { "filename": "game.c" }
+            ]
+        }
+    }
+}
+```
+
+`F5` builds both, puts `MENU.PRG` and `GAME.PRG` on the SD card, and runs the menu. Put a breakpoint on the `score += points(level, round);` line in `game.c`. It's greyed out while the menu runs, and the debugger stops there once the menu has loaded the game, with the level the menu chose in `level`.
+
+The menu can't just load the game, as both programs are at `$0801`: the load would overwrite the menu's code halfway through. So the menu copies a small loader to golden RAM (`$0400` to `$07FF`), which nothing loaded at `$0801` touches, and jumps to it:
+
+```c
+static const char loader[] = {
+    0xa9, 0x00,       // lda #length      the name's length, filled in
+    0xa2, 0x30,       // ldx #<$0430      the name
+    0xa0, 0x04,       // ldy #>$0430
+    0x20, 0xbd, 0xff, // jsr SETNAM
+    0xa9, 0x01,       // lda #1           logical file 1
+    0xa2, 0x08,       // ldx #8           the SD card
+    0xa0, 0x01,       // ldy #1           load where the file's header says: $0801
+    0x20, 0xba, 0xff, // jsr SETLFS
+    0xa9, 0x00,       // lda #0           load rather than verify
+    0x20, 0xd5, 0xff, // jsr LOAD
+    0xb0, 0x03,       // bcs back         it didn't load
+    0x20, 0x0d, 0x08, // jsr $080d        run it, as BASIC's SYS 2061 would
+    0xa2, 0xff,       // back: ldx #$ff   the menu's calls went with its code,
+    0x9a,             // txs              so start the stack again
+    0x18,             // clc              warm start:
+    0x4c, 0x47, 0xff, // jmp enter_basic  back to READY
+};
+```
+
+The level goes to the game the same way, in a few bytes at the end of golden RAM that the load leaves alone (`shared.h`). When the game's `main` returns, the loader goes back to BASIC's `READY`.
+
 ## What Oscar64 does that you'll notice
 
 Oscar64 is built for speed, and some of what it does shows while you debug, even at `-O0`:
