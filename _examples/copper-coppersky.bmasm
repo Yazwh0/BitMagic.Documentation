@@ -1,0 +1,159 @@
+import BM="bm.bmasm";
+
+// COPPERSKY: a graduated sky behind BASIC's text, from the copper. Needs the copper VERA.
+// Run it to turn it on, and again to turn it off.
+//
+// The copper list goes at VRAM $10000. It sets palette entry 6 (the screen's blue) on every line:
+//   POKE2  palette entry 6 = line 0's colour (in vertical blank, so it's there from the top)
+//   WAIT   line 2
+//   POKE2  palette entry 6 = the line's colour, then wait for the next line     (x 478, lines 2 to 479)
+//   END
+
+// the sky's colour on each line, 12-bit $0RGB: deep blue at the top, through blue to a pale glow at the bottom,
+// dithered a line at a time to hide the steps between colours
+int Sky(int line)
+{
+    (double, double, double)[] stops = { (0, 0, 4), (1, 4, 12), (4, 9, 15), (15, 12, 9) };
+    int[] at = { 0, 200, 380, 479 };
+    var i = 0;
+    while (i < at.Length - 2 && line > at[i + 1]) i++;
+    var f = (line - at[i]) / (double)(at[i + 1] - at[i]);
+    var dither = new[] { -0.375, 0.125, -0.125, 0.375 }[line & 3];
+    var (r0, g0, b0) = stops[i]; var (r1, g1, b1) = stops[i + 1];
+    int Mix(double a, double b) => Math.Clamp((int)Math.Round(a + (b - a) * f + dither), 0, 15);
+    return (Mix(r0, r1) << 8) | (Mix(g0, g1) << 4) | Mix(b0, b1);
+}
+
+BM.X16Header();
+    jmp main
+
+.const ADDR_L $9f20
+.const ADDR_M $9f21
+.const ADDR_H $9f22
+.const DATA0 $9f23
+.const CTRL $9f25
+
+.segment ZP $22 $2f
+    .padvar ushort lo_p         ; into sky_lo
+    .padvar ushort hi_p         ; into sky_hi
+    .padvar ushort count
+.endsegment
+
+.proc main
+    ; the copper's registers are on DCSEL 7: if it's on, turn it off
+    lda #$0e
+    sta CTRL
+    lda $9f29
+    and #$01
+    beq turn_on
+
+    stz $9f29               ; copper off
+    stz CTRL
+    lda #$0c                ; palette entry 6 back to BASIC's blue, $00A
+    sta ADDR_L
+    lda #$fa
+    sta ADDR_M
+    lda #$11                ; increment 1, bank 1
+    sta ADDR_H
+    lda #$0a
+    sta DATA0
+    stz DATA0
+    rts
+
+.turn_on:
+    stz CTRL
+    sei                     ; so the KERNAL's interrupt doesn't move ADDR0 while we write
+
+    ; the list, through DATA0, from VRAM $10000
+    stz ADDR_L
+    stz ADDR_M
+    lda #$11                ; increment 1, bank 1
+    sta ADDR_H
+
+    ; POKE2 palette entry 6, line 0's colour
+    lda sky_lo
+    sta DATA0
+    lda sky_hi
+    sta DATA0
+    lda #$06                ; $1FA0C >> 1 = $FD06: $506 in bits 26:16, opcode 010 in 31:29
+    sta DATA0
+    lda #$45
+    sta DATA0
+
+    ; WAIT line 2: the line in bits 18:10, opcode 011
+    stz DATA0
+    lda #2 << 2
+    sta DATA0
+    stz DATA0
+    lda #$60
+    sta DATA0
+
+    ; lines 2 to 479: POKE2 palette entry 6, then wait for the next line (bit 27)
+    lda #<(sky_lo + 2)
+    sta lo_p
+    lda #>(sky_lo + 2)
+    sta lo_p+1
+    lda #<(sky_hi + 2)
+    sta hi_p
+    lda #>(sky_hi + 2)
+    sta hi_p+1
+    lda #<478
+    sta count
+    lda #>478
+    sta count+1
+.line:
+    lda (lo_p)
+    sta DATA0
+    lda (hi_p)
+    sta DATA0
+    lda #$06
+    sta DATA0
+    lda #$4d                ; $45 with bit 27 set: then wait for the next line
+    sta DATA0
+    inc lo_p
+    bne lo_ok
+    inc lo_p+1
+.lo_ok:
+    inc hi_p
+    bne hi_ok
+    inc hi_p+1
+.hi_ok:
+    lda count
+    bne count_low
+    dec count+1
+.count_low:
+    dec count
+    lda count
+    ora count+1
+    bne line
+
+    ; END: opcode 101
+    stz DATA0
+    stz DATA0
+    stz DATA0
+    lda #$a0
+    sta DATA0
+
+    ; the copper: the list's word address ($10000 / 4 = $4000), then on. It starts at the next vertical blank
+    lda #$0e                ; DCSEL 7
+    sta CTRL
+    stz $9f2a
+    lda #$40
+    sta $9f2b
+    lda #$01
+    sta $9f29
+    stz CTRL
+    cli
+    rts
+.endproc
+
+.sky_lo:
+for (var i = 0; i < 480; i++)
+{
+    .byte @(Sky(i) & 0xff)
+}
+.sky_hi:
+for (var i = 0; i < 480; i++)
+{
+    .byte @(Sky(i) >> 8)
+}

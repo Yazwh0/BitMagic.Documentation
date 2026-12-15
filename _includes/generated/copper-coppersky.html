@@ -1,0 +1,159 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">import</span><span style="color:#EAEAEA"> BM=</span><span style="color:#E6DB74">"bm.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// COPPERSKY: a graduated sky behind BASIC's text, from the copper. Needs the copper VERA.</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// Run it to turn it on, and again to turn it off.</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">//</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// The copper list goes at VRAM $10000. It sets palette entry 6 (the screen's blue) on every line:</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">//   POKE2  palette entry 6 = line 0's colour (in vertical blank, so it's there from the top)</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">//   WAIT   line 2</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">//   POKE2  palette entry 6 = the line's colour, then wait for the next line     (x 478, lines 2 to 479)</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">//   END</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// the sky's colour on each line, 12-bit $0RGB: deep blue at the top, through blue to a pale glow at the bottom,</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">// dithered a line at a time to hide the steps between colours</span></span>
+<span class="line"><span style="color:#B5E853">int</span><span style="color:#EAEAEA"> Sky(</span><span style="color:#B5E853">int</span><span style="color:#EAEAEA"> line)</span></span>
+<span class="line"><span style="color:#EAEAEA">{</span></span>
+<span class="line"><span style="color:#EAEAEA">    (</span><span style="color:#B5E853">double</span><span style="color:#EAEAEA">, </span><span style="color:#B5E853">double</span><span style="color:#EAEAEA">, </span><span style="color:#B5E853">double</span><span style="color:#EAEAEA">)[] stops </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> { (</span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">4</span><span style="color:#EAEAEA">), (</span><span style="color:#FF79C6">1</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">4</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">12</span><span style="color:#EAEAEA">), (</span><span style="color:#FF79C6">4</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">9</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">15</span><span style="color:#EAEAEA">), (</span><span style="color:#FF79C6">15</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">12</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">9</span><span style="color:#EAEAEA">) }</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    int</span><span style="color:#EAEAEA">[] at </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> { </span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">200</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">380</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">479</span><span style="color:#EAEAEA"> }</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> i </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> 0</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    while</span><span style="color:#EAEAEA"> (i </span><span style="color:#B5E853">&#x3C;</span><span style="color:#EAEAEA"> at.Length </span><span style="color:#B5E853">-</span><span style="color:#FF79C6"> 2</span><span style="color:#B5E853"> &#x26;&#x26;</span><span style="color:#EAEAEA"> line </span><span style="color:#B5E853">></span><span style="color:#EAEAEA"> at[i </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span><span style="color:#EAEAEA">]) i</span><span style="color:#B5E853">++</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> f </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> (line </span><span style="color:#B5E853">-</span><span style="color:#EAEAEA"> at[i]) </span><span style="color:#B5E853">/</span><span style="color:#EAEAEA"> (</span><span style="color:#B5E853">double</span><span style="color:#EAEAEA">)(at[i </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span><span style="color:#EAEAEA">] </span><span style="color:#B5E853">-</span><span style="color:#EAEAEA"> at[i])</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> dither </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> new</span><span style="color:#EAEAEA">[] { </span><span style="color:#B5E853">-</span><span style="color:#FF79C6">0.375</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">0.125</span><span style="color:#EAEAEA">, </span><span style="color:#B5E853">-</span><span style="color:#FF79C6">0.125</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">0.375</span><span style="color:#EAEAEA"> }[line </span><span style="color:#B5E853">&#x26;</span><span style="color:#FF79C6"> 3</span><span style="color:#EAEAEA">]</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> (r0, g0, b0) </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> stops[i]</span><span style="color:#8F8F8F;font-style:italic">; var (r1, g1, b1) = stops[i + 1];</span></span>
+<span class="line"><span style="color:#B5E853">    int</span><span style="color:#EAEAEA"> Mix(</span><span style="color:#B5E853">double</span><span style="color:#EAEAEA"> a, </span><span style="color:#B5E853">double</span><span style="color:#EAEAEA"> b) </span><span style="color:#B5E853">=></span><span style="color:#EAEAEA"> Math.Clamp((</span><span style="color:#B5E853">int</span><span style="color:#EAEAEA">)Math.Round(a </span><span style="color:#B5E853">+</span><span style="color:#EAEAEA"> (b </span><span style="color:#B5E853">-</span><span style="color:#EAEAEA"> a) </span><span style="color:#B5E853">*</span><span style="color:#EAEAEA"> f </span><span style="color:#B5E853">+</span><span style="color:#EAEAEA"> dither), </span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">15</span><span style="color:#EAEAEA">)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    return</span><span style="color:#EAEAEA"> (Mix(r0, r1) </span><span style="color:#B5E853">&#x3C;&#x3C;</span><span style="color:#FF79C6"> 8</span><span style="color:#EAEAEA">) </span><span style="color:#B5E853">|</span><span style="color:#EAEAEA"> (Mix(g0, g1) </span><span style="color:#B5E853">&#x3C;&#x3C;</span><span style="color:#FF79C6"> 4</span><span style="color:#EAEAEA">) </span><span style="color:#B5E853">|</span><span style="color:#EAEAEA"> Mix(b0, b1)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#EAEAEA">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">BM.X16Header()</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    jmp</span><span style="color:#EAEAEA"> main</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> ADDR_L </span><span style="color:#FF79C6">$9f20</span></span>
+<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> ADDR_M </span><span style="color:#FF79C6">$9f21</span></span>
+<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> ADDR_H </span><span style="color:#FF79C6">$9f22</span></span>
+<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> DATA0 </span><span style="color:#FF79C6">$9f23</span></span>
+<span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> CTRL </span><span style="color:#FF79C6">$9f25</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> ZP </span><span style="color:#FF79C6">$22</span><span style="color:#FF79C6"> $2f</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> lo_p         </span><span style="color:#8F8F8F;font-style:italic">; into sky_lo</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> hi_p         </span><span style="color:#8F8F8F;font-style:italic">; into sky_hi</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> count</span></span>
+<span class="line"><span style="color:#B5E853">.endsegment</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> main</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; the copper's registers are on DCSEL 7: if it's on, turn it off</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$0e</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#FF79C6"> $9f29</span></span>
+<span class="line"><span style="color:#B5E853">    and</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$01</span></span>
+<span class="line"><span style="color:#B5E853">    beq</span><span style="color:#EAEAEA"> turn_on</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#FF79C6"> $9f29</span><span style="color:#8F8F8F;font-style:italic">               ; copper off</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$0c</span><span style="color:#8F8F8F;font-style:italic">                ; palette entry 6 back to BASIC's blue, $00A</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_L</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$fa</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_M</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$11</span><span style="color:#8F8F8F;font-style:italic">                ; increment 1, bank 1</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_H</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$0a</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.turn_on:</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    sei</span><span style="color:#8F8F8F;font-style:italic">                     ; so the KERNAL's interrupt doesn't move ADDR0 while we write</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; the list, through DATA0, from VRAM $10000</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> ADDR_L</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> ADDR_M</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$11</span><span style="color:#8F8F8F;font-style:italic">                ; increment 1, bank 1</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDR_H</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; POKE2 palette entry 6, line 0's colour</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> sky_lo</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> sky_hi</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$06</span><span style="color:#8F8F8F;font-style:italic">                ; $1FA0C >> 1 = $FD06: $506 in bits 26:16, opcode 010 in 31:29</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$45</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; WAIT line 2: the line in bits 18:10, opcode 011</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">2</span><span style="color:#B5E853"> &#x3C;&#x3C;</span><span style="color:#FF79C6"> 2</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$60</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; lines 2 to 479: POKE2 palette entry 6, then wait for the next line (bit 27)</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;(</span><span style="color:#EAEAEA">sky_lo </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 2</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> lo_p</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #>(</span><span style="color:#EAEAEA">sky_lo </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 2</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> lo_p</span><span style="color:#B5E853">+</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;(</span><span style="color:#EAEAEA">sky_hi </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 2</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> hi_p</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #>(</span><span style="color:#EAEAEA">sky_hi </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 2</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> hi_p</span><span style="color:#B5E853">+</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#FF79C6">478</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> count</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #></span><span style="color:#FF79C6">478</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> count</span><span style="color:#B5E853">+</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#EAEAEA">.line:</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> (</span><span style="color:#EAEAEA">lo_p</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> (</span><span style="color:#EAEAEA">hi_p</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$06</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$4d</span><span style="color:#8F8F8F;font-style:italic">                ; $45 with bit 27 set: then wait for the next line</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    inc</span><span style="color:#EAEAEA"> lo_p</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> lo_ok</span></span>
+<span class="line"><span style="color:#B5E853">    inc</span><span style="color:#EAEAEA"> lo_p</span><span style="color:#B5E853">+</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#EAEAEA">.lo_ok:</span></span>
+<span class="line"><span style="color:#B5E853">    inc</span><span style="color:#EAEAEA"> hi_p</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> hi_ok</span></span>
+<span class="line"><span style="color:#B5E853">    inc</span><span style="color:#EAEAEA"> hi_p</span><span style="color:#B5E853">+</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#EAEAEA">.hi_ok:</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> count</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> count_low</span></span>
+<span class="line"><span style="color:#B5E853">    dec</span><span style="color:#EAEAEA"> count</span><span style="color:#B5E853">+</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#EAEAEA">.count_low:</span></span>
+<span class="line"><span style="color:#B5E853">    dec</span><span style="color:#EAEAEA"> count</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> count</span></span>
+<span class="line"><span style="color:#B5E853">    ora</span><span style="color:#EAEAEA"> count</span><span style="color:#B5E853">+</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> line</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; END: opcode 101</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$a0</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; the copper: the list's word address ($10000 / 4 = $4000), then on. It starts at the next vertical blank</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$0e</span><span style="color:#8F8F8F;font-style:italic">                ; DCSEL 7</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#FF79C6"> $9f2a</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$40</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f2b</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$01</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f29</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    cli</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.sky_lo:</span></span>
+<span class="line"><span style="color:#B5E853">for</span><span style="color:#EAEAEA"> (</span><span style="color:#B5E853">var</span><span style="color:#EAEAEA"> i </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> 0</span><span style="color:#EAEAEA">; i </span><span style="color:#B5E853">&#x3C;</span><span style="color:#FF79C6"> 480</span><span style="color:#EAEAEA">; i</span><span style="color:#B5E853">++</span><span style="color:#EAEAEA">)</span></span>
+<span class="line"><span style="color:#EAEAEA">{</span></span>
+<span class="line"><span style="color:#B5E853">    .byte</span><span style="color:#EAEAEA"> @(Sky(i) </span><span style="color:#B5E853">&#x26;</span><span style="color:#FF79C6"> 0xff</span><span style="color:#EAEAEA">)</span></span>
+<span class="line"><span style="color:#EAEAEA">}</span></span>
+<span class="line"><span style="color:#EAEAEA">.sky_hi:</span></span>
+<span class="line"><span style="color:#B5E853">for</span><span style="color:#EAEAEA"> (</span><span style="color:#B5E853">var</span><span style="color:#EAEAEA"> i </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> 0</span><span style="color:#EAEAEA">; i </span><span style="color:#B5E853">&#x3C;</span><span style="color:#FF79C6"> 480</span><span style="color:#EAEAEA">; i</span><span style="color:#B5E853">++</span><span style="color:#EAEAEA">)</span></span>
+<span class="line"><span style="color:#EAEAEA">{</span></span>
+<span class="line"><span style="color:#B5E853">    .byte</span><span style="color:#EAEAEA"> @(Sky(i) </span><span style="color:#B5E853">>></span><span style="color:#FF79C6"> 8</span><span style="color:#EAEAEA">)</span></span>
+<span class="line"><span style="color:#EAEAEA">}</span></span></code></pre>

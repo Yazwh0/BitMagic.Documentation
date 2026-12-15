@@ -311,6 +311,11 @@ body {
   text-align: left;
 }
 #main_content th { background: #1c1c1c; color: var(--accent); }
+/* bit layouts (one row per byte, a column per bit): fixed column widths, so every grid on a page lines up */
+#main_content table.bits { display: table; table-layout: fixed; width: 43.5em; max-width: 100%; }
+#main_content table.bits th,
+#main_content table.bits td { width: 5em; padding: .4rem .3rem; text-align: center; }
+#main_content table.bits th:first-child { width: 3.5em; }
 #main_content tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
 #main_content blockquote {
   margin: 1rem 0;
