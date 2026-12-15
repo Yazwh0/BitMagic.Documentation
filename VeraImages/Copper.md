@@ -15,7 +15,7 @@ It's an experiment, not a version of VERA. To make room for the copper I took ou
 
 That's `COPPERBARS.PRG` running behind BASIC's text. The colours on every line, the bouncing bars and the sprites going round are all the copper: VERA does it all by itself, and the CPU is back at the `READY.` prompt.
 
-The screenshots on this page are from a simulation of the copper VERA's Verilog, running the programs from the KERNAL's own screen.
+It's been run on a real X16. The screenshots on this page are from a simulation of the copper VERA's Verilog, running the programs from the KERNAL's own screen.
 
 ## Why it's VGA only
 
@@ -94,84 +94,84 @@ Each instruction is laid out below as its four bytes in VRAM, byte 0 first, with
 
 Writes value A to register A, then value B to register B (see [register numbers](#register-numbers)). A register number from 0 to 5 isn't written.
 
-<table>
+<table class="bits">
 <tr><th>Byte</th><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th></tr>
-<tr><td>0</td><td colspan="8" align="center">Value B</td></tr>
-<tr><td>1</td><td colspan="2" align="center">Value A (1:0)</td><td colspan="6" align="center">Register B</td></tr>
-<tr><td>2</td><td colspan="2" align="center">Register A (1:0)</td><td colspan="6" align="center">Value A (7:2)</td></tr>
-<tr><td>3</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">Next line</td><td colspan="4" align="center">Register A (5:2)</td></tr>
+<tr><td>0</td><td colspan="8">Value B</td></tr>
+<tr><td>1</td><td colspan="2">Value A (1:0)</td><td colspan="6">Register B</td></tr>
+<tr><td>2</td><td colspan="2">Register A (1:0)</td><td colspan="6">Value A (7:2)</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>0</td><td>Next line</td><td colspan="4">Register A (5:2)</td></tr>
 </table>
 
 #### POKE
 
 Writes the byte to the VRAM address.
 
-<table>
+<table class="bits">
 <tr><th>Byte</th><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th></tr>
-<tr><td>0</td><td colspan="8" align="center">Byte</td></tr>
-<tr><td>1</td><td colspan="8" align="center">VRAM address (7:0)</td></tr>
-<tr><td>2</td><td colspan="8" align="center">VRAM address (15:8)</td></tr>
-<tr><td>3</td><td align="center">0</td><td align="center">0</td><td align="center">1</td><td colspan="3" align="center">-</td><td align="center">Next line</td><td align="center">VRAM address (16)</td></tr>
+<tr><td>0</td><td colspan="8">Byte</td></tr>
+<tr><td>1</td><td colspan="8">VRAM address (7:0)</td></tr>
+<tr><td>2</td><td colspan="8">VRAM address (15:8)</td></tr>
+<tr><td>3</td><td>0</td><td>0</td><td>1</td><td colspan="3">-</td><td>Next line</td><td>VRAM address (16)</td></tr>
 </table>
 
 #### POKE2
 
 Writes the first byte to the address and the second to the address + 1. The address is `$1F000` + 2 × this field, so it's even, from `$1F000` to `$1FFFE`: the palette, the sprite attributes and the PSG.
 
-<table>
+<table class="bits">
 <tr><th>Byte</th><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th></tr>
-<tr><td>0</td><td colspan="8" align="center">First byte</td></tr>
-<tr><td>1</td><td colspan="8" align="center">Second byte</td></tr>
-<tr><td>2</td><td colspan="8" align="center">Address (8:1)</td></tr>
-<tr><td>3</td><td align="center">0</td><td align="center">1</td><td align="center">0</td><td align="center">-</td><td align="center">Next line</td><td colspan="3" align="center">Address (11:9)</td></tr>
+<tr><td>0</td><td colspan="8">First byte</td></tr>
+<tr><td>1</td><td colspan="8">Second byte</td></tr>
+<tr><td>2</td><td colspan="8">Address (8:1)</td></tr>
+<tr><td>3</td><td>0</td><td>1</td><td>0</td><td>-</td><td>Next line</td><td colspan="3">Address (11:9)</td></tr>
 </table>
 
 #### WAIT
 
 Without *Beam*, waits until *Line* is about to be drawn (see [timing](#timing)). With *Beam*, waits until the display reaches *Line* and *Dot* exactly.
 
-<table>
+<table class="bits">
 <tr><th>Byte</th><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th></tr>
-<tr><td>0</td><td colspan="8" align="center">Dot (7:0)</td></tr>
-<tr><td>1</td><td colspan="6" align="center">Line (5:0)</td><td colspan="2" align="center">Dot (9:8)</td></tr>
-<tr><td>2</td><td colspan="3" align="center">-</td><td align="center">Beam</td><td align="center">-</td><td colspan="3" align="center">Line (8:6)</td></tr>
-<tr><td>3</td><td align="center">0</td><td align="center">1</td><td align="center">1</td><td colspan="5" align="center">-</td></tr>
+<tr><td>0</td><td colspan="8">Dot (7:0)</td></tr>
+<tr><td>1</td><td colspan="6">Line (5:0)</td><td colspan="2">Dot (9:8)</td></tr>
+<tr><td>2</td><td colspan="3">-</td><td>Beam</td><td>-</td><td colspan="3">Line (8:6)</td></tr>
+<tr><td>3</td><td>0</td><td>1</td><td>1</td><td colspan="5">-</td></tr>
 </table>
 
 #### JUMP
 
 Carries on from the word address (the VRAM address / 4).
 
-<table>
+<table class="bits">
 <tr><th>Byte</th><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th></tr>
-<tr><td>0</td><td colspan="8" align="center">Word address (7:0)</td></tr>
-<tr><td>1</td><td align="center">-</td><td colspan="7" align="center">Word address (14:8)</td></tr>
-<tr><td>2</td><td colspan="8" align="center">-</td></tr>
-<tr><td>3</td><td align="center">1</td><td align="center">0</td><td align="center">0</td><td colspan="5" align="center">-</td></tr>
+<tr><td>0</td><td colspan="8">Word address (7:0)</td></tr>
+<tr><td>1</td><td>-</td><td colspan="7">Word address (14:8)</td></tr>
+<tr><td>2</td><td colspan="8">-</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>0</td><td colspan="5">-</td></tr>
 </table>
 
 #### END
 
 Stops until the next frame.
 
-<table>
+<table class="bits">
 <tr><th>Byte</th><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th></tr>
-<tr><td>0</td><td colspan="8" align="center">-</td></tr>
-<tr><td>1</td><td colspan="8" align="center">-</td></tr>
-<tr><td>2</td><td colspan="8" align="center">-</td></tr>
-<tr><td>3</td><td align="center">1</td><td align="center">0</td><td align="center">1</td><td colspan="5" align="center">-</td></tr>
+<tr><td>0</td><td colspan="8">-</td></tr>
+<tr><td>1</td><td colspan="8">-</td></tr>
+<tr><td>2</td><td colspan="8">-</td></tr>
+<tr><td>3</td><td>1</td><td>0</td><td>1</td><td colspan="5">-</td></tr>
 </table>
 
 #### IRQ
 
 Raises the line interrupt: sets bit 1 of ISR (`$9F27`), which interrupts the CPU if bit 1 of IEN (`$9F26`) is set. Clear it by writing 2 to ISR, as usual.
 
-<table>
+<table class="bits">
 <tr><th>Byte</th><th>Bit 7</th><th>Bit 6</th><th>Bit 5</th><th>Bit 4</th><th>Bit 3</th><th>Bit 2</th><th>Bit 1</th><th>Bit 0</th></tr>
-<tr><td>0</td><td colspan="8" align="center">-</td></tr>
-<tr><td>1</td><td colspan="8" align="center">-</td></tr>
-<tr><td>2</td><td colspan="8" align="center">-</td></tr>
-<tr><td>3</td><td align="center">1</td><td align="center">1</td><td align="center">0</td><td colspan="5" align="center">-</td></tr>
+<tr><td>0</td><td colspan="8">-</td></tr>
+<tr><td>1</td><td colspan="8">-</td></tr>
+<tr><td>2</td><td colspan="8">-</td></tr>
+<tr><td>3</td><td>1</td><td>1</td><td>0</td><td colspan="5">-</td></tr>
 </table>
 
 ### Register numbers
@@ -197,172 +197,14 @@ For example, `$9F29` on DCSEL page 1 (DC_HSTART) is register 36, and the copper'
 
 ## Example: a graduated sky
 
-This is the source of `COPPERSKY.PRG`, the sky in the screenshot below. It writes a list that sets palette entry 6, BASIC's background colour, on every line, starts the copper, and returns to BASIC. The colours are worked out when it's built, by the C# at the top. Build it with BitMagic like any other `.bmasm` file.
+This is the source of `COPPERSKY.PRG`, the sky in the screenshot below. Build it with BitMagic like any other `.bmasm` file.
+
+The copper list is built when the program is assembled. There's a C# method for each copper instruction, `Move`, `Poke`, `Poke2`, `Wait`, `Jump`, `End` and `Irq`, and each writes its instruction's word as `.byte`s. The list at the end calls them, passing each line's sky colour straight in, so the colours need no table of their own. All the program does at run time is copy the list into VRAM and turn the copper on. Copy the methods into your own programs to build lists the same way.
 
 ![COPPERSKY.PRG: a graduated sky behind BASIC](/Images/CopperSky.png)
 
-```bmasm
-import BM="bm.bmasm";
-
-// COPPERSKY: a graduated sky behind BASIC's text, from the copper. Needs the copper VERA.
-// Run it to turn it on, and again to turn it off.
-//
-// The copper list goes at VRAM $10000. It sets palette entry 6 (the screen's blue) on every line:
-//   POKE2  palette entry 6 = line 0's colour (in vertical blank, so it's there from the top)
-//   WAIT   line 2
-//   POKE2  palette entry 6 = the line's colour, then wait for the next line     (x 478, lines 2 to 479)
-//   END
-
-// the sky's colour on each line, 12-bit $0RGB: deep blue at the top, through blue to a pale glow at the bottom,
-// dithered a line at a time to hide the steps between colours
-int Sky(int line)
-{
-    (double, double, double)[] stops = { (0, 0, 4), (1, 4, 12), (4, 9, 15), (15, 12, 9) };
-    int[] at = { 0, 200, 380, 479 };
-    var i = 0;
-    while (i < at.Length - 2 && line > at[i + 1]) i++;
-    var f = (line - at[i]) / (double)(at[i + 1] - at[i]);
-    var dither = new[] { -0.375, 0.125, -0.125, 0.375 }[line & 3];
-    var (r0, g0, b0) = stops[i]; var (r1, g1, b1) = stops[i + 1];
-    int Mix(double a, double b) => Math.Clamp((int)Math.Round(a + (b - a) * f + dither), 0, 15);
-    return (Mix(r0, r1) << 8) | (Mix(g0, g1) << 4) | Mix(b0, b1);
-}
-
-BM.X16Header();
-    jmp main
-
-.const ADDR_L $9f20
-.const ADDR_M $9f21
-.const ADDR_H $9f22
-.const DATA0 $9f23
-.const CTRL $9f25
-
-.segment ZP $22 $2f
-    .padvar ushort lo_p         ; into sky_lo
-    .padvar ushort hi_p         ; into sky_hi
-    .padvar ushort count
-.endsegment
-
-.proc main
-    ; the copper's registers are on DCSEL 7: if it's on, turn it off
-    lda #$0e
-    sta CTRL
-    lda $9f29
-    and #$01
-    beq turn_on
-
-    stz $9f29               ; copper off
-    stz CTRL
-    lda #$0c                ; palette entry 6 back to BASIC's blue, $00A
-    sta ADDR_L
-    lda #$fa
-    sta ADDR_M
-    lda #$11                ; increment 1, bank 1
-    sta ADDR_H
-    lda #$0a
-    sta DATA0
-    stz DATA0
-    rts
-
-.turn_on:
-    stz CTRL
-    sei                     ; so the KERNAL's interrupt doesn't move ADDR0 while we write
-
-    ; the list, through DATA0, from VRAM $10000
-    stz ADDR_L
-    stz ADDR_M
-    lda #$11                ; increment 1, bank 1
-    sta ADDR_H
-
-    ; POKE2 palette entry 6, line 0's colour
-    lda sky_lo
-    sta DATA0
-    lda sky_hi
-    sta DATA0
-    lda #$06                ; $1FA0C >> 1 = $FD06: $506 in bits 26:16, opcode 010 in 31:29
-    sta DATA0
-    lda #$45
-    sta DATA0
-
-    ; WAIT line 2: the line in bits 18:10, opcode 011
-    stz DATA0
-    lda #2 << 2
-    sta DATA0
-    stz DATA0
-    lda #$60
-    sta DATA0
-
-    ; lines 2 to 479: POKE2 palette entry 6, then wait for the next line (bit 27)
-    lda #<(sky_lo + 2)
-    sta lo_p
-    lda #>(sky_lo + 2)
-    sta lo_p+1
-    lda #<(sky_hi + 2)
-    sta hi_p
-    lda #>(sky_hi + 2)
-    sta hi_p+1
-    lda #<478
-    sta count
-    lda #>478
-    sta count+1
-.line:
-    lda (lo_p)
-    sta DATA0
-    lda (hi_p)
-    sta DATA0
-    lda #$06
-    sta DATA0
-    lda #$4d                ; $45 with bit 27 set: then wait for the next line
-    sta DATA0
-    inc lo_p
-    bne lo_ok
-    inc lo_p+1
-.lo_ok:
-    inc hi_p
-    bne hi_ok
-    inc hi_p+1
-.hi_ok:
-    lda count
-    bne count_low
-    dec count+1
-.count_low:
-    dec count
-    lda count
-    ora count+1
-    bne line
-
-    ; END: opcode 101
-    stz DATA0
-    stz DATA0
-    stz DATA0
-    lda #$a0
-    sta DATA0
-
-    ; the copper: the list's word address ($10000 / 4 = $4000), then on. It starts at the next vertical blank
-    lda #$0e                ; DCSEL 7
-    sta CTRL
-    stz $9f2a
-    lda #$40
-    sta $9f2b
-    lda #$01
-    sta $9f29
-    stz CTRL
-    cli
-    rts
-.endproc
-
-.sky_lo:
-for (var i = 0; i < 480; i++)
-{
-    .byte @(Sky(i) & 0xff)
-}
-.sky_hi:
-for (var i = 0; i < 480; i++)
-{
-    .byte @(Sky(i) >> 8)
-}
-```
+{% include generated/copper-coppersky.html %}
 
 ## The source
 
-The copper VERA is the `copper-vga` branch of [Yazwh0/vera-module](https://github.com/Yazwh0/vera-module/tree/copper-vga), and the copper itself is [`fpga/source/copper.v`](https://github.com/Yazwh0/vera-module/blob/copper-vga/fpga/source/copper.v). It's been tested in simulation of VERA's Verilog with [VeraTest](https://github.com/Yazwh0/BitMagic.VeraTest): every instruction, the timing on every line, and all of VeraTest's other tests, which give the same results as without the copper (apart from the TV outputs, which are gone).
+The copper VERA is the `copper-vga` branch of [Yazwh0/vera-module](https://github.com/Yazwh0/vera-module/tree/copper-vga), and the copper itself is [`fpga/source/copper.v`](https://github.com/Yazwh0/vera-module/blob/copper-vga/fpga/source/copper.v). It's been tested on an X16, and in simulation of VERA's Verilog with [VeraTest](https://github.com/Yazwh0/BitMagic.VeraTest): every instruction, the timing on every line, and all of VeraTest's other tests, which give the same results as without the copper (apart from the TV outputs, which are gone).

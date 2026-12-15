@@ -81,7 +81,6 @@ body {
 .wrap {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
-  max-width: 84rem;
   margin: 0 auto;
 }
 
@@ -100,10 +99,18 @@ body {
 
 /* content container — id selector to out-rank the theme */
 #main_content.content {
-  max-width: 46rem;
   margin: 0;
   padding: 1.6rem 2rem 5rem;
 }
+/* the content uses the window's width, so code and tables get wider with it; text stays a comfortable width to read */
+#main_content > p,
+#main_content > ul,
+#main_content > ol,
+#main_content > blockquote,
+#main_content > h1,
+#main_content > h2,
+#main_content > h3,
+#main_content > h4 { max-width: 46rem; }
 
 .toc {
   position: sticky;
@@ -311,6 +318,11 @@ body {
   text-align: left;
 }
 #main_content th { background: #1c1c1c; color: var(--accent); }
+/* bit layouts (one row per byte, a column per bit): fixed column widths, so every grid on a page lines up */
+#main_content table.bits { display: table; table-layout: fixed; width: 43.5em; max-width: 100%; }
+#main_content table.bits th,
+#main_content table.bits td { width: 5em; padding: .4rem .3rem; text-align: center; }
+#main_content table.bits th:first-child { width: 3.5em; }
 #main_content tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
 #main_content blockquote {
   margin: 1rem 0;

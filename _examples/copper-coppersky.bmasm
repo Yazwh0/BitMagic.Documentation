@@ -1,0 +1,145 @@
+import BM="bm.bmasm";
+
+// COPPERSKY: a graduated sky behind BASIC's text, from the copper. Needs the copper VERA.
+// Run it to turn it on, and again to turn it off.
+//
+// The copper list is built when this is assembled, by the C# methods below (one for each copper instruction), and
+// the program just copies it into VRAM at $10000 and turns the copper on. The list sets palette entry 6 (BASIC's
+// blue background) a different colour on every line.
+
+// The copper's instructions: each writes one 32-bit word, low byte first
+
+void Word(uint w)
+{
+    .byte @(w & 0xff), @((w >> 8) & 0xff), @((w >> 16) & 0xff), @(w >> 24)
+}
+
+uint NextLine(bool nextLine, int bit) => nextLine ? 1u << bit : 0;
+
+// MOVE: write two registers (by register number; 0 to 5 means none)
+void Move(int regA, int valueA, int regB = 0, int valueB = 0, bool nextLine = false) =>
+    Word((0u << 29) | NextLine(nextLine, 28) | ((uint)regA << 22) | ((uint)valueA << 14) | ((uint)regB << 8) | (uint)valueB);
+
+// POKE: write a byte of VRAM
+void Poke(int address, int value, bool nextLine = false) =>
+    Word((1u << 29) | NextLine(nextLine, 25) | ((uint)address << 8) | (uint)value);
+
+// POKE2: write two bytes at an even address from $1F000 to $1FFFE: the palette, sprite attributes or the PSG
+void Poke2(int address, int value, bool nextLine = false) =>
+    Word((2u << 29) | NextLine(nextLine, 27) | ((uint)((address >> 1) & 0x7ff) << 16) | (uint)value);
+
+// WAIT: until a line is about to be drawn, or with a dot, until the display reaches that line and dot
+void Wait(int line, int dot = -1) =>
+    Word((3u << 29) | ((uint)line << 10) | (dot < 0 ? 0 : (1u << 20) | (uint)dot));
+
+// JUMP: carry on from a word address (the VRAM address / 4)
+void Jump(int wordAddress) => Word((4u << 29) | (uint)wordAddress);
+
+// END: stop until the next frame
+void End() => Word(5u << 29);
+
+// IRQ: raise the line interrupt
+void Irq() => Word(6u << 29);
+
+// The sky
+
+// the sky's colour on each line, 12-bit $0RGB: deep blue at the top, through blue to a pale glow at the bottom,
+// dithered a line at a time to hide the steps between colours
+int Sky(int line)
+{
+    (double, double, double)[] stops = { (0, 0, 4), (1, 4, 12), (4, 9, 15), (15, 12, 9) };
+    int[] at = { 0, 200, 380, 479 };
+    var i = 0;
+    while (i < at.Length - 2 && line > at[i + 1]) i++;
+    var f = (line - at[i]) / (double)(at[i + 1] - at[i]);
+    var dither = new[] { -0.375, 0.125, -0.125, 0.375 }[line & 3];
+    var (r0, g0, b0) = stops[i]; var (r1, g1, b1) = stops[i + 1];
+    int Mix(double a, double b) => Math.Clamp((int)Math.Round(a + (b - a) * f + dither), 0, 15);
+    return (Mix(r0, r1) << 8) | (Mix(g0, g1) << 4) | Mix(b0, b1);
+}
+
+const int PALETTE_6 = 0x1fa0c;
+
+// The program
+
+BM.X16Header();
+    jmp main
+
+.segment ZP $22 $23
+    .padvar ushort src
+.endsegment
+
+.proc main
+    ; the copper's registers are on DCSEL 7: if it's on, turn it off
+    lda #$0e
+    sta CTRL
+    lda $9f29
+    and #$01
+    beq turn_on
+
+    stz $9f29               ; copper off
+    stz CTRL
+    lda #$0c                ; palette entry 6 back to BASIC's blue, $00A
+    sta ADDRx_L
+    lda #$fa
+    sta ADDRx_M
+    lda #$11                ; increment 1, bank 1
+    sta ADDRx_H
+    lda #$0a
+    sta DATA0
+    stz DATA0
+    rts
+
+.turn_on:
+    stz CTRL
+    sei                     ; so the KERNAL's interrupt doesn't move ADDR0 while we write
+
+    ; copy the list to VRAM $10000, through DATA0
+    stz ADDRx_L
+    stz ADDRx_M
+    lda #$11                ; increment 1, bank 1
+    sta ADDRx_H
+    lda #<copper_list
+    sta src
+    lda #>copper_list
+    sta src+1
+.copy:
+    lda (src)
+    sta DATA0
+    inc src
+    bne same_page
+    inc src+1
+.same_page:
+    lda src
+    cmp #<copper_list_end
+    bne copy
+    lda src+1
+    cmp #>copper_list_end
+    bne copy
+
+    ; the copper: the list's word address ($10000 / 4 = $4000), then on. It starts at the next vertical blank
+    lda #$0e                ; DCSEL 7
+    sta CTRL
+    stz $9f2a
+    lda #$40
+    sta $9f2b
+    lda #$01
+    sta $9f29
+    stz CTRL
+    cli
+    rts
+.endproc
+
+// The copper list
+
+.copper_list:
+// line 0's colour, set in vertical blank so it's there from the top
+Poke2(PALETTE_6, Sky(0));
+Wait(2);
+// then a colour on every line, each one waiting for the next line
+for (var line = 2; line < 480; line++)
+{
+    Poke2(PALETTE_6, Sky(line), nextLine: true);
+}
+End();
+.copper_list_end:
