@@ -117,6 +117,15 @@ A few things to know:
 - It only does this in files for the X16: those that include a `cx16/` header, or that a build in the workspace used. Other C you have open, an STM32 project's register macros say, is left alone.
 - It's a hover and `Ctrl+F1` only. *Look Up in the X16 Reference* isn't on the right-click menu for C, as it would be there in every C file.
 
+## Examples
+
+The extension's repository has two to open and press `F5` on:
+
+| Example | What it is |
+| ------- | ---------- |
+| [`samples/hello`](https://github.com/Yazwh0/BitMagic.X16Oscar64/tree/main/samples/hello) | One program: a struct array, a function and a loop, to try breakpoints, stepping and the *Variables* pane on. It's what [*Create X16 Oscar64 Project*](#creating-a-project) writes. |
+| [`samples/menu-and-game`](https://github.com/Yazwh0/BitMagic.X16Oscar64/tree/main/samples/menu-and-game) | [Several programs](/oscar64/debugging#debugging-several-programs): a menu that chooses a level, then loads and runs the game from its own code. A breakpoint in the game is set as soon as the menu loads it. See [how it works](/oscar64/debugging#an-example-a-menu-that-loads-the-game). |
+
 ## Find out more
 
 - [Debugging](/oscar64/debugging): breakpoints, stepping, the call stack, variables and watches, and what Oscar64 does that you'll notice.
