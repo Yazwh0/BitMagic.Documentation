@@ -84,6 +84,19 @@ Watches see globals in assembler frames too.
 
 A `BRK` in your program stops the debugger at the C line it was on, with the call stack and variables as they were. Continue, and it goes on to the X16's monitor as it would on the machine.
 
+## Debugging several programs
+
+With [several programs](/oscar64/settings#several-programs) in the project, the one debugged is the one in memory. The debugger sees every file the X16 loads with the kernal's `LOAD`, whether you type it or your program does:
+
+- **One of your programs:** it's debugged from then on. Its breakpoints are set, and the others' are greyed out.
+- **Anything else loaded over it:** nothing is debugged until one of your programs is loaded again.
+
+A breakpoint in a program that isn't loaded says *Set when GAME.PRG is loaded*, and is set as soon as it is. *Stop on entry* stops at the start of each program as it's run.
+
+The debugger recognises a program by its bytes, not its name, so a copy under another name is still debugged. A file with one of your programs' names but different bytes is most likely an old build; the *Debug Console* says so, and it isn't debugged.
+
+This works with one program too: set `run` to `false`, put the program on the SD card, and `LOAD` and `RUN` it yourself, or from your own `AUTOBOOT.X16`.
+
 ## What Oscar64 does that you'll notice
 
 Oscar64 is built for speed, and some of what it does shows while you debug, even at `-O0`:
