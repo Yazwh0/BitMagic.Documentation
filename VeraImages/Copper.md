@@ -197,7 +197,9 @@ For example, `$9F29` on DCSEL page 1 (DC_HSTART) is register 36, and the copper'
 
 ## Example: a graduated sky
 
-This is the source of `COPPERSKY.PRG`, the sky in the screenshot below. It writes a list that sets palette entry 6, BASIC's background colour, on every line, starts the copper, and returns to BASIC. The colours are worked out when it's built, by the C# at the top. Build it with BitMagic like any other `.bmasm` file.
+This is the source of `COPPERSKY.PRG`, the sky in the screenshot below. Build it with BitMagic like any other `.bmasm` file.
+
+The copper list is built when the program is assembled. There's a C# method for each copper instruction, `Move`, `Poke`, `Poke2`, `Wait`, `Jump`, `End` and `Irq`, and each writes its instruction's word as `.byte`s. The list at the end calls them, passing each line's sky colour straight in, so the colours need no table of their own. All the program does at run time is copy the list into VRAM and turn the copper on. Copy the methods into your own programs to build lists the same way.
 
 ![COPPERSKY.PRG: a graduated sky behind BASIC](/Images/CopperSky.png)
 

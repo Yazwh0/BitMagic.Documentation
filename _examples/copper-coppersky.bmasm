@@ -3,11 +3,45 @@ import BM="bm.bmasm";
 // COPPERSKY: a graduated sky behind BASIC's text, from the copper. Needs the copper VERA.
 // Run it to turn it on, and again to turn it off.
 //
-// The copper list goes at VRAM $10000. It sets palette entry 6 (the screen's blue) on every line:
-//   POKE2  palette entry 6 = line 0's colour (in vertical blank, so it's there from the top)
-//   WAIT   line 2
-//   POKE2  palette entry 6 = the line's colour, then wait for the next line     (x 478, lines 2 to 479)
-//   END
+// The copper list is built when this is assembled, by the C# methods below (one for each copper instruction), and
+// the program just copies it into VRAM at $10000 and turns the copper on. The list sets palette entry 6 (BASIC's
+// blue background) a different colour on every line.
+
+// ---- The copper's instructions: each writes one 32-bit word, low byte first --------------------------------------
+
+void Word(uint w)
+{
+    .byte @(w & 0xff), @((w >> 8) & 0xff), @((w >> 16) & 0xff), @(w >> 24)
+}
+
+uint NextLine(bool nextLine, int bit) => nextLine ? 1u << bit : 0;
+
+// MOVE: write two registers (by register number; 0 to 5 means none)
+void Move(int regA, int valueA, int regB = 0, int valueB = 0, bool nextLine = false) =>
+    Word((0u << 29) | NextLine(nextLine, 28) | ((uint)regA << 22) | ((uint)valueA << 14) | ((uint)regB << 8) | (uint)valueB);
+
+// POKE: write a byte of VRAM
+void Poke(int address, int value, bool nextLine = false) =>
+    Word((1u << 29) | NextLine(nextLine, 25) | ((uint)address << 8) | (uint)value);
+
+// POKE2: write two bytes at an even address from $1F000 to $1FFFE: the palette, sprite attributes or the PSG
+void Poke2(int address, int value, bool nextLine = false) =>
+    Word((2u << 29) | NextLine(nextLine, 27) | ((uint)((address >> 1) & 0x7ff) << 16) | (uint)value);
+
+// WAIT: until a line is about to be drawn, or with a dot, until the display reaches that line and dot
+void Wait(int line, int dot = -1) =>
+    Word((3u << 29) | ((uint)line << 10) | (dot < 0 ? 0 : (1u << 20) | (uint)dot));
+
+// JUMP: carry on from a word address (the VRAM address / 4)
+void Jump(int wordAddress) => Word((4u << 29) | (uint)wordAddress);
+
+// END: stop until the next frame
+void End() => Word(5u << 29);
+
+// IRQ: raise the line interrupt
+void Irq() => Word(6u << 29);
+
+// ---- The sky -------------------------------------------------------------------------------------------------------
 
 // the sky's colour on each line, 12-bit $0RGB: deep blue at the top, through blue to a pale glow at the bottom,
 // dithered a line at a time to hide the steps between colours
@@ -24,6 +58,10 @@ int Sky(int line)
     return (Mix(r0, r1) << 8) | (Mix(g0, g1) << 4) | Mix(b0, b1);
 }
 
+const int PALETTE_6 = 0x1fa0c;
+
+// ---- The program ---------------------------------------------------------------------------------------------------
+
 BM.X16Header();
     jmp main
 
@@ -33,10 +71,8 @@ BM.X16Header();
 .const DATA0 $9f23
 .const CTRL $9f25
 
-.segment ZP $22 $2f
-    .padvar ushort lo_p         ; into sky_lo
-    .padvar ushort hi_p         ; into sky_hi
-    .padvar ushort count
+.segment ZP $22 $23
+    .padvar ushort src
 .endsegment
 
 .proc main
@@ -64,75 +100,28 @@ BM.X16Header();
     stz CTRL
     sei                     ; so the KERNAL's interrupt doesn't move ADDR0 while we write
 
-    ; the list, through DATA0, from VRAM $10000
+    ; copy the list to VRAM $10000, through DATA0
     stz ADDR_L
     stz ADDR_M
     lda #$11                ; increment 1, bank 1
     sta ADDR_H
-
-    ; POKE2 palette entry 6, line 0's colour
-    lda sky_lo
+    lda #<copper_list
+    sta src
+    lda #>copper_list
+    sta src+1
+.copy:
+    lda (src)
     sta DATA0
-    lda sky_hi
-    sta DATA0
-    lda #$06                ; $1FA0C >> 1 = $FD06: $506 in bits 26:16, opcode 010 in 31:29
-    sta DATA0
-    lda #$45
-    sta DATA0
-
-    ; WAIT line 2: the line in bits 18:10, opcode 011
-    stz DATA0
-    lda #2 << 2
-    sta DATA0
-    stz DATA0
-    lda #$60
-    sta DATA0
-
-    ; lines 2 to 479: POKE2 palette entry 6, then wait for the next line (bit 27)
-    lda #<(sky_lo + 2)
-    sta lo_p
-    lda #>(sky_lo + 2)
-    sta lo_p+1
-    lda #<(sky_hi + 2)
-    sta hi_p
-    lda #>(sky_hi + 2)
-    sta hi_p+1
-    lda #<478
-    sta count
-    lda #>478
-    sta count+1
-.line:
-    lda (lo_p)
-    sta DATA0
-    lda (hi_p)
-    sta DATA0
-    lda #$06
-    sta DATA0
-    lda #$4d                ; $45 with bit 27 set: then wait for the next line
-    sta DATA0
-    inc lo_p
-    bne lo_ok
-    inc lo_p+1
-.lo_ok:
-    inc hi_p
-    bne hi_ok
-    inc hi_p+1
-.hi_ok:
-    lda count
-    bne count_low
-    dec count+1
-.count_low:
-    dec count
-    lda count
-    ora count+1
-    bne line
-
-    ; END: opcode 101
-    stz DATA0
-    stz DATA0
-    stz DATA0
-    lda #$a0
-    sta DATA0
+    inc src
+    bne same_page
+    inc src+1
+.same_page:
+    lda src
+    cmp #<copper_list_end
+    bne copy
+    lda src+1
+    cmp #>copper_list_end
+    bne copy
 
     ; the copper: the list's word address ($10000 / 4 = $4000), then on. It starts at the next vertical blank
     lda #$0e                ; DCSEL 7
@@ -147,13 +136,16 @@ BM.X16Header();
     rts
 .endproc
 
-.sky_lo:
-for (var i = 0; i < 480; i++)
+// ---- The copper list -----------------------------------------------------------------------------------------------
+
+.copper_list:
+// line 0's colour, set in vertical blank so it's there from the top
+Poke2(PALETTE_6, Sky(0));
+Wait(2);
+// then a colour on every line, each one waiting for the next line
+for (var line = 2; line < 480; line++)
 {
-    .byte @(Sky(i) & 0xff)
+    Poke2(PALETTE_6, Sky(line), nextLine: true);
 }
-.sky_hi:
-for (var i = 0; i < 480; i++)
-{
-    .byte @(Sky(i) >> 8)
-}
+End();
+.copper_list_end:
