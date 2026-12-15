@@ -15,6 +15,8 @@ Two kinds of image are here as well as the official releases:
 
 To install any of them, see [Installing a VERA Image](/veraimages/installing).
 
+For fun, there's also [the copper VERA](/veraimages/copper): an experiment that adds an Amiga-style copper to VERA, at the cost of the TV outputs.
+
 ## The images
 
 | Version | Based on | Image selector | Fixes | Download |
