@@ -331,6 +331,7 @@ body {
   color: var(--muted);
 }
 #main_content img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+#main_content video { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
 #main_content img.zoomable { cursor: zoom-in; }
 #main_content img.zoomable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lightbox:focus { outline: none; }
