@@ -99,6 +99,7 @@ Relative paths in a project file are resolved against one of two folders:
 | `veraFlash` | string | `""` | VERA's SPI flash (2MB, which holds its bitstreams) at the start, from a file. It's only read. Without it the flash starts erased. See [VERA's flash](#veras-flash). |
 | `veraFlashOutput` | string | `""` | Where to save all of VERA's flash when the session ends. |
 | `veraJp1` | bool | `false` | Start with VERA's JP1 jumper closed, which sends VERA's SPI chip select to its flash rather than the SD card. |
+| `record` | [Record](#record) | `null` | Video recording to MP4: the whole session, or the settings for `.capturevideo` and the Start Video Recording command. |
 | `debugMode` | [DebugMode](/basic/projectfile#debugging-basic-without-the-extension) | `null` | Debug something other than the 6502 code with a plug-in, eg BASIC or C. See [BASIC Project Files](/basic/projectfile#debugging-basic-without-the-extension) and [Oscar64 Settings](/oscar64/settings#using-it-without-the-extension). |
 | `romSource` | [RomSource](#romsource)[] | `[]` | Files to load into ROM banks. |
 | `compileOptions` | [CompileOptions](#compileoptions) | `null` | Compilation options. |
@@ -146,6 +147,28 @@ The emulator has the flash too, so a program that writes it can be tried safely:
 The flash answers the commands flash tools use: read ID (`$9f`), unique ID (`$4b`), status (`$05`), write enable and disable (`$06`, `$04`), read (`$03`), fast read (`$0b`), page program (`$02`), and 4K and 64K erase (`$20`, `$d8`). It's never busy. As on the chip, programming only clears bits and wraps within its 256 byte page, and an erase or program needs a write enable first.
 
 The emulator doesn't reload VERA from the flash: what's written there doesn't change how VERA behaves.
+
+## record
+
+Settings for [video recording](/debugger/videorecording), which needs ffmpeg.
+
+| Name | Type | Optional | Description |
+| ---- | ---- | -------- | ----------- |
+| `path` | string | Yes | The MP4 to write, relative to the project. `{date}` becomes the date and time, `{n}` the first free number. Defaults to `recordings/capture-{n}.mp4`. |
+| `wholeSession` | bool | Yes | Record from the start of the session to the end. Defaults to `false`. |
+| `scale` | int | Yes | Whole number scale for the 640x480 display, nearest neighbour so pixels stay sharp. Defaults to `2`, which compresses better than `1`. |
+| `lossless` | bool | Yes | If the encoder can't keep up, wait for it rather than repeat frames. Every frame is kept, but the emulator can slow down. Defaults to `false`. |
+| `ffmpegPath` | string | Yes | The ffmpeg to use. Found on the `PATH` if not set. |
+
+```json
+{
+    "record": {
+        "wholeSession": true,
+        "path": "recordings/session-{date}.mp4",
+        "scale": 2
+    }
+}
+```
 
 ## files
 

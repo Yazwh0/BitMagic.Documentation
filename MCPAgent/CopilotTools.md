@@ -6,7 +6,7 @@ description: Let GitHub Copilot Chat read and amend X16 state, send input and re
 ---
 # Copilot Tools
 
-BitMagic registers a set of tools with VSCode's own Language Model API, so GitHub Copilot Chat can work with an active debug session: read X16 state, amend memory, send keyboard and mouse input, and record the audio. There's nothing to install or configure: they ship with the extension and show up in Copilot Chat's tool list as soon as a BitMagic session is running.
+BitMagic registers a set of tools with VSCode's own Language Model API, so GitHub Copilot Chat can work with an active debug session: read X16 state, amend memory, send keyboard and mouse input, and record the audio or video. There's nothing to install or configure: they ship with the extension and show up in Copilot Chat's tool list as soon as a BitMagic session is running.
 
 ## How this differs from X16M
 
@@ -58,6 +58,13 @@ Memory space names match the rest of the debugger: `main` (currently-banked CPU-
 | ---- | ----------- |
 | `#x16StartAudioRecording` | Records the audio output (the VERA PSG and PCM, and the YM2151, mixed) to a 16-bit stereo WAV file at 48828Hz, overwriting any existing file. It's taken straight from the emulator's output, so it captures the real audio even when the window is muted, and nothing is written while the session is stopped or paused, so the file plays back without gaps. The path can be absolute or relative to the project's folder. One recording at a time. |
 | `#x16StopAudioRecording` | Stops the recording and finalises the WAV file, reporting its path and the length recorded. A recording is also stopped when the session ends. |
+
+### Video
+
+| Tool | Description |
+| ---- | ----------- |
+| `#x16StartVideoRecording` | Records the display and audio to an MP4, which needs ffmpeg. One video frame per emulated frame with its audio, so nothing is recorded while the session is stopped. The path is relative to the project's folder, and defaults to the project's `record.path`. See [Video Recording](/debugger/videorecording). |
+| `#x16StopVideoRecording` | Stops the video recording, however it was started, and waits for the MP4 to be written. |
 
 ### Reference
 

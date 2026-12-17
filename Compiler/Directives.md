@@ -275,6 +275,24 @@ Tells the debugger that your program has loaded `filename` into memory at `addre
 
 The debugger picks up files loaded through the KERNAL on its own. `.debugload` is for the cases it can't see: a program that loads code with its own SD-card routine, a custom loader, or a copy from a cartridge. Put it on the line after the load has finished.
 
+### .capturevideo
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `action` | `start`, `stop` or `call` | What to do. |
+| `filename` | string | Optional. The MP4 to write, relative to the project. Not for `stop`. |
+
+Records the display and audio to an MP4 when the next line runs. `start` begins a recording, `stop` finishes it, and `call`, on the first line of a routine, records until that call returns. Nothing is emitted into the binary. See [Video Recording](/debugger/videorecording).
+
+```bmasm
+.proc title_screen
+    .capturevideo call "recordings/title.mp4"   ; records until the rts
+    jsr fade_in
+    jsr wait_for_key
+    rts
+.endproc
+```
+
 ### .debugalias
 
 | Parameter | Type | Description |

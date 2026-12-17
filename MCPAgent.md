@@ -91,7 +91,7 @@ X16M runs the copy of `X16D` bundled alongside it by default, and that's the one
 
 ## Available tools
 
-Standard DAP is covered, plus X16-specific tools for VERA layers/sprites/palette, hardware breakpoints, CPU history, memory scanning, keyboard/mouse input, and recording the audio output.
+Standard DAP is covered, plus X16-specific tools for VERA layers/sprites/palette, hardware breakpoints, CPU history, memory scanning, keyboard/mouse input, and recording the audio, or the display and audio to an MP4.
 
 | Tool | Description |
 | ---- | ----------- |
@@ -127,6 +127,8 @@ Standard DAP is covered, plus X16-specific tools for VERA layers/sprites/palette
 | `press_nmi()` | Presses the NMI button, the same as the emulator window's icon menu. The SMC holds the NMI line for 300ms of emulated time, so the CPU takes one NMI and a second press within that is ignored. If the target is paused, the NMI is taken once it runs. Works when attached to a session you don't own. |
 | `start_audio_recording(path)` | Records the running target's audio output (the VERA PSG and PCM, and the YM2151, mixed) to a 16-bit stereo WAV file at 48828Hz, overwriting any existing file. It's taken straight from the emulator's output, so it captures the real audio even when the window is muted, and only covers time the emulator is actually running: nothing is written while stopped at a breakpoint or paused, so the file plays back without gaps. One recording at a time. Use an absolute `path`; a relative one is only accepted when this session launched the project, and is resolved against the project's folder. Missing folders are created. Works when attached to a session you don't own. |
 | `stop_audio_recording()` | Stops the recording and finalises the WAV file, reporting its path and the length recorded (emulated running time only). A recording is also stopped when the session ends. |
+| `start_video_recording(path?, scale?, lossless?)` | Records the display and audio to an MP4, which needs ffmpeg. One video frame per emulated frame with the audio played during it, so nothing is recorded while stopped and the two stay in step at any speed. `path` is relative to the project, with `{date}` and `{n}` placeholders, and defaults to the project's `record.path`. One recording at a time. See [Video Recording](/debugger/videorecording). Works when attached to a session you don't own. |
+| `stop_video_recording()` | Stops the video recording, however it was started, and waits for the MP4 to be written. Reports the file, its length and how many frames were repeated because the encoder fell behind. |
 | `take_snapshot()` | Takes a snapshot of the machine (CPU, RAM, banked RAM, VERA including the screen, the other chips, the call stack and the instruction history) that `restore_snapshot` can go back to. Works while running, the target carries on afterwards, as well as while paused. Snapshots are kept for the session only, and are the same ones the [Frame Control view](/debugger/debugging#snapshots) shows. They don't include the SD card, the modem or the YM2151. Works when attached to a session you don't own. |
 | `list_snapshots()` | Lists the session's snapshots with their id, name, time, frame and beam position. |
 | `get_snapshot(id)` | Returns a snapshot's details and a 200x131 picture of the full 800x525 beam area when it was taken. |

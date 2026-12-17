@@ -50,6 +50,8 @@
       url: /debugger/spriteviewer
     - title: CPU Profiler
       url: /debugger/cpuprofiler
+    - title: Video Recording
+      url: /debugger/videorecording
     - title: Multiline Template Code
       url: /debugger/multiline-template-code
     - title: ca65 Projects
