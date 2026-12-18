@@ -63,7 +63,7 @@ Keep each `vm` read to 512 bytes or less over WiFi.
 
 ## Switching between bitstreams
 
-VERA's flash can hold four bitstreams. With a VERA that supports it ([boot-image-select](https://github.com/Yazwh0/vera-module/tree/boot-image-select)), writing `$80` to `$83` to CTRL (`$9f25`) reloads VERA from image 0 to 3, and reset always comes back to image 0. That means a test build can be tried on the X16 without touching the VERA it starts with.
+VERA's flash can hold four bitstreams. With a VERA that supports it (my own, unofficial [boot-image-select](https://github.com/Yazwh0/vera-module/tree/boot-image-select) branch, not part of any VERA release), writing `$80` to `$83` to CTRL (`$9f25`) reloads VERA from image 0 to 3, and reset always comes back to image 0. That means a test build can be tried on the X16 without touching the VERA it starts with.
 
 `hardware/veraflash` is a BitMagic program that writes the flash from the X16, through VERA's SPI registers with JP1 closed:
 

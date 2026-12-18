@@ -7,6 +7,8 @@ image: /Images/CopperBars.png
 ---
 # The Copper VERA, an Experiment
 
+> **I am not part of the VERA team.** This is my own unofficial experiment, not made, endorsed or supported by the VERA team or the Commander X16 project, and not a proposal for VERA.
+
 What if VERA had a copper? On the Amiga, the copper was a tiny processor beside the display that changed the hardware's registers as the screen was drawn: a new colour on every line, sprites reused further down, the screen split into parts. This is a VERA with one, for you to play with.
 
 It's an experiment, not a version of VERA. To make room for the copper I took out the composite and RGB outputs, so it only works on a VGA monitor, and it's not something to keep in your X16. Think of it as a *what could have been*.

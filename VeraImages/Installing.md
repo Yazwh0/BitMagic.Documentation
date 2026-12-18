@@ -6,6 +6,8 @@ description: Back up your X16's VERA, then update it, or set it up to switch bet
 ---
 # Installing a VERA Image
 
+> **I am not part of the VERA team.** `VERAFLASH.PRG` and the unofficial images on these pages are my own work, not made, endorsed or supported by the VERA team or the Commander X16 project. Please don't take problems with them to the VERA team.
+
 `VERAFLASH.PRG` writes VERA images to VERA's flash chip from the X16 itself. You can use it two ways:
 
 - **A plain update:** replace the VERA your X16 starts with.

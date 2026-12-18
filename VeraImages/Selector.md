@@ -6,6 +6,8 @@ description: How a VERA with the image selector switches between images in its f
 ---
 # How the Image Selector Works
 
+> **I am not part of the VERA team.** The image selector is my own unofficial change to VERA, not part of any VERA release, and isn't endorsed or supported by the VERA team or the Commander X16 project.
+
 VERA is a Lattice iCE40UP5K FPGA. It has no design of its own when it's powered: it loads one, its *image* (a bitstream), from the flash chip beside it. The image selector lets a running VERA load a different image from that flash, so one X16 can carry several VERAs and change between them without a programmer or a reset.
 
 ## Reloading, before the selector
@@ -39,7 +41,7 @@ The FPGA finds images through a **boot table** at the start of the flash: five e
 | Image 2 | `$000060` | Reload with `$82` |
 | Image 3 | `$000080` | Reload with `$83` |
 
-Only the boot table's place is fixed by the FPGA. Where the images go is our choice. `VERAFLASH.PRG` puts each in its own 128K, leaving room for an image (about 102K):
+Only the boot table's place is fixed by the FPGA. Where the images go is my choice. `VERAFLASH.PRG` puts each in its own 128K, leaving room for an image (about 102K):
 
 | Address | Contents |
 | ------- | -------- |
@@ -100,7 +102,7 @@ The boot table is five small command lists, 32 bytes apart. The FPGA fixes where
 
 ### Why the Commander X16's VERA works without a boot table
 
-The Commander X16 team writes VERA's flash with the bitstream file as it comes out of Lattice's tools, starting at `$000000`, with no boot table. That file doesn't start with the sync word: it opens with a description of the build, a comment (`FF 00`, then text such as the tool and the date, then `00 FF`). The configuration engine doesn't read comments, or anything else, before a sync word: it discards every byte until it has seen `7E AA 99 7E`, and the comment contains no sync word, so it's passed over like padding. On our X16 the sync word comes after the comment, at `$26`. At power on the engine reads from `$00`, discards the comment, finds the sync word at `$26`, and loads the VERA that follows.
+The Commander X16 team writes VERA's flash with the bitstream file as it comes out of Lattice's tools, starting at `$000000`, with no boot table. That file doesn't start with the sync word: it opens with a description of the build, a comment (`FF 00`, then text such as the tool and the date, then `00 FF`). The configuration engine doesn't read comments, or anything else, before a sync word: it discards every byte until it has seen `7E AA 99 7E`, and the comment contains no sync word, so it's passed over like padding. On my X16 the sync word comes after the comment, at `$26`. At power on the engine reads from `$00`, discards the comment, finds the sync word at `$26`, and loads the VERA that follows.
 
 The same thing makes VERA's reset bit work. Writing `$80` to CTRL warm boots image 0, which starts reading at `$20`: part way through the comment, but still before the sync word, so the rest of the comment is discarded and the engine finds the same sync word at `$26`. Nothing about that was designed for warm booting: it works because the comment happens to be longer than `$20` bytes. Images 1 to 3 would start reading at `$40` to `$80`. That's inside the VERA's own commands, after the file's only sync word, so there's nothing for the engine to find, and no image loads. That's why the boot table is needed for images 1 to 3, and why `VERAFLASH.PRG` writes a copy of the VERA that's there to image 0 before installing it, so the X16 starts the same VERA as before.
 
@@ -116,9 +118,9 @@ It's the layout of the flash that matters here, not which VERA is running: the d
 ### Sources
 
 - The sync word, the command format, and loading the logic and block RAM: [Project IceStorm](https://prjicestorm.readthedocs.io/en/latest/format.html)'s description of the bitstream.
-- The boot table entries (`92`, `44`, `82` and `01 08`), and where warm boots start reading: Lattice's `icemulti`, which writes them, and our X16, which switches with them.
+- The boot table entries (`92`, `44`, `82` and `01 08`), and where warm boots start reading: Lattice's `icemulti`, which writes them, and my X16, which switches with them.
 - The CRC: checked against three real VERA bitstreams.
-- How the iCE40 reads the flash at power on, and that `03` in the boot address is the read command: Lattice's iCE40 programming and configuration guide (TN1248) and `icemulti`. We haven't checked these against the hardware.
+- How the iCE40 reads the flash at power on, and that `03` in the boot address is the read command: Lattice's iCE40 programming and configuration guide (TN1248) and `icemulti`. I haven't checked these against the hardware.
 
 ## After a reload
 
@@ -157,7 +159,7 @@ From assembly:
     jsr $FF81           ; CINT: set the screen up again
 ```
 
-A program has no way to tell whether an image is in the flash, or whether the running VERA has the selector. If the image is empty, or VERA hasn't got the selector, the screen stays blank or VERA reloads image 0: press reset to get back. Our builds' version numbers end in `01` or `11` when they have the selector, so `HELP`, or reading VERA's version (DCSEL 63, `$9F29` to `$9F2C`), shows whether switching will work.
+A program has no way to tell whether an image is in the flash, or whether the running VERA has the selector. If the image is empty, or VERA hasn't got the selector, the screen stays blank or VERA reloads image 0: press reset to get back. My builds' version numbers end in `01` or `11` when they have the selector, so `HELP`, or reading VERA's version (DCSEL 63, `$9F29` to `$9F2C`), shows whether switching will work.
 
 ## Why reset comes back to image 0
 

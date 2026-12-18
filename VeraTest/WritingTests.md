@@ -29,7 +29,7 @@ Other files in the test's folder:
 | Name | Type | Optional | Description |
 | ---- | ---- | -------- | ----------- |
 | `emulator.args` | text | Yes | Options for X16E. `--fxfixed` makes the emulator behave like the official one where the hardware's VERA FX has bugs, which is what a fixed VERA should match. |
-| `known-bug` | text | Yes | The test shows a bug in VERA as released. The first line says what it is, the second where the fix is. Failing is then reported as `KNOWN` rather than `FAIL`. |
+| `known-bug` | text | Yes | The test shows what you believe is a bug in VERA as released (your reading, not VERA's maintainers'). The first line says what it is, the second where the fix is. Failing is then reported as `KNOWN` rather than `FAIL`. |
 | `test.txt` | bus script | Yes | A bus script to run after the first `stp`, in place of the second half of the program. |
 
 ```text

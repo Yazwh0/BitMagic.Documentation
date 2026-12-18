@@ -7,6 +7,8 @@ image: /Images/SpriteEffects.png
 ---
 # Sprite Effects, an Experiment
 
+> **I am not part of the VERA team.** This is my own unofficial experiment, not made, endorsed or supported by the VERA team or the Commander X16 project, and not a proposal for VERA.
+
 What if a sprite could change the layers above it, rather than only drawing over them? A shadow that darkens the wall it passes over, a lantern that lights the bricks round it, frost that turns them icy, or a porthole cut right through the wall to the sky behind. This is a VERA that can, for you to play with.
 
 It's an experiment, not a version of VERA. Unlike [the copper VERA](/veraimages/copper) it keeps everything VERA does, the composite and RGB outputs included, and with the effects off it behaves exactly as VERA does now. It's been run on a real X16.

@@ -6,6 +6,8 @@ description: VERA images for the Commander X16, the official releases and builds
 ---
 # VERA Images
 
+> **I am not part of the VERA team.** Apart from the official releases, which are linked to where they're published, the images here are my own unofficial builds. They aren't made, endorsed or supported by the VERA team or the Commander X16 project, and the fixes in them are my own work, offered to vera-module but not part of any release. Please don't take problems with them to the VERA team. For VERA itself, go to [X16Community/vera-module](https://github.com/X16Community/vera-module).
+
 VERA is the X16's video chip, an FPGA that loads its design (its *image*, or bitstream) from a flash chip when the X16 starts. You can replace that image from the X16 itself, to update VERA or to try a newer one.
 
 Two kinds of image are here as well as the official releases:
@@ -28,11 +30,11 @@ For fun, there are two experiments too: [the copper VERA](/veraimages/copper), w
 | 48.0.110 | 48.0.1 | | Yes | [VERA_48.0.110.zip](/VeraImages/files/VERA_48.0.110.zip) |
 | 48.0.111 | 48.0.1 | Yes | Yes | [VERA_48.0.111.zip](/VeraImages/files/VERA_48.0.111.zip) |
 
-The source for each of our builds is a branch of [Yazwh0/vera-module](https://github.com/Yazwh0/vera-module): [0.3.201](https://github.com/Yazwh0/vera-module/tree/v0.3.2-selector), [48.0.101](https://github.com/Yazwh0/vera-module/tree/boot-image-select-101), [48.0.110](https://github.com/Yazwh0/vera-module/tree/fixes-110) and [48.0.111](https://github.com/Yazwh0/vera-module/tree/fixes-selector-111).
+The source for each of my builds is a branch of [Yazwh0/vera-module](https://github.com/Yazwh0/vera-module): [0.3.201](https://github.com/Yazwh0/vera-module/tree/v0.3.2-selector), [48.0.101](https://github.com/Yazwh0/vera-module/tree/boot-image-select-101), [48.0.110](https://github.com/Yazwh0/vera-module/tree/fixes-110) and [48.0.111](https://github.com/Yazwh0/vera-module/tree/fixes-selector-111).
 
-Our builds keep the official version and add two digits to the build number: `01` for the image selector, `10` for the fixes and `11` for both. `HELP` in BASIC shows which VERA is running.
+My builds keep the official version and add two digits to the build number: `01` for the image selector, `10` for the fixes and `11` for both. `HELP` in BASIC shows which VERA is running.
 
-All four of our builds have been run on an X16 with the test programs below, and behaved as expected: the fixes builds pass every test, and the others show the bugs the fixes are for.
+All four of my builds have been run on an X16 with the test programs below, and behaved as expected: the fixes builds pass every test, and the others show the bugs the fixes are for.
 
 **Which one?** For the latest VERA with everything, and the option to switch, 48.0.111. To keep the VERA your X16 came with but be able to try others, 0.3.201.
 

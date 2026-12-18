@@ -2,12 +2,18 @@
 layout: home
 title: VERA Testing
 permalink: /veratest/
-description: Test changes to VERA's Verilog in simulation, checked pixel for pixel against the BitMagic emulator.
+description: Play with changes to VERA's Verilog, test the existing versions, and check emulators against the real thing, pixel for pixel. An independent project, not part of the VERA team's work.
 image: /Images/VeraTestDiff.png
 ---
 # VERA Testing
 
-[BitMagic.VeraTest](https://github.com/Yazwh0/BitMagic.VeraTest) runs VERA's Verilog in simulation and checks it against the BitMagic emulator. It's for anyone changing VERA: you can see whether a fix works, and that nothing else broke, before anything goes near an FPGA.
+> **I am not part of the VERA team.** VERA Testing is an independent, personal project. It isn't part of, endorsed by or connected with VERA, vera-module or the Commander X16 project, and nothing here speaks for them. The tests, the `known-bug` notes and the branches on my fork ([Yazwh0/vera-module](https://github.com/Yazwh0/vera-module)) are my own work and my own opinion, not official. For anything about VERA itself, go to [X16Community/vera-module](https://github.com/X16Community/vera-module) and follow what it asks.
+
+[BitMagic.VeraTest](https://github.com/Yazwh0/BitMagic.VeraTest) runs VERA's Verilog in simulation alongside an emulator, so you can:
+
+- **Play with changes to VERA:** try an idea and see what it does, in simulation, then on an X16 without replacing the VERA it starts with.
+- **Test the existing versions:** run the tests against any release or branch of VERA, and on real hardware.
+- **Check emulators against the real thing:** the same program runs on both, and every difference shows up, pixel for pixel. BitMagic's emulator is the one supported so far.
 
 ## How it works
 
@@ -54,14 +60,14 @@ KNOWN  fx_line_4bpp: steep 4bpp lines from FX line draw go straight down, or two
 | ------ | ------- |
 | `PASS` | VERA drew the same screen as the emulator, and every read was right. |
 | `FAIL` | It didn't. `veratest.log` in the test's folder says how. |
-| `KNOWN` | It fails, but the test is for a bug VERA is known to have. |
+| `KNOWN` | It fails, but the test is for what I believe is a bug in VERA as released (its `known-bug` file says what). This is my reading, not something VERA's maintainers have agreed to. |
 | `FIXED` | A test for a known bug passes, so the VERA being tested fixes it. |
 
 Each test's folder gets `frame.png` (what VERA drew), `reference.png` (the emulator) and `diff.png`, with matching pixels dimmed. Differences are red where only VERA drew something, green where only the emulator did, and yellow where both did but in different colours.
 
 ## Testing a change to VERA
 
-The submodule is pinned to the current release. To test a branch, check it out in `vera`:
+The submodule is pinned to the current release. To test a branch, check it out in `vera` (this example is from my own fork, not official):
 
 ```text
 git -C vera fetch https://github.com/Yazwh0/vera-module fix-4bpp-line
@@ -70,6 +76,8 @@ git -C vera checkout FETCH_HEAD
 ```
 
 Or change the Verilog in `vera` directly: the simulation is rebuilt whenever anything in it changes.
+
+If you want to offer a change to VERA, that's between you and vera-module's maintainers: how problems are reported and which changes are taken is entirely up to them, so check [X16Community/vera-module](https://github.com/X16Community/vera-module) and do what it asks. Results from here (simulation, timing and hardware) may help, but they aren't official.
 
 ## Example
 
