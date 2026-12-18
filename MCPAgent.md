@@ -37,8 +37,7 @@ This puts `x16m` on your PATH, so registering it with Claude Code is a direct co
 claude mcp add x16m --scope user -- x16m
 ```
 
-A .NET tool doesn't auto-update. To pick up a newer version later, run
-`dotnet tool update -g BitMagic.X16M`.
+It keeps itself up to date: see [Updates](#updates).
 
 ### Download a build
 
@@ -55,6 +54,26 @@ claude mcp add x16m --scope user -- "$(pwd)/X16M"
 ```
 
 Either way it bundles a copy of `X16D` alongside it, so there's nothing else to configure beyond a ROM (see [below](#a-rom)), and the registration lives in your own `~/.claude.json`, never in a project file. On Linux, the bundled `X16D` has the same [prerequisites](/debugger/#linux-prerequisites) as the debugger: glibc 2.34 or later, OpenAL, OpenGL and an X11 or Wayland display.
+
+### Updates
+
+Installed as a .NET tool, X16M updates itself. Once a day it checks nuget.org in the background, and when there's a newer version it says so to your agent. When the last X16M session closes normally, a short-lived updater runs `dotnet tool update` and then exits. Nothing is left running, and nothing is updated while X16M is in use:
+
+- If another X16M from the same install is still running, the update waits for that one to close.
+- A session that is killed rather than closed doesn't update. The next one that closes normally does.
+- Any `X16D` an earlier X16M left running is stopped first, as it would stop the old version being removed.
+
+A prerelease install (`--prerelease`) follows prereleases; a release install only moves to releases. A downloaded build, or one built from source, never replaces itself: a download tells your agent when there's a newer one, and a build from source doesn't check at all.
+
+Ask your agent to call `get_x16m_version` to see the version, the newest one known, how the last update went and how to roll back. What it did is logged to `x16m.log` in `%LOCALAPPDATA%\BitMagic\x16m` on Windows, `~/.local/share/BitMagic/x16m` on Linux.
+
+| Setting | Effect |
+| ------- | ------ |
+| `X16M_AUTO_UPDATE=on` | The default: check daily, update when the last session closes. |
+| `X16M_AUTO_UPDATE=notify` | Check and tell your agent, but don't update. |
+| `X16M_AUTO_UPDATE=off`, or `--no-update` | Don't check at all. It's also off when `CI=true`. |
+
+To go back a version, set `X16M_AUTO_UPDATE=notify` so it doesn't update straight back, close every X16M session, then run `dotnet tool update -g BitMagic.X16M --version <version> --allow-downgrade`. To update by hand at any time, close X16M and run `dotnet tool update -g BitMagic.X16M`.
 
 ### A ROM
 
@@ -137,6 +156,7 @@ Standard DAP is covered, plus X16-specific tools for VERA layers/sprites/palette
 | `delete_snapshot(id)` | Deletes a snapshot, freeing its memory (about 17MB each). |
 | `disconnect()` | Ends the debug session. |
 | `fetch_rom(destinationFolder?)` | Downloads the latest X16 ROM from the official x16-rom releases and saves `rom.bin` to your BitMagic folder, where `launch_project` finds it, or to `destinationFolder` if given. Overwrites any `rom.bin` already there, so it also updates to the latest ROM. Doesn't need a debug session. See [A ROM](#a-rom). |
+| `get_x16m_version(checkNow?)` | Reports X16M's version and how it was installed, whether it updates itself, the newest version it knows of, how the last update went and how to roll back. `checkNow: true` checks nuget.org straight away rather than waiting for the daily check. Doesn't need a debug session. See [Updates](#updates). |
 
 ## Compiling without a session
 
