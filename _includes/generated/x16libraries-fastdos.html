@@ -1,0 +1,17 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> FastDos:initialise      </span><span style="color:#8F8F8F;font-style:italic">; uses the kernal, and sets RAM_BANK to Fastdos's bank</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">filename</span></span>
+<span class="line"><span style="color:#B5E853">    ldy</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">filename</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> FastDos:open_file</span></span>
+<span class="line"><span style="color:#B5E853">    bcs</span><span style="color:#EAEAEA"> not_found</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.next_sector:</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> FastDos:wait_for_data   </span><span style="color:#8F8F8F;font-style:italic">; 512 bytes are now ready to read from SPI_DATA</span></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; ...</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> SPI_DATA                </span><span style="color:#8F8F8F;font-style:italic">; then the 2 CRC bytes</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> SPI_DATA</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> FastDos:read_next_sector</span></span>
+<span class="line"><span style="color:#B5E853">    bra</span><span style="color:#EAEAEA"> next_sector</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.filename:</span></span>
+<span class="line"><span style="color:#EAEAEA">    BM.Bytes(BM.StringToPetscii(</span><span style="color:#E6DB74">"DATA    BIN"</span><span style="color:#EAEAEA">))</span><span style="color:#8F8F8F;font-style:italic">;</span></span></code></pre>

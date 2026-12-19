@@ -1,0 +1,17 @@
+    jsr FastDos:initialise      ; uses the kernal, and sets RAM_BANK to Fastdos's bank
+
+    ldx #<filename
+    ldy #>filename
+    jsr FastDos:open_file
+    bcs not_found
+
+.next_sector:
+    jsr FastDos:wait_for_data   ; 512 bytes are now ready to read from SPI_DATA
+    ; ...
+    lda SPI_DATA                ; then the 2 CRC bytes
+    lda SPI_DATA
+    jsr FastDos:read_next_sector
+    bra next_sector
+
+.filename:
+    BM.Bytes(BM.StringToPetscii("DATA    BIN"));

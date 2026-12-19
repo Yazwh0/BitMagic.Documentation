@@ -1,0 +1,16 @@
+<pre class="shiki"><code><span class="line"><span style="color:#8F8F8F;font-style:italic">    ; effects on, for layer 1 (DCSEL 8)</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">8</span><span style="color:#B5E853"> &#x3C;&#x3C;</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">%10000010</span><span style="color:#8F8F8F;font-style:italic">          ; effects on, layer 1</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9F29</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; sprite 1's byte 1 ($1FC09): 4bpp, an effect sprite, ADD, image at $1E000 (address bits 16:13 = %1111)</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$09</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_L</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$fc</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_M</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$01</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_H</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">%0_1_00_1111</span><span style="color:#8F8F8F;font-style:italic">       ; mode 0, effect, op 00 (ADD), address 16:13</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span></code></pre>

@@ -1,0 +1,9 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">@(length)             </span><span style="color:#8F8F8F;font-style:italic">; the compressed length</span></span>
+<span class="line"><span style="color:#B5E853">    ldy</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">@(length)</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> Lz4:decompress_init</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">    Lz4.ChangeToRam(</span><span style="color:#FF79C6">0x1000</span><span style="color:#EAEAEA">)</span><span style="color:#8F8F8F;font-style:italic">;    // write the output to $1000</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.loop:</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> Lz4:decompress          </span><span style="color:#8F8F8F;font-style:italic">; reads 512 compressed bytes per call</span></span>
+<span class="line"><span style="color:#B5E853">    bcc</span><span style="color:#EAEAEA"> loop                    </span><span style="color:#8F8F8F;font-style:italic">; carry set once it's all done</span></span></code></pre>

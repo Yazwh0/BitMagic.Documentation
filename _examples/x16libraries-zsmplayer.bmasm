@@ -1,0 +1,10 @@
+import ZsmPlayer="Libraries/ZsmPlayer/zsmtiny.bmasm";
+
+ZsmPlayer.Create().WithPsg().UseZp().UseRamBank(2).Build();
+
+    jsr ZsmPlayer:init_player   ; the track is loaded at $a000 in bank 2
+
+.loop:
+    wai                         ; once a frame
+    jsr ZsmPlayer:tick
+    bra loop

@@ -1,0 +1,14 @@
+import ZsmPlayer="Libraries/ZsmPlayer/zsmtinier.bmasm";
+include "Apps/ZsmCompress/ZsmCompress.cs";
+
+var compressed = ZsmCompressor.Compress(File.ReadAllBytes(@"..\SONG.ZSM"), 2, 0xa000,
+    out var dictionarySize, out var dataSize, out var pcmSize, out var instrumentCode);
+File.WriteAllBytes(@"..\SONG.BIN", compressed);   // load this to $a000 in bank 2
+
+ZsmPlayer.Create().WithPsg().WithPcm().UseZp().UseRamBank(2).Build();
+
+place ZsmPlayer.code
+
+.scope ZsmPlayer
+@(instrumentCode)                                  ; plays each PCM instrument
+.endscope

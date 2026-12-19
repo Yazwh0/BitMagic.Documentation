@@ -1,0 +1,10 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">import</span><span style="color:#EAEAEA"> ZsmPlayer=</span><span style="color:#E6DB74">"Libraries/ZsmPlayer/zsmtiny.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">ZsmPlayer.Create().WithPsg().UseZp().UseRamBank(</span><span style="color:#FF79C6">2</span><span style="color:#EAEAEA">).Build()</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> ZsmPlayer:init_player   </span><span style="color:#8F8F8F;font-style:italic">; the track is loaded at $a000 in bank 2</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.loop:</span></span>
+<span class="line"><span style="color:#B5E853">    wai</span><span style="color:#8F8F8F;font-style:italic">                         ; once a frame</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> ZsmPlayer:tick</span></span>
+<span class="line"><span style="color:#B5E853">    bra</span><span style="color:#EAEAEA"> loop</span></span></code></pre>

@@ -1,0 +1,14 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">import</span><span style="color:#EAEAEA"> ZsmPlayer=</span><span style="color:#E6DB74">"Libraries/ZsmPlayer/zsmtinier.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">include</span><span style="color:#EAEAEA"> "Apps/ZsmCompress/ZsmCompress.cs"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">var</span><span style="color:#EAEAEA"> compressed </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> ZsmCompressor.Compress(File.ReadAllBytes(</span><span style="color:#E6DB74">@"..\SONG.ZSM"</span><span style="color:#EAEAEA">), </span><span style="color:#FF79C6">2</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">0xa000</span><span style="color:#EAEAEA">,</span></span>
+<span class="line"><span style="color:#B5E853">    out</span><span style="color:#B5E853"> var</span><span style="color:#EAEAEA"> dictionarySize, </span><span style="color:#B5E853">out</span><span style="color:#B5E853"> var</span><span style="color:#EAEAEA"> dataSize, </span><span style="color:#B5E853">out</span><span style="color:#B5E853"> var</span><span style="color:#EAEAEA"> pcmSize, </span><span style="color:#B5E853">out</span><span style="color:#B5E853"> var</span><span style="color:#EAEAEA"> instrumentCode)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#EAEAEA">File.WriteAllBytes(</span><span style="color:#E6DB74">@"..\SONG.BIN"</span><span style="color:#EAEAEA">, compressed)</span><span style="color:#8F8F8F;font-style:italic">;   // load this to $a000 in bank 2</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">ZsmPlayer.Create().WithPsg().WithPcm().UseZp().UseRamBank(</span><span style="color:#FF79C6">2</span><span style="color:#EAEAEA">).Build()</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">place</span><span style="color:#EAEAEA"> ZsmPlayer.code</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.scope</span><span style="color:#EAEAEA"> ZsmPlayer</span></span>
+<span class="line"><span style="color:#EAEAEA">@(instrumentCode)                                  </span><span style="color:#8F8F8F;font-style:italic">; plays each PCM instrument</span></span>
+<span class="line"><span style="color:#B5E853">.endscope</span></span></code></pre>

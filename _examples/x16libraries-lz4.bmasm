@@ -1,0 +1,9 @@
+    ldx #<@(length)             ; the compressed length
+    ldy #>@(length)
+    jsr Lz4:decompress_init
+
+    Lz4.ChangeToRam(0x1000);    // write the output to $1000
+
+.loop:
+    jsr Lz4:decompress          ; reads 512 compressed bytes per call
+    bcc loop                    ; carry set once it's all done

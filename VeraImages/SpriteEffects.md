@@ -126,24 +126,7 @@ The effects are on for layer 1 only, so the sky is never changed.
 
 Turning the effects on for layer 1, and making sprite 1 a shadow that darkens by one row with ADD -1. Its image is the shadow's shape, in colour 15 (-1) where it should darken and 0 elsewhere:
 
-```asm
-    ; effects on, for layer 1 (DCSEL 8)
-    lda #8 << 1
-    sta CTRL
-    lda #%10000010          ; effects on, layer 1
-    sta $9F29
-    stz CTRL
-
-    ; sprite 1's byte 1 ($1FC09): 4bpp, an effect sprite, ADD, image at $1E000 (address bits 16:13 = %1111)
-    lda #$09
-    sta ADDRx_L
-    lda #$fc
-    sta ADDRx_M
-    lda #$01
-    sta ADDRx_H
-    lda #%0_1_00_1111       ; mode 0, effect, op 00 (ADD), address 16:13
-    sta DATA0
-```
+{% include generated/spriteeffects-shadow.html %}
 
 The rest of the sprite's attributes (its address low byte, position, Z depth and size) are set as for any sprite.
 

@@ -31,6 +31,9 @@
     - title: Libraries
       url: /templateengine/libraries
 
+- title: X16 Libraries
+  url: /x16libraries
+
 - title: Debugger
   url: /debugger/
   children:
