@@ -1,0 +1,9 @@
+nuget K4os.Compression.LZ4, 1.3.8;
+using K4os.Compression.LZ4;
+
+var compressed = new byte[LZ4Codec.MaximumOutputSize(input.Length)];
+var length = LZ4Codec.Encode(input, 0, input.Length, compressed, 0, compressed.Length, LZ4Level.L12_MAX);
+Array.Resize(ref compressed, length);
+
+.data:
+    BM.Bytes(compressed);           ; the compressed data, for FromRam("Main:data")

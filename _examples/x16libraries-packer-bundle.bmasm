@@ -1,0 +1,6 @@
+var packed = Packer.Creating(@"..\app\DATA.BIN")
+    .ToVram(@"..\TILES.BIN", 0x00000)                // a file, to VRAM at $00000
+    .ToVram("map", mapData, 0x1b000)                 // or bytes made while building
+    .ToBankedRam(@"..\MUSIC.BIN", 3)                 // banks 3 onwards, from $a000
+    .ToBankedRam("level", levelData, 10, 0xb000)     // bank 10 from $b000, then bank 11 from $a000
+    .Write();                                        // compress everything, and write DATA.BIN

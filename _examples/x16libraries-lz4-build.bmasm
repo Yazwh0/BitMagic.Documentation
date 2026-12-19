@@ -1,0 +1,3 @@
+import Lz4="Libraries/Lz4/lz4.bmasm";
+
+Lz4.Create().FromRam("Main:data").ToRam().WithReadLength(512).Build();

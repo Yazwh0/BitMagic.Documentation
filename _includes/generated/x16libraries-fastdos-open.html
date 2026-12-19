@@ -1,0 +1,7 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">filename</span></span>
+<span class="line"><span style="color:#B5E853">    ldy</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">filename</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> FastDos:open_file</span></span>
+<span class="line"><span style="color:#B5E853">    bcs</span><span style="color:#EAEAEA"> not_found               </span><span style="color:#8F8F8F;font-style:italic">; carry set if it isn't there</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.filename:</span></span>
+<span class="line"><span style="color:#EAEAEA">    BM.Bytes(BM.StringToPetscii(</span><span style="color:#E6DB74">"DATA    BIN"</span><span style="color:#EAEAEA">))</span><span style="color:#8F8F8F;font-style:italic">;    ; 8.3, padded with spaces</span></span></code></pre>

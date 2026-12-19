@@ -1,0 +1,6 @@
+Packer.GenerateUnpack(packed, callBack: "keep_playing");
+
+.proc keep_playing              ; called after each sector is read
+    ; ... eg feed the music player
+    rts
+.endproc

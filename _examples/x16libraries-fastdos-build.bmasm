@@ -1,0 +1,3 @@
+import FastDos="Libraries/Fastdos/fastdos.bmasm";
+
+FastDos.Create().WithRamBank(1).Build();     // Fastdos keeps its data in bank 1

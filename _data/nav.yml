@@ -31,9 +31,6 @@
     - title: Libraries
       url: /templateengine/libraries
 
-- title: X16 Libraries
-  url: /x16libraries
-
 - title: Debugger
   url: /debugger/
   children:
@@ -149,6 +146,18 @@
   children:
     - title: Copilot Tools
       url: /mcpagent/copilottools
+
+- title: X16 Libraries
+  url: /x16libraries
+  children:
+    - title: ZsmPlayer
+      url: /x16libraries/zsmplayer
+    - title: Lz4
+      url: /x16libraries/lz4
+    - title: Fastdos
+      url: /x16libraries/fastdos
+    - title: Packer
+      url: /x16libraries/packer
 
 - title: Settings
   url: /settings

@@ -1,0 +1,7 @@
+    ldx #<filename
+    ldy #>filename
+    jsr FastDos:open_file
+    bcs not_found               ; carry set if it isn't there
+
+.filename:
+    BM.Bytes(BM.StringToPetscii("DATA    BIN"));    ; 8.3, padded with spaces

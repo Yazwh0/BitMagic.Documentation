@@ -1,0 +1,6 @@
+import Packer="Libraries/Packer/packer.bmasm";
+import FastDos="Libraries/Fastdos/fastdos.bmasm";
+import Lz4="Libraries/Lz4/lz4.bmasm";
+
+Lz4.Create().FromSpi().ToVram().ToRam().WithReadLengthXY().Build();
+FastDos.Create().WithRamBank(1).Build();

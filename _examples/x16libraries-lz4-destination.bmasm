@@ -1,0 +1,4 @@
+    Lz4.ChangeToRam(0x1000);        // write to RAM, from $1000
+    Lz4.ToRam(0x2000);              // still RAM, now from $2000
+    Lz4.ChangeToVram(0x00000);      // write to VRAM, from $00000
+    Lz4.ToVram(0x10000);            // still VRAM, now from $10000

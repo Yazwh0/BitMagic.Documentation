@@ -1,0 +1,16 @@
+    jsr FastDos:initialise      ; also sets RAM_BANK to Fastdos's bank
+
+    ldx #<filename
+    ldy #>filename
+    jsr FastDos:open_file       ; open DATA.BIN
+    bcs not_found
+
+    jsr FastDos:wait_for_data
+    jsr Packer:unpack           ; unpack everything to VRAM and banked RAM
+
+    ; ...
+
+.filename:
+    BM.Bytes(BM.StringToPetscii("DATA    BIN"));
+
+Packer.GenerateUnpack(packed);                       // the unpack proc, which ends in rts

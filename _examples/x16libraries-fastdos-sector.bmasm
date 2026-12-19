@@ -1,0 +1,2 @@
+    jsr FastDos:wait_for_data   ; 512 bytes are now ready to read from SPI_DATA
+    jsr FastDos:fill_current_data   ; or read them into $ae00

@@ -1,0 +1,9 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">nuget</span><span style="color:#E6DB74"> K4os.Compression.LZ4</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">1</span><span style="color:#EAEAEA">.</span><span style="color:#FF79C6">3</span><span style="color:#EAEAEA">.</span><span style="color:#FF79C6">8</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">using</span><span style="color:#EAEAEA"> K4os.Compression.LZ4</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">var</span><span style="color:#EAEAEA"> compressed </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> new</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">[LZ4Codec.MaximumOutputSize(input.Length)]</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">var</span><span style="color:#EAEAEA"> length </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> LZ4Codec.Encode(input, </span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">, input.Length, compressed, </span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">, compressed.Length, LZ4Level.L12_MAX)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#EAEAEA">Array.Resize(</span><span style="color:#B5E853">ref</span><span style="color:#EAEAEA"> compressed, length)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.data:</span></span>
+<span class="line"><span style="color:#EAEAEA">    BM.Bytes(compressed)</span><span style="color:#8F8F8F;font-style:italic">;           ; the compressed data, for FromRam("Main:data")</span></span></code></pre>
