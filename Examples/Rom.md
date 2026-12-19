@@ -99,6 +99,7 @@ Each part of the ROM is linked separately, so each part is a `cc65` entry in the
     ],
     "sourcePath": "kernal",
     "includes": [
+        "c:\\dev\\CC65\\lib\\cx16.lib",
         "c:\\dev\\CC65\\asminc\\longbranch.mac"
     ],
     "basePath": "x16-rom"

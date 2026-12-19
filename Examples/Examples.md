@@ -17,11 +17,16 @@ git clone --recurse-submodules https://github.com/Yazwh0/BitMagic.Examples.git
 
 {% comment %}
 The list and the example pages are generated from the READMEs in BitMagic.Examples
-by tools/examples/sync.mjs. Edit the README, then re-run the script.
+by tools/examples/sync.mjs. Edit the README, then re-run the script. The group
+headings come from each example's `group` in sync.mjs.
 {% endcomment %}
-{% for example in site.data.examples %}
-## [{{ example.title }}]({{ example.url }})
+{% assign groups = site.data.examples | group_by: "group" %}
+{% for group in groups %}
+## {{ group.name }}
 
-{{ example.description }}
-
+{: .example-list}
+{% for example in group.items -%}
+- [{{ example.title }}]({{ example.url }})
+  {{ example.description }}
+{% endfor %}
 {% endfor %}

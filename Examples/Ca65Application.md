@@ -14,7 +14,7 @@ BitMagic debugs the application using the debug file (`.dbg`) written by `ld65`,
 
 ## Building
 
-BitMagic can't build a ca65 application, so you'll need cc65 installed with `ca65` and `ld65` on your path. `.vscode/tasks.json` has a `Build` task that assembles and links the application:
+BitMagic can't build a ca65 application, so you'll need cc65 installed with `ca65` and `ld65` on your path. `.vscode/tasks.json` has a `Build` task that assembles and links the application. It runs automatically before the debugger starts:
 
 ```text
 ca65 -g -v --cpu 65c02 -g -t cx16 ./src/main.asm -l main.lst
