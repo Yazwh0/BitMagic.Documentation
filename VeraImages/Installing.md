@@ -41,7 +41,7 @@ Run `VERAFLASH.PRG` and press `B`. Close JP1 when it asks, and open it again whe
 ## A plain update
 
 1. Put the VERA you want on the SD card as `VERA0.BIN`.
-2. In `VERAFLASH.PRG`, press `0`. It checks the file (its size and the bitstream's own checksum), asks you to close JP1, then writes it to image 0 and reads it back. On a flash as shipped this is safe: your X16 doesn't start from image 0 yet.
+2. In `VERAFLASH.PRG`, press `0`. It checks the file (its size and the bitstream's own checksum) and shows its version, asks you to close JP1, then writes it to image 0 and reads it back. On a flash as shipped this is safe: your X16 doesn't start from image 0 yet.
 3. Press `I` to install the boot table. It checks image 0 is a whole VERA first. Then **don't reset or turn off until it says DONE**: between erasing the start of the flash and writing the boot table, VERA wouldn't start.
 4. Open JP1 and reset. Type `HELP` to see the VERA version.
 
@@ -67,7 +67,7 @@ If an image is empty or doesn't work, the screen stays blank after switching: pr
 
 | Key | Description |
 | --- | ----------- |
-| `S` | What's in the flash: the boot table, and what's in each image. |
+| `S` | What's in the flash: the boot table, and what's in each image, with its version. |
 | `Q` | Quit. |
 
 Every erase and write goes through one check that refuses anything outside what that step may change: images only for `0` to `3`, and only the boot table for `I`. Everything written is read back and compared.
