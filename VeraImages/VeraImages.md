@@ -32,7 +32,7 @@ For fun, there are two experiments too: [the copper VERA](/veraimages/copper), w
 
 The source for each of my builds is a branch of [Yazwh0/vera-module](https://github.com/Yazwh0/vera-module): [0.3.201](https://github.com/Yazwh0/vera-module/tree/v0.3.2-selector), [48.0.101](https://github.com/Yazwh0/vera-module/tree/boot-image-select-101), [48.0.110](https://github.com/Yazwh0/vera-module/tree/fixes-110) and [48.0.111](https://github.com/Yazwh0/vera-module/tree/fixes-selector-111).
 
-My builds keep the official version and add two digits to the build number: `01` for the image selector, `10` for the fixes and `11` for both. `HELP` in BASIC shows which VERA is running.
+My builds keep the official version and add two digits to the build number: `01` for the image selector, `10` for the fixes and `11` for both. `HELP` in BASIC shows which VERA is running. The version is in each file too, at the start of the comment before the bitstream (`VERA R48.0.111`) as in the official releases, so `VERAFLASH.PRG` can show which VERA is in each image.
 
 All four of my builds have been run on an X16 with the test programs below, and behaved as expected: the fixes builds pass every test, and the others show the bugs the fixes are for.
 
