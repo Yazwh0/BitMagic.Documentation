@@ -30,6 +30,8 @@ Other files in the test's folder:
 | ---- | ---- | -------- | ----------- |
 | `emulator.args` | text | Yes | Options for X16E. `--fxfixed` makes the emulator behave like the official one where the hardware's VERA FX has bugs, which is what a fixed VERA should match. |
 | `known-bug` | text | Yes | The test shows what you believe is a bug in VERA as released (your reading, not VERA's maintainers'). The first line says what it is, the second where the fix is. Failing is then reported as `KNOWN` rather than `FAIL`. |
+| `emulator-differs` | text | Yes | The emulator is known to differ from VERA in this test (the first line says how), so it's only checked against a baseline. |
+| `beam-sync` | empty | Yes | For when in a line something happens. VERA starts at the same place in the frame as the emulator did, and the frame compared is the one the accesses are made in, not the one after. The first `stp` should be before line 490 and the second after line 480 of the next frame. Put `--snapshot-screen-drawn` in `emulator.args`, so the emulator's screen is the frame as it drew it. |
 | `test.txt` | bus script | Yes | A bus script to run after the first `stp`, in place of the second half of the program. |
 
 ```text
@@ -60,6 +62,8 @@ frame frame.ppm    # draw a frame (a test.txt ends with this)
 | `skew <ns>` | Move the CPU's clock against VERA's, to try every phase between the two. |
 | `mark` / `at <n>` | Count CPU cycles from the mark, and wait until cycle `n`. |
 | `vsync` | Wait for vsync. |
+| `sync <n>` | Line the CPU's cycles up with VERA's beam: wait for the first dot of line 0, start a cycle on it, then wait `n` cycles. |
+| `capture` | Start capturing the next frame now, so it's one the accesses that follow are made in. `frame` then waits for it. |
 | `signal <name> <value>` | Check a register inside VERA, by its name in `top.v`, such as `signal fpga_boot_image_r 2`. |
 | `frame <file>` | Wait for the next whole frame, and save it. |
 
