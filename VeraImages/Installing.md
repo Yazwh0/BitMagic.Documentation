@@ -13,6 +13,8 @@ description: Back up your X16's VERA, then update it, or set it up to switch bet
 - **A plain update:** replace the VERA your X16 starts with.
 - **Switching:** keep a VERA with the image selector as the one your X16 starts with, and put up to three more in the flash to switch to. Reset always comes back to the first. This is how to try a new VERA without replacing yours.
 
+The images on these pages aren't compatible with the `CX16-UPDATE` tool, so use `VERAFLASH.PRG` for them.
+
 Writing VERA's flash can leave VERA unable to start if it goes wrong at the wrong moment, and then only a flash programmer (such as an XGecu T48 with a SOIC-8 clip) can bring it back. The tool checks everything it writes and tells you when not to reset, but read this page through before you start.
 
 ## What you need
