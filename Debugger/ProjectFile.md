@@ -95,7 +95,7 @@ Relative paths in a project file are resolved against one of two folders:
 | `cartridge` | string | `""` | Cartridge file to load. |
 | `wifi` | bool | `false` | Enable the [WiFi card](/emulator/wificard) at `$9fe0`. |
 | `rtc` | string | `"host"` | What the RTC starts at: `"host"` (the host's local date and time), `"stopped"` (stopped at 2000-01-01, as the chip is at power on) or a date and time, eg `"2026-01-01T12:00:00"`. The clock then runs with the emulated CPU, so it stops while the debugger is paused. Setting the time from the X16 never changes the host's. |
-| `fxFixed` | bool | `false` | Make VERA FX behave like the official emulator where it differs from the hardware. Off matches the hardware. See [FX fixed mode](#fx-fixed-mode). |
+| `fxFixed` | bool | `false` | Make VERA behave like the official emulator where it differs from the hardware: VERA FX, and the palette offset in 1bpp bitmaps. Off matches the hardware. See [FX fixed mode](#fx-fixed-mode). |
 | `veraFlash` | string | `""` | VERA's SPI flash (2MB, which holds its bitstreams) at the start, from a file. It's only read. Without it the flash starts erased. See [VERA's flash](#veras-flash). |
 | `veraFlashOutput` | string | `""` | Where to save all of VERA's flash when the session ends. |
 | `veraJp1` | bool | `false` | Start with VERA's JP1 jumper closed, which sends VERA's SPI chip select to its flash rather than the SD card. |
@@ -115,13 +115,14 @@ Relative paths in a project file are resolved against one of two folders:
 
 ## FX fixed mode
 
-The emulator's VERA FX follows the VERA Verilog ([`addr_data.v`](https://github.com/X16Community/vera-module/blob/main/fpga/source/addr_data.v) and [`mult_accum.v`](https://github.com/X16Community/vera-module/blob/main/fpga/source/mult_accum.v)), so it does what a real X16 does. In a few places that differs from the official emulator, and from the [VERA FX reference](https://github.com/X16Community/x16-docs/blob/master/X16%20Reference%20-%2010%20-%20VERA%20FX%20Reference.md). `fxFixed` switches those to the official emulator's behaviour:
+The emulator's VERA follows the VERA Verilog ([`addr_data.v`](https://github.com/X16Community/vera-module/blob/main/fpga/source/addr_data.v), [`mult_accum.v`](https://github.com/X16Community/vera-module/blob/main/fpga/source/mult_accum.v) and [`layer_renderer.v`](https://github.com/X16Community/vera-module/blob/main/fpga/source/graphics/layer_renderer.v)), so it does what a real X16 does. In a few places that differs from the official emulator, and from the [VERA FX reference](https://github.com/X16Community/x16-docs/blob/master/X16%20Reference%20-%2010%20-%20VERA%20FX%20Reference.md) and the VERA reference. `fxFixed` switches those to the official emulator's behaviour, despite its name not only for FX:
 
 | | Hardware (`fxFixed` off) | `fxFixed` on |
 | --- | --- | --- |
 | Steep 4bpp lines with the line helper | ADDR0's nibble increment doesn't change ADDR1's nibble. With ADDR0 on nibble 0 that adds nothing going forwards and a byte (two pixels) going backwards, so they don't draw properly. | ADDR1's nibble steps in ADDR0's direction, so they draw properly. |
 | Accumulating with the multiplier off | The accumulator loads the cache. This is from `mult_accum.v` and hasn't been checked on hardware. | Adds (or subtracts) the product. |
 | Polygon filler DATA0 reads with one-byte cycling | The cache moves on as set by the two-byte increment mode. | The cache always moves on a byte. |
+| 1bpp bitmaps | The palette offset in H-Scroll (11:8), and T256C, are ignored: a set pixel is always colour 1. The [VERA reference](https://github.com/X16Community/x16-docs/blob/master/X16%20Reference%20-%2009%20-%20VERA%20Programmer's%20Reference.md#bitmap-mode-1248-bpp) says the offset applies, as in the other bitmap modes. | The palette offset (and T256C) apply, as in the other bitmap modes. |
 
 A program that relies on `fxFixed` won't behave the same on a real X16, so leave it off to see what the hardware does.
 

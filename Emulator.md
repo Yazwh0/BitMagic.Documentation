@@ -98,7 +98,7 @@ Hot keys are off by default, so every key combination reaches the X16. With `--h
 | `--cart` | Cartridge file to load as a plain binary. `.zip` / `.gz`, in the form `name.cart.zip`. |
 | `--wifi` | Enable the [WiFi card](/emulator/wificard) at `$9fe0`. |
 | `--rtc` | What the RTC starts at: `host` (the default, the host's local date and time), `stopped`, or a date and time, eg `2026-01-01T12:00:00`. Setting the time from the X16 never changes the host's. |
-| `--fxfixed` | Make VERA FX behave like the official emulator where it differs from the hardware. See [FX fixed mode](/debugger/projectfile#fx-fixed-mode). |
+| `--fxfixed` | Make VERA behave like the official emulator where it differs from the hardware: VERA FX, and the palette offset in 1bpp bitmaps. See [FX fixed mode](/debugger/projectfile#fx-fixed-mode). |
 | `--veraflash` | VERA's SPI flash at the start, from a file. Only read. See [VERA's flash](/debugger/projectfile#veras-flash). |
 | `--veraflash-write` | Where to write all of VERA's flash when emulation ends. |
 | `--jp1` | Close VERA's JP1 jumper, so VERA's SPI reaches its flash rather than the SD card. |
