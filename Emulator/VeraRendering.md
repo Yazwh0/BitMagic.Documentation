@@ -339,19 +339,7 @@ VERA only starts lines while there's a picture to draw. After the last one the b
 
 Turning a sprite off is one write, to the z bits in byte 6 of its attributes:
 
-```bmasm
-; sprite 5 off: its attributes are at $1FC00 + 5 * 8, byte 6 holds z in bits 2 and 3
-    stz $9f25           ; ADDRSEL 0
-    lda #<($fc00 + 5 * 8 + 6)
-    sta $9f20
-    lda #>($fc00 + 5 * 8 + 6)
-    sta $9f21
-    lda #$01            ; $1xxxx, no increment
-    sta $9f22
-    lda $9f23
-    and #%11110011      ; z of 0: the sprite is off
-    sta $9f23
-```
+{% include generated/verarendering-sprite-off.html %}
 
 ## In BitMagic
 

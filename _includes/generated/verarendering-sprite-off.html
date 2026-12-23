@@ -1,0 +1,11 @@
+<pre class="shiki"><code><span class="line"><span style="color:#8F8F8F;font-style:italic">; sprite 5 off: its attributes are at $1FC00 + 5 * 8, byte 6 holds z in bits 2 and 3</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#FF79C6"> $9f25</span><span style="color:#8F8F8F;font-style:italic">           ; ADDRSEL 0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;(</span><span style="color:#FF79C6">$fc00</span><span style="color:#B5E853"> +</span><span style="color:#FF79C6"> 5</span><span style="color:#B5E853"> *</span><span style="color:#FF79C6"> 8</span><span style="color:#B5E853"> +</span><span style="color:#FF79C6"> 6</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f20</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #>(</span><span style="color:#FF79C6">$fc00</span><span style="color:#B5E853"> +</span><span style="color:#FF79C6"> 5</span><span style="color:#B5E853"> *</span><span style="color:#FF79C6"> 8</span><span style="color:#B5E853"> +</span><span style="color:#FF79C6"> 6</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f21</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$01</span><span style="color:#8F8F8F;font-style:italic">            ; $1xxxx, no increment</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f22</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#FF79C6"> $9f23</span></span>
+<span class="line"><span style="color:#B5E853">    and</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">%11110011</span><span style="color:#8F8F8F;font-style:italic">      ; z of 0: the sprite is off</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9f23</span></span></code></pre>
