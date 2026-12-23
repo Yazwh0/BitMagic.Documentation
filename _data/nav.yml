@@ -66,6 +66,8 @@
       url: /emulator/sdcard
     - title: WiFi Card
       url: /emulator/wificard
+    - title: How VERA Draws the Screen
+      url: /emulator/vera-rendering
 
 - title: BASIC
   url: /basic/
