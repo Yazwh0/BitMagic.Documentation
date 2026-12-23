@@ -90,6 +90,8 @@ The string is a C# formatted string, and can bring in the system variables like 
 
 ![A logpoint printing a message to the Debug Console](/Images/Logpoint.gif)
 
+To keep one in the code, use the [`.log`](/compiler/directives#log) directive.
+
 ## Performance
 
 Performance of breakpoints with an expression is poor: each hit stops the X16 and updates the debugger's view of machine state before the expression is even evaluated. Use them sparingly, and disable them when you're not using them.
