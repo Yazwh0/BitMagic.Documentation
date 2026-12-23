@@ -260,9 +260,47 @@ No parameters. Marks the next line as a place the debugger may stop while steppi
 
 Turns "don't stop here" on or off for the lines that follow. While it is on, stepping runs through those lines without landing on them, except where a `.stop` says otherwise. Useful for wrapping boilerplate or a macro's output.
 
+### .log
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `message` | string or expression | What to write to the Debug Console. |
+
+Writes a message to the Debug Console just before the next line runs, and carries on. It's a [logpoint](/debugger/watchesandbreakpoints#logpoints) that lives in the code.
+
+In quotes it's a message, with any expressions in `{ }`. Without quotes it's a single expression, shown with its value:
+
+```bmasm
+.proc draw_sprite
+    .const sprite_size = 8
+
+    .log "drawing sprite {CPU.X}, {sprite_size} bytes"  ; drawing sprite 0x03, 8 bytes
+    lda #1
+    .log CPU.A                                          ; CPU.A = 0x01
+    sta DATA0
+    .log VERA.Data0.Address                             ; what DATA0 points at after the write
+    rts
+.endproc
+```
+
+The expressions are the same as for [watches](/debugger/watchesandbreakpoints), and can use the constants and labels that can be seen from that point in the code. A name that doesn't exist gives an error in the message, but a misspelt member of something that does, eg `CPU.Q`, is just blank.
+
+Each `.log` stops the emulator for a moment, so one in a busy loop will slow the program down. Messages show while stepping too, other than for lines in a [`.nostop`](#nostop) block being stepped through.
+
 ### .exception
 
-No parameters. Raises a debugger exception at this point, so an exception breakpoint can catch it. Use it to flag an error path.
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `message` | string or expression | Optional. The text to show with the exception. |
+
+Raises a debugger exception at this point, so an exception breakpoint can catch it. Use it to flag an error path. The message is written the same way as for [`.log`](#log), and is also written to the Debug Console.
+
+```bmasm
+    cmp #MAX_SPRITES
+    bcc ok
+    .exception "too many sprites: {CPU.A}"
+.ok:
+```
 
 ### .debugload
 
