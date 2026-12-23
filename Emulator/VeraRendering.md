@@ -2,7 +2,7 @@
 layout: page
 title: How VERA Draws the Screen
 permalink: /emulator/vera-rendering
-description: "How VERA draws each line, how it shares VRAM between the layers, the sprites and the CPU, and how the sprite budget works: what uses it up and what happens when it runs out."
+description: "How VERA draws each line, how it shares VRAM between the layers, the sprites and the CPU, how the sprite budget works, and what happens at the end of a line when something hasn't finished."
 image: /Images/SpriteBudgetScreen.png
 ---
 # How VERA Draws the Screen
@@ -25,11 +25,13 @@ So nothing you see is drawn from VRAM as the beam passes it. A line is drawn in 
 - The layers draw 640 pixels, a pixel a clock, and stop.
 - The sprite renderer draws for 798 clocks and stops, wherever it has got to.
 
+The swap happens whether they've finished or not, and most of VERA's odd behaviour comes from that. [The end of the line](#the-end-of-the-line) goes through it.
+
 ## What's in the line buffers
 
 | Buffer | Each pixel holds | Cleared |
 | ------ | ---------------- | ------- |
-| Layer 0, layer 1 | A palette index | Never: the layer draws all 640 pixels every line |
+| Layer 0, layer 1 | A palette index | Never: the layer normally draws all 640 pixels every line |
 | Sprites | A palette index, the sprite's z, and its collision mask | Once it's been shown, on dots 639 to 798, as sprites only draw where they are |
 
 The sprite buffer keeps each pixel's z so the composer can put it between the layers, and so a later sprite can tell whether it goes in front.
@@ -65,6 +67,8 @@ VRAM can do one 32-bit read or write a clock. The renderers and the CPU all ask 
 
 Whoever asks gets the data on the next clock, if no one ahead of them wanted the bus that clock. If someone did, they wait a clock and try again.
 
+For the CPU, reading `DATA0` or `DATA1` takes one clock, as VERA fetches the next byte ready for the next read. Writing one takes two: the write, then a fetch. Setting an address takes one for each of its three registers, as VERA fetches from the new address each time.
+
 Each renderer fetches a 32-bit word at a time. How often it needs one depends on the mode:
 
 | Mode | VRAM reads for 16 pixels |
@@ -92,9 +96,16 @@ Each layer renderer works through its line a word at a time: it fetches the map 
 - **It has a little time to spare.** A layer finishes a little after dot 640 of the 800, which leaves room for waiting on the bus.
 - **The heaviest modes only just keep up.** At 8bpp with 8-wide tiles, fetching the words for 16 pixels takes 14 clocks of the 16 it takes to draw them. Every clock it waits for the bus comes out of the other 2.
 
-Layer 1 waits for the CPU and layer 0, so 8bpp 8-wide tiles on layer 1 at 1x can fall behind. Whether they do depends on how layer 0's fetches fall against layer 1's, not just on how much layer 0 fetches. In VERA's Verilog, a 1bpp layer 0 with both layers scrolled a few pixels is enough. An 8bpp layer 0 with no scroll isn't: both layers fetch a word every 4 clocks and take turns without getting in each other's way.
+Layer 1 waits for the CPU and layer 0, so 8bpp 8-wide tiles on layer 1 can fall behind. Whether they do depends on how layer 0's fetches fall against layer 1's, not just on how many there are. This is what VERA does with 8bpp 8 × 8 tiles on layer 1 and the CPU leaving VRAM alone:
 
-When the next line starts, a layer that has fallen behind is stopped wherever it is. The pixels it didn't get to (the last two or so, at x 638 and 639) aren't drawn. The word it was part way through is drawn first on the next line, off the left of the screen, which pushes that line's own pixels a word (4 pixels at 8bpp) to the right.
+| Layer 0 | Layer 1 |
+| ------- | ------- |
+| 1, 2 or 4bpp 8 × 8 tiles | Falls behind: every line but the top one is moved 4 pixels to the right |
+| 2, 4 or 8bpp bitmap | Falls behind by less: no line is moved, but the last pixels aren't drawn in time. That's 1 pixel with no scroll, and 8 with a fine scroll of 7 |
+| 8bpp 8 × 8 tiles | Keeps up: both layers fetch a word every 4 clocks and take turns |
+| 1bpp bitmap | Keeps up |
+
+The CPU using VRAM can make a layer fall behind too, or change which lines it happens on. [The end of the line](#the-end-of-the-line) explains why a layer that's behind moves the next line, and how to avoid it.
 
 ## Turning layers and sprites on and off
 
@@ -104,13 +115,14 @@ The enable bits in `DC_VIDEO` do less than you might think. A layer's bit does t
 - **Turning a layer off is clean.** The composer stops showing it on the dot the write lands, and from then on it takes no VRAM time.
 - **Turning a layer on part way through the screen isn't.** The composer shows it straight away, from a buffer that wasn't drawn while it was off, and the renderer only starts the line it's drawing from where it was stalled: the beginning.
 
-Here layer 0 was on, showing an all-white bitmap, then turned off and pointed at a striped one, and turned on again part way along line 241:
+Here layer 0 was on, showing an all-white 1bpp bitmap, then turned off and pointed at a striped one, and turned on again part way along line 241:
 
-![Turning layer 0 on mid-screen: the rest of line 241 is old buffer contents, line 242 is new only as far as the renderer got, and line 243 on is the new bitmap](/Images/VeraLayerOn.png)
+![Turning layer 0 on mid-screen: the rest of line 241 is old buffer contents, line 242 is new only as far as the renderer got, and the new bitmap follows](/Images/VeraLayerOn.png)
 
 - The rest of line 241 shows what the layer drew into that buffer the last time it was on.
-- Line 242 was being drawn when the layer came on. The renderer starts from the left at that moment, so it gets as far as it can before the line ends (x 386 here) and the rest is old.
-- From line 243 it's the new bitmap.
+- Line 242 was being drawn when the layer came on. The renderer starts from the left at that moment, so it gets as far as it can before the line ends (x 405 here) and the rest is old.
+- Line 243 is the new bitmap, but the layer was still busy when line 242 ended, so it's moved a word to the right: 32 pixels for a 1bpp bitmap. The stripes repeat every 8 pixels, so you can't see it here. [The end of the line](#the-end-of-the-line) explains why.
+- From line 244 it's right.
 
 So turn layers on while the screen is blank. Line 0 is drawn during line 524, so anywhere from the VSYNC interrupt (line 480) until then is safe.
 
@@ -204,7 +216,7 @@ Sprites are last in line for VRAM. Every time a sprite fetch asks on a clock a l
 
 The layers only fetch while they're drawing, up to a little after dot 640, so the sprites have the bus to themselves for the rest of the line.
 
-The CPU makes less difference than you might expect. With `sta DATA0` in a tight loop, a VRAM write every 9 cycles, every band drew exactly as many pixels as with nothing else on the bus.
+The CPU takes a little as well. With only the sprites on and `sta DATA0` in a tight loop, a VRAM write every 9 cycles, the bands end between 7 and 17 pixels sooner. Reading `DATA0` as often costs up to 8. The writes don't fall on the same dots of every line, so the end of a cut-off band is ragged and not a straight edge.
 
 ### What gets cut off
 
@@ -216,7 +228,80 @@ When the time runs out, what's missing is whatever VERA hadn't got to yet. As it
 
 ## The end of the line
 
-The swap at the end of the line comes one clock before the sprite renderer stops. If it's part way through a sprite then, it draws one more pixel, into the next line's buffer:
+VERA doesn't wait for anything at the end of a line. Whatever the renderers are doing, this happens:
+
+1. **Dot 0: the buffers swap.** The line that was being drawn is now being shown, and anything written from here on goes into the next line's buffer.
+2. **Dot 1: the renderers are reset** to the start of the new line.
+3. **Dot 2: they start on the new line.**
+
+If they'd all finished, that's all there is to it. If one hadn't, the reset doesn't tidy up everything it was doing, and what's left over ends up on the next line. What you get depends on what it was doing at that moment:
+
+| At the end of the line | What happens |
+| ---------------------- | ------------ |
+| A layer was drawing a word | Up to three of its pixels go into the next line's buffer, and the rest are never drawn |
+| A layer had a word waiting to be drawn | The word is drawn at the start of the next line, and moves that whole line to the right |
+| A layer was asking VRAM for a word | The word is used as the start of the next line, so its first tile or two are wrong |
+| A sprite was being drawn | One more pixel goes into the next line's buffer |
+
+A layer fetches one word while it draws the one before, so the first can happen along with either of the next two.
+
+The layer pictures below are taken from VERA's signals. In them, `addr` is the layer working out an address, `ask` is it asking for VRAM, `word` is the data arriving, and `ready` is a fetched word waiting to be drawn. Pink is anything that belongs to the line that just ended.
+
+### A layer drawing a word
+
+A pixel takes a clock or two to get to the line buffer, so up to three pixels are written after the swap:
+
+![Dots 794 to 4: pixels 632 to 636 go into buffer A, then after the swap on dot 0 pixels 637 to 639 go into buffer B](/Images/VeraLineEndSwap.png)
+
+They keep their own x, but they're in the next line's buffer. The next line usually draws over them. If it runs out of time as well, they show on it.
+
+The line they belong to never gets them, and layer buffers aren't cleared. So the end of that line shows what was in the buffer already: the line above's late pixels if it had any, or else what the line two above drew there.
+
+### A layer with a word waiting
+
+This is the one you're most likely to see. The layer has fetched its next word and is waiting to draw it. The reset frees the part that draws, and on the same clock the waiting word is handed to it. Nothing checks which line it was for:
+
+![Dots 797 to 14: the last line's word is ready on dot 1 and is drawn at x 0 to 3, then the new line's first word is drawn at x 4](/Images/VeraLineEndHeld.png)
+
+The layer writes each pixel after the one before, so an extra word at the front moves the whole line along by a word:
+
+| Colour depth | Tiles | Bitmap |
+| ------------ | ----- | ------ |
+| 1bpp | 8 or 16 pixels, the tile's width | 32 pixels |
+| 2bpp | 8 or 16 pixels, the tile's width | 16 pixels |
+| 4bpp | 8 pixels | 8 pixels |
+| 8bpp | 4 pixels | 4 pixels |
+
+- **It can happen when nothing is missing.** The layer can draw all 640 pixels in time and still have a word waiting, as in the picture above.
+- **With fine horizontal scroll,** the extra word starts where the line would have, so some or all of it can be off the left of the screen. The line still moves by the whole word.
+- **In 1bpp tiles, and 2bpp tiles 8 wide,** a word holds more than one line of the tile, and VERA picks the line as it starts to draw. So you get the last line's tile, but the new line of it.
+
+### A layer asking for a word
+
+The reset sends the layer back to fetch its first word, but doesn't cancel what it has already asked for. If VRAM is free on dot 2, the old request is answered, and the layer takes the answer as its first word:
+
+![Dots 799 to 13: the last line's request is still up on dot 2 and answered on dot 3, and the new line's first tile is drawn from it](/Images/VeraLineEndLate.png)
+
+- **For tiles,** the first word is the map. A word is two map entries, so the first two tiles are wrong, or one if the line starts on the second of the pair. They're real tiles, but which ones depends on what the word was: map entries from further along, or tile data read as if it was a map.
+- **For a bitmap,** there's no map, so it's the first word of pixels that's wrong.
+
+Nothing moves this time, as the old word takes the place of the first one and isn't added in front of it. From the next word on, the line is right.
+
+If the CPU has VRAM on dot 2, the new request replaces the old one and there's nothing wrong at all.
+
+### What it looks like
+
+This is VERA with 8bpp tiles on layer 1, 4 white pixels then 4 see-through, over layer 0's green stripes. The CPU is reading VRAM in a loop, so what layer 1 is doing at the end of the line keeps changing:
+
+![Eight lines from VERA: some moved 4 pixels so the green is hidden, some with their first two tiles missing, some right](/Images/VeraLineEndScreen.png)
+
+Where layer 1 is in the right place the green shows through it. Where it's been moved 4 pixels, its white covers the green.
+
+On an X16 the CPU's clock and VERA's aren't locked together, so with the CPU involved the pattern moves about all the time. Without it, every line usually does the same thing, and the picture is still.
+
+### A sprite being drawn
+
+The sprite renderer runs for a clock after the swap. If it's part way through a sprite then, it draws one more pixel, into the next line's buffer:
 
 ![The last clocks of band 1's line: pixel 513 lands in the next line's buffer](/Images/SpriteBudgetLineEnd.png)
 
@@ -228,6 +313,20 @@ It only happens when the time runs out mid-sprite. Bands 5 and 6 run out between
 
 The extra pixel's depth test is odd too. VERA compares it with what's in the new buffer at x 640 (at 1:1 scale), not at its own x, because of how the two buffers' RAMs swap over. Sprites drawn off the right of the screen are written there and never cleared, so now and then the extra pixel loses that test and doesn't appear. It also counts for collisions like any other pixel.
 
+### The top line and the blank lines
+
+VERA only starts lines while there's a picture to draw. After the last one the buffers carry on swapping, but nothing resets the layers, so one that was behind just carries on and finishes. That has two effects:
+
+- **The top line isn't moved.** The layers have had all the blank lines to finish, so nothing is left over. If every line of a layer is moved, the top one shows where it should have been.
+- **The right edge can show the bottom of the picture.** If a layer never gets to its last few pixels, the only time they're drawn is in the blank lines, when it finishes the last line. Those pixels stay in the buffers, so every line of the next frame shows them: a column down the right edge, in the colours of the last line. The last line VERA draws is line 480, one below the bottom of the screen.
+
+### How to avoid it
+
+- **Put the heavy layer on layer 0.** With 8bpp 8 × 8 tiles on layer 0 and 1bpp or 4bpp tiles on layer 1, both finish every line, scrolled or not, even with the CPU reading VRAM every 9 cycles.
+- **Or use 16-wide tiles for it.** 8bpp 16-wide tiles on layer 1 finish every line over the same layer 0 tiles, with the CPU reading too.
+- **Leave VRAM alone while a heavy layer is showing.** Do big updates in the blank lines.
+- **Turn layers on while the screen is blank,** as [above](#turning-layers-and-sprites-on-and-off).
+
 ## Getting the most from it
 
 - **Use 4bpp sprites where you can:** 1.30 clocks a pixel for a 64-wide sprite against 1.55 at 8bpp.
@@ -236,7 +335,7 @@ The extra pixel's depth test is odd too. VERA compares it with what's in the new
 - **Don't leave gaps at the start of the list.** Unused or off-line sprites before the first sprite on a line cost a clock each; after it they're usually free.
 - **Move sprites you don't need off the line, not just off the screen.** A sprite at x 700 still costs its full time on its lines; set its z to 0, or move it below line 480.
 - **Turn off layers you aren't using,** and use the lightest mode that does the job: a layer that's off costs the sprites nothing, even if it's still set up.
-- **Keep heavy modes on layer 0.** Layer 1 waits for layer 0, so if one layer has to be 8bpp with 8-wide tiles, make it layer 0.
+- **Keep heavy modes on layer 0.** Layer 1 waits for layer 0, so if one layer has to be 8bpp with 8-wide tiles, make it layer 0. [How to avoid it](#how-to-avoid-it) has more.
 
 Turning a sprite off is one write, to the z bits in byte 6 of its attributes:
 
@@ -256,6 +355,9 @@ Turning a sprite off is one write, to the z bits in byte 6 of its attributes:
 
 ## In BitMagic
 
-BitMagic's emulator draws the screen the same way: a line ahead into line buffers, the layers and sprites sharing VRAM a clock at a time in the same order, the sprite finder and its timing, and the extra pixel after the swap. It matches VERA's Verilog on the tests that check this. With the layers on it can still be a clock out at the end of some lines, so a cut-off band of sprites can show a pixel or two more than on the hardware.
+BitMagic's emulator draws the screen the same way: a line ahead into line buffers, the layers and sprites sharing VRAM a clock at a time in the same order, the sprite finder and its timing, and everything above about the end of the line. It matches VERA's Verilog pixel for pixel on the tests that check this, but there are two differences to know about:
+
+- **It stands still.** The emulator's CPU and VERA clocks are locked together, so a pattern that depends on when the CPU uses VRAM is the same every frame. On an X16 it moves about.
+- **Changing a layer's colour depth part way along a line** doesn't look quite the same around the change ([issue 260](https://github.com/Yazwh0/BitMagic/issues/260)).
 
 You can try the sprite screen at the top of this page on your own X16 or in the emulator: it's [`sprbudget`](https://github.com/Yazwh0/BitMagic.VeraTest/tree/main/hardware/sprbudget) in VeraTest, with five screens for sprites alone, with the layers on, and with the CPU writing VRAM.
