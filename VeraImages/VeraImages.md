@@ -43,6 +43,8 @@ The first four of my builds, up to 48.0.111, have been run on an X16 with the te
 
 **Which one?** For the latest VERA with the fixes, and the option to switch, 48.0.111. For more sprites as well, 48.0.121, which is new and has had much less use. To keep the VERA your X16 came with but be able to try others, 0.3.201.
 
+VERA is copyright Frank van den Hoef, under the [MIT licence](https://github.com/X16Community/vera-module/blob/main/LICENSE). My builds are modified versions of it, and each zip has the licence in it.
+
 ## The tools
 
 [VERATOOLS.zip](/VeraImages/files/VERATOOLS.zip) has the programs to install and test the images. Copy them to the X16's SD card.
@@ -57,6 +59,8 @@ The first four of my builds, up to 48.0.111, have been run on an X16 with the te
 | `PALETTE.PRG` | Two 1bpp bitmap layers with palette offsets. Needs the palette offset fix for them to be dark red and teal rather than white. |
 
 `FXLINE` and `PALETTE` wait for a key, then print VERA's version and what you should have seen.
+
+The tools are my own, under the [GPL v3](https://github.com/Yazwh0/BitMagic.VeraTest/blob/main/LICENSE), and their source is in [VeraTest](https://github.com/Yazwh0/BitMagic.VeraTest/tree/main/hardware). So are the demos that come with the two experiments. The licence and links to the source are in the zips.
 
 ## The fixes
 
