@@ -1,0 +1,5 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> LEVEL </span><span style="color:#FF79C6">_</span><span style="color:#FF79C6"> _</span><span style="color:#EAEAEA"> LEVEL.BIN        </span><span style="color:#8F8F8F;font-style:italic">; no address: follows on from Main, eg at $0837</span></span>
+<span class="line"><span style="color:#B5E853">    .byte</span><span style="color:#FF79C6"> $42</span><span style="color:#8F8F8F;font-style:italic">                       ; the build warns: only right loaded at $0837</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> MUSIC </span><span style="color:#FF79C6">$6000</span><span style="color:#FF79C6"> _</span><span style="color:#EAEAEA"> MUSIC.BIN    </span><span style="color:#8F8F8F;font-style:italic">; compiled for $6000, so load it there</span></span>
+<span class="line"><span style="color:#B5E853">    .byte</span><span style="color:#FF79C6"> $43</span></span></code></pre>
