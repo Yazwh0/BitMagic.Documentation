@@ -160,6 +160,8 @@ Here's a test screen, `sprbudget`, on VERA. Each band is a row of sprites side b
 
 The numbers on the right are how many pixels of each band VERA draws on a line. The rest of this section explains each one.
 
+This is how the released VERA works, and the emulator. There's also [an unofficial VERA image](/veraimages/more-sprites) that fits more sprites on a line.
+
 ### How the sprite time is spent
 
 For each sprite on the line, VERA:
