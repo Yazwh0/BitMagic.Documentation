@@ -11,7 +11,9 @@ An exception stops the debugger when your program does something that's probably
 
 ## Turning them on and off
 
-Each kind of exception is a checkbox under **Breakpoints** in VSCode's Run and Debug view. Tick the ones you want; VSCode remembers them for the workspace.
+Each kind of exception is a checkbox under **Breakpoints** in VSCode's Run and Debug view, as in the screenshot [below](#what-you-see). Tick the ones you want; VSCode remembers them for the workspace.
+
+VSCode gets the list from the debugger when a session starts, and shows the last one in between. So after an update brings a new kind of exception, it appears once you've started a session.
 
 | Exception | On by default | Stops when |
 | --------- | ------------- | ---------- |
@@ -24,9 +26,9 @@ Each kind of exception is a checkbox under **Breakpoints** in VSCode's Run and D
 
 The debugger stops with VSCode's exception box over the line, titled with the exception's short name (`EXP`, `FIO`, `SPI` or `BRK`) and showing the message, and writes the message to the Debug Console too. The call stack, variables and memory are as they were at that moment, so you can look around before you carry on. Continue goes on from there, as the X16 would.
 
-Here a `LOAD` of a file that isn't on the SD card has stopped on the line after the call:
+Here a `LOAD` of a file that isn't on the SD card has stopped on the line after the call. The four exceptions are at the bottom of the Breakpoints panel, on the left:
 
-![A File IO Exception: the exception box over the line after the LOAD, and the same message in the Debug Console](/Images/Exception-Stop.png)
+![A File IO Exception: the exception box over the line after the LOAD, the message on the call stack and in the Debug Console, and the four exception checkboxes in the Breakpoints panel](/Images/Exception-Stop.png)
 
 ## Code Exception
 
