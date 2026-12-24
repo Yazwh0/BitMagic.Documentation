@@ -40,6 +40,12 @@
       url: /debugger/projectfile
     - title: Watches and Breakpoints
       url: /debugger/watchesandbreakpoints
+    - title: Exceptions
+      url: /debugger/exceptions
+    - title: Frame Control
+      url: /debugger/framecontrol
+    - title: Snapshots
+      url: /debugger/snapshots
     - title: CPU History
       url: /debugger/cpuhistory
     - title: Memory Access View
