@@ -1,0 +1,5 @@
+.segment LEVEL _ _ LEVEL.BIN        ; no address: follows on from Main, eg at $0837
+    .byte $42                       ; the build warns: only right loaded at $0837
+
+.segment MUSIC $6000 _ MUSIC.BIN    ; compiled for $6000, so load it there
+    .byte $43

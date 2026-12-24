@@ -40,6 +40,22 @@ Positional values go in that order, so the third is always `maxsize`. To give a 
 
 `.segment ROM $a000 ROMTEST.BIN` is an error, as `ROMTEST.BIN` is in the `maxsize` place. See [Directives](/compiler/directives) for how parameters are written.
 
+## Give a segment in its own file an address
+
+A segment is compiled for the address it starts at, so the labels in it are only right if its file is loaded there. Without an `address` it follows on from the current segment, wherever that happened to end, and your program has to load the file at exactly that spot.
+
+So when a segment with code or data is written to a file of its own, and no segment in that file has an address, the build warns:
+
+```text
+Segment 'LEVEL' has no address, so 'LEVEL.BIN' is compiled for $0837, where 'Main' ended. It only works loaded there: give the segment an address.
+```
+
+Give it the address you load the file at:
+
+{% include generated/segment-own-file-address.html %}
+
+When you debug, the debugger follows a file to wherever it's loaded, so its source lines and breakpoints still line up. If that isn't where it was compiled for, it says so in the debug console: `Warning: LEVEL.BIN loaded to a different address than expected. Expected 0x000837, Actual 0x006000`. The code itself isn't moved, so a label in it still has the address it was compiled with.
+
 ## Define the memory map in one place
 
 Use `!segment` in your main `.bmasm` file to define every segment up front: where it sits, how big it can be, and the file it's written to. The whole memory map and all the output files are then in one place, rather than spread across the files that use them.

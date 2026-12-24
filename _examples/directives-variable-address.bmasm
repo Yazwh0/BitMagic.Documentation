@@ -1,0 +1,9 @@
+.segment ZP $22 $20
+    .padvar byte   count        ; at $22
+    .padvar ushort ptr          ; at $23
+.endsegment
+
+    lda count                   ; count's value
+    lda #count                  ; $22, count's address: the build warns
+    lda #<count                 ; $22 again, but asked for, so no warning
+    ldx #<ptr                   ; a pointer's address, eg for a kernal call

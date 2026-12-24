@@ -184,6 +184,19 @@ Gives an existing name a second, usually public, name. It can open up anything i
 
 {% include generated/directives-export.html %}
 
+### Using a variable's address
+
+A variable's name is its address, so `lda count` reads the variable and `lda #count` loads its address. That's nearly always a slip, so:
+
+- **In zero page**, the address fits in a byte and it builds, with a warning: `'count' is a variable at $22, so '#count' is its address, not its value. Use 'lda count' for the value, or '#<count' if you want the address.`
+- **Anywhere else**, it doesn't fit, and the build fails saying so: `'ram_value' is a variable at $8000, so '#ram_value' is its address, which doesn't fit in a byte.`
+
+When you do want the address, say so with `<` or `>`, which take its low or high byte. Some kernal routines want one, for example `mouse_get` takes the zero-page address to write to in X.
+
+{% include generated/directives-variable-address.html %}
+
+This applies to `.var` and `.padvar`, and to `.constvar`, as that names a fixed address too. For a plain number, such as a RAM bank, use `.const`. Constants, labels and the machine's names such as `DC_SEL_2` are often meant as numbers, so `lda #DC_SEL_2` is left alone.
+
 ## Segment layout
 
 `.org`, `.pad` and `.align` each take one [expression](/compiler/expressions): the rest of the line up to a comment, spaces included, eg `.pad MAX_ITEMS * 4`. They move everything after them, so the value has to be known where it's used: numbers, and constants defined above the line. A constant defined further down is an error.
