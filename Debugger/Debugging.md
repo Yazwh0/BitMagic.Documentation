@@ -26,44 +26,16 @@ Continue, step over, step into and step out all work against your `.bmasm` sourc
 - **Conditional**, **hit-count** and **logpoints**: see [Watches and Breakpoints](/debugger/watchesandbreakpoints).
 - **Function breakpoints**: not a named procedure, but a call typed into VSCode's function breakpoint box. `vram(0x1b000)` breaks on any read or write to that VRAM address; add a second address for a range, and `"R"`, `"W"` or `"RW"` to limit the direction, for example `vram(0x1b000, 0x1b200, "W")`. `vsync()` breaks on the next frame, and `vsync(100)` on a specific frame number. `beam(320, 100)` breaks every frame when the beam reaches that point, and `line(240)` is the same as `beam(0, 240)`. Beam coordinates are in the full 800x525 scan, not the scaled display mode: the visible area is x 0-639 and y 0-479, the rest is blanking. The stop lands on the first instruction at or after that point, and up to 32 distinct beam positions can be set.
 - **Instruction breakpoints**: set in the disassembly view.
-- **Exception breakpoints**: four filters in the Breakpoints panel. **Code Exception** fires when an [`.exception`](/compiler/directives#debugging-directives) directive is hit (on by default) and shows its message if it has one, **File IO Exception** when a `LOAD` call returns an error code (on by default), **SD Card Misuse** when your program sends the SD card a command while it's reading a block (on by default), and **BRK Hit** when a `BRK` instruction executes (off by default). The card rejects any command but CMD12 part way through a read and drops the read, which a program can't see, so it stops just after the write that finished the command.
+- **Exception breakpoints**: four checkboxes in the Breakpoints panel stop the debugger when your program does something wrong: an [`.exception`](/compiler/directives#exception) in your code, a kernal file call that returns an error, a misused SD card, or a `BRK`. See [Exceptions](/debugger/exceptions).
 - **Startup breakpoints**: the `breakpoints` array in the [project file](/debugger/projectfile#properties) is a list of addresses to break on as soon as the machine starts.
 
 ## Frame Control
 
-Run **BitMagic: Open The Frame Control View** from the command palette. It shows the screen across the full 800x525 scan, so you can see the blanking area as well as the visible 640x480 (shown brighter, with a dotted edge). A red cross marks how far the beam has drawn.
+Run **BitMagic: Open The Frame Control View** from the command palette to step the program a frame at a time, run to any point on the screen, or scrub through a frame. See [Frame Control](/debugger/framecontrol).
 
-The buttons underneath step the program a frame at a time:
+## Snapshots
 
-- **Pause**: stops at the next vsync.
-- **Step**: runs to the next vsync and stops again.
-- **Run**: carries on as normal.
-
-These use a `vsync()` function breakpoint, which shows in the Breakpoints panel while you're stepping and is removed when you press Run. If you already have a `vsync()` breakpoint, that one is used and left alone. The image updates every time the debugger stops; tick **Automatically Update** to keep it streaming while the program runs.
-
-Click the image to run until the beam reaches that point; a green cross marks the target. It works like a one-off `beam(x, y)` breakpoint that doesn't appear in the Breakpoints panel, and is forgotten when the emulator next stops for any reason. Every click runs from the same place: the first click after the program stops for any other reason saves the machine, and each click after that puts it back before running, so clicking further up the screen shows the same frame drawn to that point rather than the next one. Running, stepping or restoring a snapshot starts this again from wherever it then stops. Hold the mouse button down and move it to keep running on to wherever the mouse is, so you can scrub through the frame. The frame, beam and position under the mouse are shown under the image.
-
-When the program is stopped part way through a frame, the dropdown next to the buttons chooses what the image shows:
-
-- **Stop at beam**: the screen as drawn so far. Below the beam is still the previous frame.
-- **Stop at beam, finish the frame**: the rest of the frame drawn down to vsync, using VERA as it is now.
-- **Stop at beam, render from state**: the whole frame drawn from VERA as it is now. Changes you make to VRAM or the VERA registers while paused show straight away.
-
-Only the display is run for these. The CPU doesn't move, nothing else is clocked and no sound is made, so carrying on afterwards is exactly as if you hadn't looked. Anything the program would change later in the frame, such as raster effects from a line interrupt, isn't drawn. While the program is running the image is always the screen as it is.
-
-Running the same stretch over and over doesn't sound good, so clicking or dragging on the image turns on the **Mute** button, and Run turns it off again. You can also toggle it yourself. It only silences the output, the emulation and any audio recording are unaffected, and it doesn't unmute a project that has `muteAudio` set.
-
-### Snapshots
-
-The camera button takes a snapshot of the machine: the CPU, RAM and banked RAM, VERA (including what's on screen), the other chips and the call stack. It works while the program is running as well as when it's paused, and running carries on afterwards. Snapshots are listed under the image, newest first, with a picture of the screen, the frame, where the beam was and where the program was.
-
-Double click a snapshot to go back to it. If the program is running it's paused first, then the debugger stops at the restored point as if it had been stepped there, so you can carry on stepping, run, or restore again. Your breakpoints aren't part of a snapshot, so whatever's set now is what's used after restoring. Snapshots can be renamed and deleted, and are only kept for the debug session.
-
-Some things aren't included:
-
-- **The SD card**: restoring won't undo anything written to it since the snapshot, so a program that writes to the SD card could leave it out of step with the restored machine, or corrupt it.
-- **The modem**: it carries on as it was, along with any connection. You're warned when you restore with the modem running.
-- **The YM2151**: its state isn't saved, so FM sound may be wrong until the program next sets it up.
+The camera button in the Frame Control view saves the whole machine, so you can go back to that point as often as you like, or keep it in a file. See [Snapshots](/debugger/snapshots).
 
 ## Hovering over code
 

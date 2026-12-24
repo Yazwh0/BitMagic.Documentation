@@ -32,7 +32,7 @@ A BitMagic debug session has to already be running (`F5` in VSCode). Without one
 | `#x16CpuHistory` | The entire recorded 65c02 instruction history, most recent first, since the last reset. Can be a large response on a long-running session; say so if you only want the most recent few. |
 | `#x16MemoryUse` | A heatmap image of which addresses were recently executed, read or changed. Calling it clears the tracked flags, so calling it straight again shows a different, mostly blank picture rather than the same one repeated. |
 | `#x16Variables` | Lists a debug scope's variables as `name: type = value` lines, the same as the Variables pane. For program symbols the type includes the memory location, e.g. `counter: byte ($0810) = 5`, so Copilot can go straight on to read or write that address. Scopes are `Globals`, `Locals` and the hardware scopes (CPU, VERA, etc.). |
-| `#x16ExceptionInfo` | Why the session is stopped, when an exception breakpoint stopped it (`BRK`, `EXP` or `FIO`) rather than a line breakpoint or a step. |
+| `#x16ExceptionInfo` | Why the session is stopped, when an exception breakpoint stopped it (`BRK`, `EXP`, `FIO` or `SPI`, see [Exceptions](/debugger/exceptions)) rather than a line breakpoint or a step. |
 
 ### Memory
 
