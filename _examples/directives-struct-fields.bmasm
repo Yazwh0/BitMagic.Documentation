@@ -1,7 +1,7 @@
     lda player:frame                        ; $0404
     sta player:x + 1                        ; high byte of x, $0401
 
-    lda enemies:frame + Sprite:size * 3     ; enemy 3's frame
+    lda enemies:frame + Sprite:structsize * 3     ; enemy 3's frame
 
-    ldx #Sprite:size * 3                    ; or the element in x
+    ldx #Sprite:structsize * 3                    ; or the element in x
     lda enemies:frame,x

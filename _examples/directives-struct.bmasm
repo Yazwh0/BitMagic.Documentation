@@ -3,7 +3,7 @@
     .padvar ushort y            ; Sprite:y is 2
     .padvar byte   frame        ; Sprite:frame is 4
     .padvar byte[4] flags       ; Sprite:flags is 5
-.endstruct                      ; Sprite:size is 9
+.endstruct                      ; Sprite:structsize is 9
 
 .segment BSS $0400
     .padvar Sprite    player    ; $0400, 9 bytes

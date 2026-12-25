@@ -210,11 +210,11 @@ A struct names a layout of fields. Defining one emits nothing; using it as a [ty
 | `visibility` | keyword | true | `public` or `private`, straight after the directive. A private struct can't be used as a type outside its scope. See [Public and private](/compiler/scope#public-and-private). |
 | `name` | string | false | The struct's name, used as the type. |
 
-Starts a struct. Each field is a `.padvar` up to `.endstruct`, laid out in order with no padding. Nothing else can go inside: code, data, labels and other directives are an error. A field can be any type, including another struct, an array or a pointer, but can't be called `size`, and a struct can't contain itself (a pointer to itself is fine).
+Starts a struct. Each field is a `.padvar` up to `.endstruct`, laid out in order with no padding. Nothing else can go inside: code, data, labels and other directives are an error. A field can be any type, including another struct, an array or a pointer, but can't be called `structsize`, and a struct can't contain itself (a pointer to itself is fine).
 
 Fields are always public. A struct can be defined in a scope or inside a procedure, and its name is found like any other name.
 
-When the struct ends it defines constants: `Name:size` is its size, and `Name:field` is each field's offset, with nested structs' fields too (`Node:pos:y`). The struct's name on its own is also its size.
+When the struct ends it defines constants: `Name:structsize` is its size, and `Name:field` is each field's offset, with nested structs' fields too (`Node:pos:y`). The struct's name on its own is also its size.
 
 {% include generated/directives-struct.html %}
 
@@ -226,7 +226,7 @@ Ends the struct.
 
 An instance's name is its address, as for any variable, and each field is `instance:field`, the same [scope path](/compiler/scope) a procedure's names use. From another procedure, put that procedure's name first, as you would for its other names: `game:player:frame`.
 
-For an array of structs, the fields are the first element's. Add `Name:size` times the index for another, or put that in an index register.
+For an array of structs, the fields are the first element's. Add `Name:structsize` times the index for another, or put that in an index register.
 
 {% include generated/directives-struct-fields.html %}
 
