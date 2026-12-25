@@ -1,11 +1,10 @@
-<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.struct</span><span style="color:#B5E853"> VeraAddress</span></span>
-<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> ADDRx_L</span></span>
-<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> ADDRx_M</span></span>
-<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> ADDRx_H</span></span>
-<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> DATA0</span></span>
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.struct</span><span style="color:#B5E853"> Ym</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> ADDRESS</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> DATA</span></span>
 <span class="line"><span style="color:#B5E853">.endstruct</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#B5E853">    .constvar</span><span style="color:#B5E853"> VeraAddress</span><span style="color:#EAEAEA"> VERA </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> $9F20</span><span style="color:#8F8F8F;font-style:italic">     ; nothing reserved, just names</span></span>
+<span class="line"><span style="color:#B5E853">    .constvar</span><span style="color:#B5E853"> Ym</span><span style="color:#EAEAEA"> YM </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> $9F40</span><span style="color:#8F8F8F;font-style:italic">     ; nothing reserved, just names</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> VERA:ADDRx_L</span></span>
-<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> VERA:DATA0</span></span></code></pre>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$08</span><span style="color:#8F8F8F;font-style:italic">                    ; key on/off</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> YM:ADDRESS</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> YM:DATA</span></span></code></pre>

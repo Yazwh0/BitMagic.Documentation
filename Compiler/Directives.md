@@ -246,11 +246,38 @@ For an array of structs, or to give a nested struct or an array field its values
 
 {% include generated/directives-struct-var.html %}
 
+### .union
+
+Inside a struct, the fields between `.union` and `.endunion` share the same bytes: they all start where the union does, and the struct carries on after the largest of them. A union can't hold another union, and needs at least one field. Given values with `.var`, a union takes one value, for its first field.
+
+{% include generated/directives-struct-union.html %}
+
+### .endunion
+
+Ends the union.
+
 ### Structs over a fixed address
 
 `.constvar` with a struct names a layout over an address that's already there, such as hardware registers, without reserving anything. As for any `.constvar`, it isn't listed in the Variables view.
 
 {% include generated/directives-struct-constvar.html %}
+
+### The machine's registers
+
+The X16 machine already has structs over its hardware:
+
+| Instance | Type | Address | Fields |
+| --- | --- | --- | --- |
+| `VERA` | `VeraRegisters` | `$9F20` | VERA's register names, so `VERA:CTRL` is `CTRL`. |
+| `VIA1` | `ViaRegisters` | `$9F00` | The VIA's, without the `V_`, so `VIA1:PRB` is `V_PRB`. |
+| `YM` | `YmRegisters` | `$9F40` | `ADDRESS` and `DATA`. |
+| `KERNAL` | `KernalRegisters` | `$02` | The kernal's registers `r0` to `r15` (`ushort`), and their bytes `r0L`, `r0H` and so on. In zero page, so they assemble as zero page. |
+
+Where VERA's DCSEL banks put several registers at one address they're a union, so `VERA:DC_VIDEO`, `VERA:DC_HSTART` and `VERA:FX_CTRL` are all `$9F29`.
+
+They only add names. The plain names are unchanged, and a name of your own wins over the machine's, even one you define later in the file: a `.proc VERA` or a label `VIA1:` in your code works as it did.
+
+{% include generated/directives-struct-registers.html %}
 
 In the debugger, a struct expands in the Variables view to its fields, an array of structs to its elements and a pointer to the fields where it points now (`null` if it's 0), so a list can be walked by expanding `next`. Fields and pointers can be edited there. Hovering a struct's name shows its layout, and hovering an instance shows its fields' values.
 

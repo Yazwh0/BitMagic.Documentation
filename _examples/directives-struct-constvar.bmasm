@@ -1,11 +1,10 @@
-.struct VeraAddress
-    .padvar byte ADDRx_L
-    .padvar byte ADDRx_M
-    .padvar byte ADDRx_H
-    .padvar byte DATA0
+.struct Ym
+    .padvar byte ADDRESS
+    .padvar byte DATA
 .endstruct
 
-    .constvar VeraAddress VERA = $9F20     ; nothing reserved, just names
+    .constvar Ym YM = $9F40     ; nothing reserved, just names
 
-    stz VERA:ADDRx_L
-    lda VERA:DATA0
+    lda #$08                    ; key on/off
+    sta YM:ADDRESS
+    stz YM:DATA

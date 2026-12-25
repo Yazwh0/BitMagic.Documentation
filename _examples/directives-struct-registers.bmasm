@@ -1,0 +1,15 @@
+    stz VERA:ADDRx_L            ; $9F20, the same as ADDRx_L
+    lda #DC_SEL_2
+    sta VERA:CTRL
+    lda VERA:FX_CTRL            ; $9F29, as are VERA:DC_VIDEO and VERA:DC_HSTART
+
+    lda VIA1:PRB                ; $9F00, the same as V_PRB
+
+    lda #$08
+    sta YM:ADDRESS              ; $9F40
+    stz YM:DATA                 ; $9F41
+
+    lda #<text
+    sta KERNAL:r0L              ; $02, zero page
+    lda #>text
+    sta KERNAL:r0H              ; $03

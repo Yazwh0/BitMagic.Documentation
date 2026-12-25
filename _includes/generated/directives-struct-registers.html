@@ -1,0 +1,15 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> VERA:ADDRx_L            </span><span style="color:#8F8F8F;font-style:italic">; $9F20, the same as ADDRx_L</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#EAEAEA">DC_SEL_2</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> VERA:CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> VERA:FX_CTRL            </span><span style="color:#8F8F8F;font-style:italic">; $9F29, as are VERA:DC_VIDEO and VERA:DC_HSTART</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> VIA1:PRB                </span><span style="color:#8F8F8F;font-style:italic">; $9F00, the same as V_PRB</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$08</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> YM:ADDRESS              </span><span style="color:#8F8F8F;font-style:italic">; $9F40</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> YM:DATA                 </span><span style="color:#8F8F8F;font-style:italic">; $9F41</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">text</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> KERNAL:r0L              </span><span style="color:#8F8F8F;font-style:italic">; $02, zero page</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">text</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> KERNAL:r0H              </span><span style="color:#8F8F8F;font-style:italic">; $03</span></span></code></pre>
