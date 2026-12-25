@@ -1,0 +1,11 @@
+.struct Sprite
+    .padvar ushort x            ; Sprite:x is 0
+    .padvar ushort y            ; Sprite:y is 2
+    .padvar byte   frame        ; Sprite:frame is 4
+    .padvar byte[4] flags       ; Sprite:flags is 5
+.endstruct                      ; Sprite:size is 9
+
+.segment BSS $0400
+    .padvar Sprite    player    ; $0400, 9 bytes
+    .padvar Sprite[8] enemies   ; $0409, 72 bytes
+.endsegment

@@ -1,0 +1,12 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.struct</span><span style="color:#B5E853"> Point</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> x</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> y</span></span>
+<span class="line"><span style="color:#B5E853">.endstruct</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.struct</span><span style="color:#B5E853"> Node</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> Point</span><span style="color:#EAEAEA"> pos           </span><span style="color:#8F8F8F;font-style:italic">; a struct inside a struct</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> Node</span><span style="color:#B5E853"> ptr</span><span style="color:#EAEAEA"> next       </span><span style="color:#8F8F8F;font-style:italic">; a pointer to its own type, for a list</span></span>
+<span class="line"><span style="color:#B5E853">.endstruct</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> Node</span><span style="color:#EAEAEA"> head</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> head:pos:y              </span><span style="color:#8F8F8F;font-style:italic">; Node:pos:y is 1</span></span></code></pre>

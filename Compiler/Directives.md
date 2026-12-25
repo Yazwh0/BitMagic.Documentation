@@ -48,6 +48,8 @@ The type is not a type in any real sense. The compiler never checks it, and it p
 
 Array and pointer combine, with the bracket first: `byte[16] ptr` is an array of sixteen `byte` pointers (32 bytes), not one pointer to a sixteen-byte block. Put `ptr` before the bracket and the bracket is ignored.
 
+A [struct](#structs) is a type too, and takes arrays and pointers the same way: `Sprite`, `Sprite[8]`, `Sprite ptr`.
+
 ## Segments
 
 See [Segment](/compiler/segment) for the full picture.
@@ -196,6 +198,61 @@ When you do want the address, say so with `<` or `>`, which take its low or high
 {% include generated/directives-variable-address.html %}
 
 This applies to `.var` and `.padvar`, and to `.constvar`, as that names a fixed address too. For a plain number, such as a RAM bank, use `.const`. Constants, labels and the machine's names such as `DC_SEL_2` are often meant as numbers, so `lda #DC_SEL_2` is left alone.
+
+## Structs
+
+A struct names a layout of fields. Defining one emits nothing; using it as a [type](#types) reserves its size and gives every field a name, so the code, the Variables view and the hovers all see the fields rather than a run of bytes.
+
+### .struct
+
+| Parameter | Type | Optional | Description |
+| --------- | ---- | -------- | ----------- |
+| `visibility` | keyword | true | `public` or `private`, straight after the directive. A private struct can't be used as a type outside its scope. See [Public and private](/compiler/scope#public-and-private). |
+| `name` | string | false | The struct's name, used as the type. |
+
+Starts a struct. Each field is a `.padvar` up to `.endstruct`, laid out in order with no padding. Nothing else can go inside: code, data, labels and other directives are an error. A field can be any type, including another struct, an array or a pointer, but can't be called `size`, and a struct can't contain itself (a pointer to itself is fine).
+
+Fields are always public. A struct can be defined in a scope or inside a procedure, and its name is found like any other name.
+
+When the struct ends it defines constants: `Name:size` is its size, and `Name:field` is each field's offset, with nested structs' fields too (`Node:pos:y`). The struct's name on its own is also its size.
+
+{% include generated/directives-struct.html %}
+
+### .endstruct
+
+Ends the struct.
+
+### Using the fields
+
+An instance's name is its address, as for any variable, and each field is `instance:field`, the same [scope path](/compiler/scope) a procedure's names use. From another procedure, put that procedure's name first, as you would for its other names: `game:player:frame`.
+
+For an array of structs, the fields are the first element's. Add `Name:size` times the index for another, or put that in an index register.
+
+{% include generated/directives-struct-fields.html %}
+
+A pointer to a struct (`Sprite ptr`) is 2 bytes. Its fields only have an address when the code runs, so `current:frame` is an error: use the field's offset with an indirect load instead.
+
+{% include generated/directives-struct-pointer.html %}
+
+Fields that are structs chain their names, and a struct can hold a pointer to its own type, which is how a list or a tree is built.
+
+{% include generated/directives-struct-nested.html %}
+
+### Giving a struct values
+
+`.var` takes a struct's values in field order, separated by commas. An array field takes as many values as it has elements, and a nested struct takes its own fields' values. Anything left out is 0; too many values is an error.
+
+For an array of structs, or to give a nested struct or an array field its values on their own, put them in brackets. Each group fills one element and is zero filled on its own. A group needs a comma in it: `(5)` is just the value 5.
+
+{% include generated/directives-struct-var.html %}
+
+### Structs over a fixed address
+
+`.constvar` with a struct names a layout over an address that's already there, such as hardware registers, without reserving anything. As for any `.constvar`, it isn't listed in the Variables view.
+
+{% include generated/directives-struct-constvar.html %}
+
+In the debugger, a struct expands in the Variables view to its fields, an array of structs to its elements and a pointer to the fields where it points now (`null` if it's 0), so a list can be walked by expanding `next`. Fields and pointers can be edited there. Hovering a struct's name shows its layout, and hovering an instance shows its fields' values.
 
 ## Segment layout
 

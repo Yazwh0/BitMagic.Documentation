@@ -1,0 +1,6 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> ZP </span><span style="color:#FF79C6">$22</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> Sprite</span><span style="color:#B5E853"> ptr</span><span style="color:#EAEAEA"> current  </span><span style="color:#8F8F8F;font-style:italic">; 2 bytes, the address of a Sprite</span></span>
+<span class="line"><span style="color:#B5E853">.endsegment</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    ldy</span><span style="color:#B5E853"> #</span><span style="color:#EAEAEA">Sprite:frame</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> (</span><span style="color:#EAEAEA">current</span><span style="color:#B5E853">)</span><span style="color:#EAEAEA">,y             </span><span style="color:#8F8F8F;font-style:italic">; the frame of the Sprite it points at</span></span></code></pre>

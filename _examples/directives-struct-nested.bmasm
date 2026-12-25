@@ -1,0 +1,12 @@
+.struct Point
+    .padvar byte x
+    .padvar byte y
+.endstruct
+
+.struct Node
+    .padvar Point pos           ; a struct inside a struct
+    .padvar Node ptr next       ; a pointer to its own type, for a list
+.endstruct
+
+    .padvar Node head
+    lda head:pos:y              ; Node:pos:y is 1

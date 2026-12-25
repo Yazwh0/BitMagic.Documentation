@@ -1,0 +1,11 @@
+.struct VeraAddress
+    .padvar byte ADDRx_L
+    .padvar byte ADDRx_M
+    .padvar byte ADDRx_H
+    .padvar byte DATA0
+.endstruct
+
+    .constvar VeraAddress VERA = $9F20     ; nothing reserved, just names
+
+    stz VERA:ADDRx_L
+    lda VERA:DATA0
