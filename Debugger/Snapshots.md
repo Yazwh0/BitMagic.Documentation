@@ -55,6 +55,10 @@ X16E --prg TEST.PRG --snapshot-on-stp before.x16snap after.x16snap
 
 Give one file for each `stp` you expect; it exits after the last. `--snapshot-history` includes the instruction history, and `--timeout` gives up if they haven't all been saved in time. See [Command line](/emulator#command-line) for the rest.
 
+## In unit tests
+
+A unit test can start from a snapshot, and save one when it fails to look at here. See [Unit Testing X16 Code](/unittesting#starting-from-a-snapshot).
+
 ## From an agent
 
 An AI agent can do all of this through the [MCP server](/mcpagent): `take_snapshot`, `list_snapshots`, `get_snapshot`, `restore_snapshot`, `rename_snapshot` and `delete_snapshot`, and `save_snapshot` and `load_snapshot` for files.
