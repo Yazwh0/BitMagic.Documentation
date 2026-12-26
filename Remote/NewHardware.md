@@ -44,11 +44,7 @@ With that in place, the memory view, the *I/O* view and watches read and write t
 
 Give each register a name with `.const` (or `.constvar`, if you want to give it a type), so the code reads well and the debugger can show it:
 
-```bmasm
-.const CARD_STATUS $9f60
-.const CARD_CTRL   $9f62
-.const CARD_DATA   $9f61   ; a FIFO: left out of ioAccess below, so it's never read by the debugger
-```
+{% include generated/newhardware-constants.html %}
 
 ```json
 "ioAccess": [ "$9f60", "$9f62" ]
@@ -73,28 +69,11 @@ For a register that changes when it's read, let your code do the reading, then l
 
 The simplest way is to step over the load and look at the CPU registers:
 
-```bmasm
-    lda CARD_STATUS   ; step over this, then A in the CPU view is the status
-    and #$80
-    beq -wait
-```
+{% include generated/newhardware-status.html %}
 
 To see more than one value, keep a copy in RAM. Typed variables show up in Locals and Globals, so a trace buffer is one click away:
 
-```bmasm
-.proc read_block
-    ldx #0
-.loop:
-    lda CARD_DATA     ; each byte the card sends...
-    sta trace, x      ; ...ends up in trace, shown in Globals as byte[16]
-    inx
-    cpx #16
-    bne -loop
-    rts
-.endproc
-
-.var byte[16] trace
-```
+{% include generated/newhardware-read-block.html %}
 
 Put a breakpoint on the `rts` and open `trace` in Globals to see all sixteen bytes. The memory view shows the same bytes at `trace`'s address.
 

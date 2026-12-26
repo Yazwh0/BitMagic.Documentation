@@ -1,0 +1,3 @@
+    lda (ptr),y     ; paused, Y = 3: $99 (153)
+                    ;   pointer  $4000 at $22
+                    ;   address  $4003

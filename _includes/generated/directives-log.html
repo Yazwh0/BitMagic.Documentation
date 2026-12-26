@@ -1,0 +1,10 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> draw_sprite</span></span>
+<span class="line"><span style="color:#B5E853">    .const</span><span style="color:#EAEAEA"> sprite_size </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> 8</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    .log</span><span style="color:#E6DB74"> "drawing sprite {CPU.X}, {sprite_size} bytes"</span><span style="color:#8F8F8F;font-style:italic">  ; drawing sprite 0x03, 8 bytes</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#B5E853">    .log</span><span style="color:#EAEAEA"> CPU.A                                          </span><span style="color:#8F8F8F;font-style:italic">; CPU.A = 0x01</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0</span></span>
+<span class="line"><span style="color:#B5E853">    .log</span><span style="color:#EAEAEA"> VERA.Data0.Address                             </span><span style="color:#8F8F8F;font-style:italic">; what DATA0 points at after the write</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span></code></pre>

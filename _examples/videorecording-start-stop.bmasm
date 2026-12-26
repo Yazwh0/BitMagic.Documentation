@@ -1,0 +1,7 @@
+    jsr init_scene
+    .capturevideo start "recordings/intro.mp4"
+main_loop:
+    jsr draw_frame
+    dec frames
+    bne main_loop
+    .capturevideo stop        ; the MP4 is written in the background

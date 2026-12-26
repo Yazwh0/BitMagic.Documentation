@@ -108,15 +108,7 @@ A named block with its own scope and an entry-point constant of the same name, s
 
 No parameters. Moves the procedure's entry point to this line, so `jsr myproc` lands here rather than at the `.proc`. Useful for declaring `.padvar`s at the top of a procedure without calling into them. Any code above `.entry` is still part of the procedure, but can only be reached by falling into it. Only allowed once per procedure, and only inside a `.proc`.
 
-```
-.proc decompress_loop
-.padvar byte low_count
-.padvar byte high_count
-
-.entry
-    sty high_count
-    stx low_count
-```
+{% include generated/directives-entry.html %}
 
 ### .endproc
 
@@ -380,18 +372,7 @@ Writes a message to the Debug Console just before the next line runs, and carrie
 
 In quotes it's a message, with any expressions in `{ }`. Without quotes it's a single expression, shown with its value:
 
-```bmasm
-.proc draw_sprite
-    .const sprite_size = 8
-
-    .log "drawing sprite {CPU.X}, {sprite_size} bytes"  ; drawing sprite 0x03, 8 bytes
-    lda #1
-    .log CPU.A                                          ; CPU.A = 0x01
-    sta DATA0
-    .log VERA.Data0.Address                             ; what DATA0 points at after the write
-    rts
-.endproc
-```
+{% include generated/directives-log.html %}
 
 The expressions are the same as for [watches](/debugger/watchesandbreakpoints), and can use the constants and labels that can be seen from that point in the code. A name that doesn't exist gives an error in the message, but a misspelt member of something that does, eg `CPU.Q`, is just blank.
 
@@ -405,12 +386,7 @@ Each `.log` stops the emulator for a moment, so one in a busy loop will slow the
 
 Raises a debugger exception at this point, so an exception breakpoint can catch it. Use it to flag an error path. The message is written the same way as for [`.log`](#log), and is also written to the Debug Console.
 
-```bmasm
-    cmp #MAX_SPRITES
-    bcc ok
-    .exception "too many sprites: {CPU.A}"
-.ok:
-```
+{% include generated/directives-exception.html %}
 
 ### .debugload
 
@@ -432,14 +408,7 @@ The debugger picks up files loaded through the KERNAL on its own. `.debugload` i
 
 Records the display and audio to an MP4 when the next line runs. `start` begins a recording, `stop` finishes it, and `call`, on the first line of a routine, records until that call returns. Nothing is emitted into the binary. See [Video Recording](/debugger/videorecording).
 
-```bmasm
-.proc title_screen
-    .capturevideo call "recordings/title.mp4"   ; records until the rts
-    jsr fade_in
-    jsr wait_for_key
-    rts
-.endproc
-```
+{% include generated/directives-capturevideo.html %}
 
 ### .debugalias
 

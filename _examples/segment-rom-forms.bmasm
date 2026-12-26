@@ -1,0 +1,2 @@
+.segment ROM $a000 _ ROMTEST.BIN
+.segment ROM $a000 filename=ROMTEST.BIN

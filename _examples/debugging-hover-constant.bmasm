@@ -1,0 +1,4 @@
+.const COUNT $10
+    adc #COUNT+1    ; hover: `#COUNT+1` = `$11` (17), immediate
+                    ;        `COUNT` App:Main:COUNT, constant, `$10` (16)
+                    ;        `$10+1`

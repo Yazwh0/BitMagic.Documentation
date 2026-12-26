@@ -43,12 +43,7 @@ Put the cursor on a word and press `Ctrl+F1` (or right-click and choose *Look Up
 
 It understands the forms code uses for the same thing:
 
-```asm
-    jsr CHROUT        ; BSOUT, the kernal routine
-    lda VERA_DATA0    ; DATA0, the VERA register at $9F23
-    sta $9F20         ; ADDRx_L
-    bne loop          ; the branch instructions
-```
+{% include generated/reference-names.html %}
 
 It looks up BASIC keywords too (`CHR$`, `PRINT#`), and a selection if you've made one. If more than one entry matches, you choose; if none does, you get the search instead.
 

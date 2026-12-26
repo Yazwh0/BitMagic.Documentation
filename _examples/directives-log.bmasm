@@ -1,0 +1,10 @@
+.proc draw_sprite
+    .const sprite_size = 8
+
+    .log "drawing sprite {CPU.X}, {sprite_size} bytes"  ; drawing sprite 0x03, 8 bytes
+    lda #1
+    .log CPU.A                                          ; CPU.A = 0x01
+    sta DATA0
+    .log VERA.Data0.Address                             ; what DATA0 points at after the write
+    rts
+.endproc

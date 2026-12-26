@@ -33,10 +33,7 @@ Its output file is the source file's name with the extension changed to `.prg`, 
 
 Positional values go in that order, so the third is always `maxsize`. To give a filename without a maximum size, skip `maxsize` with `_`, or name the filename:
 
-```
-.segment ROM $a000 _ ROMTEST.BIN
-.segment ROM $a000 filename=ROMTEST.BIN
-```
+{% include generated/segment-rom-forms.html %}
 
 `.segment ROM $a000 ROMTEST.BIN` is an error, as `ROMTEST.BIN` is in the `maxsize` place. See [Directives](/compiler/directives) for how parameters are written.
 

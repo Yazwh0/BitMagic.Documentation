@@ -1,0 +1,2 @@
+    lda #'A'
+    jsr CHROUT   ; put the cursor here and press Ctrl+F1

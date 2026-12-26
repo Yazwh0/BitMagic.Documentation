@@ -49,12 +49,7 @@ While you're editing, the hover comes from the last build that worked, which Bit
 - **Template code** (`@(...)`) shows the line it compiled to, and that line's value.
 - **A KERNAL routine** also shows its documentation.
 
-```bmasm
-.const COUNT $10
-    adc #COUNT+1    ; hover: `#COUNT+1` = `$11` (17), immediate
-                    ;        `COUNT` App:Main:COUNT, constant, `$10` (16)
-                    ;        `$10+1`
-```
+{% include generated/debugging-hover-constant.html %}
 
 Until a broken edit builds again, the hover shows the previous build, so a name you've only just added won't have one yet.
 
@@ -65,11 +60,7 @@ While a session is paused, the hover is the value now, and expanding it shows ho
 - **An address from `$a000` up** is read from the current RAM or ROM bank, and says which.
 - **IO registers (`$9f00` to `$9fff`)** aren't read, as reading some of them changes the machine (`VERA_DATA0` moves VERA's address on). The hover shows the address and says so.
 
-```bmasm
-    lda (ptr),y     ; paused, Y = 3: $99 (153)
-                    ;   pointer  $4000 at $22
-                    ;   address  $4003
-```
+{% include generated/debugging-hover-indirect.html %}
 
 The debugger's hover uses the build being debugged, so it stays right while you edit during a session.
 

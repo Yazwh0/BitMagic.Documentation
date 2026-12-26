@@ -1,0 +1,4 @@
+    cmp #MAX_SPRITES
+    bcc ok
+    .exception "too many sprites: {CPU.A}"
+.ok:
