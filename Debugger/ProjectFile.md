@@ -185,7 +185,7 @@ Each entry has a `type` of either `bitmagic` or `cc65`, with different fields.
 
 ### cc65
 
-See [ca65 Projects](/debugger/ca65) for how to build and debug a ca65 program.
+See [Debugging a ca65 Project](/ca65/debugging) for how to build and debug a ca65 program.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |

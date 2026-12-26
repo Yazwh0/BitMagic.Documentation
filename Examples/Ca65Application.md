@@ -8,7 +8,7 @@ description: "A simple application written in ca65 and debugged in BitMagic usin
 {% raw %}
 # ca65 Application
 
-A simple application written with ca65 and debugged in BitMagic. For a much larger example, see [Dream Tracker](/examples/ca65-dream-tracker). For how ca65 debugging works in general, see [ca65 Projects](/debugger/ca65).
+A simple application written with ca65 and debugged in BitMagic. For a much larger example, see [Dream Tracker](/examples/ca65-dream-tracker). For how ca65 debugging works in general, see [Debugging a ca65 Project](/ca65/debugging).
 
 BitMagic debugs the application using the debug file (`.dbg`) written by `ld65`, which maps the output back to the source. The source must be assembled with `-g` and linked with `--dbgfile`. Object files (`.o`) are optional: if they're listed in `project.json`, BitMagic checks them against the output to catch out of date builds.
 

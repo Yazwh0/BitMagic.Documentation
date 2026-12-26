@@ -60,8 +60,6 @@
       url: /debugger/videorecording
     - title: Multiline Template Code
       url: /debugger/multiline-template-code
-    - title: ca65 Projects
-      url: /debugger/ca65
 
 - title: Emulator
   url: /emulator
@@ -105,13 +103,21 @@
     - title: Settings
       url: /prog8/settings
 
-- title: BitMagic Libraries in ca65
-  url: /ca65export/
+- title: cc65 and ca65
+  url: /ca65/
   children:
+    - title: Debugging a ca65 Project
+      url: /ca65/debugging
+    - title: Using cc65 Libraries
+      url: /ca65/libraries
+    - title: Exporting BitMagic Libraries
+      url: /ca65/export
     - title: Writing a Harness
-      url: /ca65export/harness
-    - title: Command Line
-      url: /ca65export/commandline
+      url: /ca65/export/harness
+    - title: bmca65 Command Line
+      url: /ca65/export/commandline
+    - title: Using an Exported Library
+      url: /ca65/using-an-export
 
 - title: Remote Debugging
   url: /remote/

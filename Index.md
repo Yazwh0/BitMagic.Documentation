@@ -25,7 +25,7 @@ Install it from the [VSCode marketplace](vscode:extension/yazwh0.bitmagic) or [O
 - [The Compiler](/compiler/): assembling `.bmasm` source, segments and scopes.
 - [The Template Engine](/templateengine/): generating code with C#.
 - [The Debugger](/debugger/): debugging the X16 inside VSCode.
-- [ca65 Projects](/debugger/ca65): debugging a ca65 assembly program instead of `.bmasm`.
+- [cc65 and ca65](/ca65/): debugging ca65 programs, using cc65 libraries, and using BitMagic's libraries in ca65.
 - [BASIC](/basic/): debugging X16 BASIC programs, with the X16 BASIC extension.
 - [C with Oscar64](/oscar64/): debugging C compiled with Oscar64, with the X16 Oscar64 extension.
 - [Prog8](/prog8/): debugging Prog8 programs, with the X16 Prog8 extension.

@@ -1,0 +1,14 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">import</span><span style="color:#EAEAEA"> CC65=</span><span style="color:#E6DB74">"cc65library.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">; the library file, the scope for its exports, and the base path for its source</span></span>
+<span class="line"><span style="color:#B5E853">var</span><span style="color:#EAEAEA"> obj </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> CC65.Parse(</span><span style="color:#E6DB74">@"..\zsmkit\lib\zsmkit.lib"</span><span style="color:#EAEAEA">, </span><span style="color:#E6DB74">"zsm"</span><span style="color:#EAEAEA">, </span><span style="color:#E6DB74">@"..\zsmkit\"</span><span style="color:#EAEAEA">)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">    CC65.Code(</span><span style="color:#E6DB74">"ZSMKITLIB"</span><span style="color:#EAEAEA">, obj)</span><span style="color:#8F8F8F;font-style:italic">;        ; the library's code segment, here</span></span>
+<span class="line"><span style="color:#EAEAEA">    CC65.Exports(obj)</span><span style="color:#8F8F8F;font-style:italic">;                  ; its routines, into the zsm scope</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> ZSMBANK, </span><span style="color:#FF79C6">$a000</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">$2000</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">_</span><span style="color:#EAEAEA">, zsm</span></span>
+<span class="line"><span style="color:#EAEAEA">    CC65.Code(</span><span style="color:#E6DB74">"ZSMKITBANK"</span><span style="color:#EAEAEA">, obj)</span><span style="color:#8F8F8F;font-style:italic">;       ; its banked RAM segment, in one of ours</span></span>
+<span class="line"><span style="color:#B5E853">.endsegment</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">1</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> zsm:zsm_init_engine</span></span></code></pre>

@@ -1,7 +1,8 @@
 ---
 layout: page
 title: Writing a Harness
-permalink: /ca65export/harness
+permalink: /ca65/export/harness
+redirect_from: /ca65export/harness
 description: Write the small BitMagic project that builds a library for ca65, with its settings and the routines ca65 code calls.
 ---
 # Writing a Harness

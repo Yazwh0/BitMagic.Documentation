@@ -50,7 +50,7 @@ To tell the emulator where that file goes, add it to `romSource` in `project.jso
 
 ## Debugging the X16Community ROM
 
-The ROM source is included as the `x16-rom` submodule, so clone with `--recurse-submodules`. BitMagic doesn't assemble the ROM itself; it uses the debug files that ld65 writes, the same as any other [ca65 project](/debugger/ca65).
+The ROM source is included as the `x16-rom` submodule, so clone with `--recurse-submodules`. BitMagic doesn't assemble the ROM itself; it uses the debug files that ld65 writes, the same as any other [ca65 project](/ca65/debugging).
 
 ### What you need
 
@@ -115,7 +115,7 @@ Each part of the ROM is linked separately, so each part is a `cc65` entry in the
 | `includes` | array | Yes | Files the ROM uses from your cc65 install. When the ROM is built in WSL the debug file has the Linux path, so these are matched by filename. Change them to match your cc65 install. |
 | `basePath` | string | No | The folder ld65 ran in, which is `x16-rom`. |
 
-See [ca65 Projects](/debugger/ca65) for the rest of the options.
+See [Debugging a ca65 Project](/ca65/debugging) for the rest of the options.
 
 ### How the parts are put in the right banks
 

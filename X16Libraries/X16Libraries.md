@@ -17,7 +17,7 @@ The source is on [GitHub](https://github.com/Yazwh0/BitMagic.X16.Libraries), und
 | [Fastdos](/x16libraries/fastdos) | Fast file reading from the SD card, a sector at a time. |
 | [Packer](/x16libraries/packer) | Packs files into one compressed data file while you build, and unpacks it into VRAM and banked RAM. Uses Lz4 and Fastdos. |
 
-They can be used from ca65 and cc65 projects too, by exporting them with [bmca65](/ca65export/). Lz4 has a worked example.
+They can be used from ca65 and cc65 projects too, by exporting them with [bmca65](/ca65/export). [Using an Exported Library](/ca65/using-an-export) works through Lz4.
 
 ## How to use them
 

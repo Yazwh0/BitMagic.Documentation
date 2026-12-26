@@ -1,10 +1,11 @@
 ---
 layout: page
-title: Command Line
-permalink: /ca65export/commandline
+title: bmca65 Command Line
+permalink: /ca65/export/commandline
+redirect_from: /ca65export/commandline
 description: bmca65's options, what it writes, and how --verify checks an export.
 ---
-# Command Line
+# bmca65 Command Line
 
 ```text
 bmca65 <project.json | generated.bmasm> <output.s> [options]
