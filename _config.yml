@@ -33,6 +33,7 @@ plugins:
   - jekyll-feed
   - jekyll-remote-theme # add this line to the plugins list if you already have one
   - jekyll-sitemap
+  - jekyll-redirect-from # old addresses of moved pages, from redirect_from in their front matter
 
 remote_theme: pages-themes/hacker@v0.2.0
 

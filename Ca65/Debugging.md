@@ -1,14 +1,15 @@
 ---
-title: ca65 Projects
+title: Debugging a ca65 Project
 layout: page
-permalink: /debugger/ca65
+permalink: /ca65/debugging
+redirect_from: /debugger/ca65
 description: Debug a ca65 assembly program in BitMagic by pointing a project file at the debug file ld65 writes.
 ---
-# ca65 Projects
+# Debugging a ca65 Project
 
 BitMagic can debug an assembly program built with `ca65` and `ld65` from the [cc65](https://cc65.github.io/) suite. It doesn't build the project; you build it as normal and point a [project file](/debugger/projectfile) at the debug file `ld65` writes. C programs built with the cc65 compiler aren't supported.
 
-To use one of BitMagic's own libraries in a ca65 project, see [BitMagic Libraries in ca65](/ca65export/).
+To use one of BitMagic's own libraries in a ca65 project, see [Exporting BitMagic Libraries](/ca65/export). The [cc65 and ca65](/ca65/) page has the rest.
 
 There are two working examples: [Ca65Application](https://github.com/Yazwh0/BitMagic.Examples/tree/main/Ca65Application), a small program with globals and locals, and [Ca65DreamTracker](https://github.com/Yazwh0/BitMagic.Examples/tree/main/Ca65DreamTracker), which debugs [Dream Tracker](https://gitlab.com/m00dawg/dream-tracker) including its overlay modules.
 

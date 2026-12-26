@@ -1,0 +1,14 @@
+import CC65="cc65library.bmasm";
+
+; the library file, the scope for its exports, and the base path for its source
+var obj = CC65.Parse(@"..\zsmkit\lib\zsmkit.lib", "zsm", @"..\zsmkit\");
+
+    CC65.Code("ZSMKITLIB", obj);        ; the library's code segment, here
+    CC65.Exports(obj);                  ; its routines, into the zsm scope
+
+.segment ZSMBANK, $a000, $2000, _, zsm
+    CC65.Code("ZSMKITBANK", obj);       ; its banked RAM segment, in one of ours
+.endsegment
+
+    lda #1
+    jsr zsm:zsm_init_engine

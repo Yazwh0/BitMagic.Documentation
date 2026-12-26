@@ -91,4 +91,4 @@ These related topics aren't separate views:
 - [Multiline Template Code](/debugger/multiline-template-code): stepping through code generated from a macro string.
 - [Copilot Tools](/mcpagent/copilottools): let GitHub Copilot Chat read sprites, layers, palette and memory from your running session.
 
-For a ca65 program instead of `.bmasm` source, see [ca65 Projects](/debugger/ca65).
+For a ca65 program instead of `.bmasm` source, see [Debugging a ca65 Project](/ca65/debugging).
