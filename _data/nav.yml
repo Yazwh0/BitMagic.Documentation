@@ -105,6 +105,14 @@
     - title: Settings
       url: /prog8/settings
 
+- title: BitMagic Libraries in ca65
+  url: /ca65export/
+  children:
+    - title: Writing a Harness
+      url: /ca65export/harness
+    - title: Command Line
+      url: /ca65export/commandline
+
 - title: Remote Debugging
   url: /remote/
   children:

@@ -1,0 +1,20 @@
+<pre class="shiki"><code><span class="line"><span style="color:#EAEAEA">.import lz4_init, lz4_to_ram, lz4_decompress</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">r0 </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> $02</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">compressed            </span><span style="color:#8F8F8F;font-style:italic">; the compressed data, in r0</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> r0</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">compressed</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> r0 </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">COMPRESSED_LENGTH     </span><span style="color:#8F8F8F;font-style:italic">; its length</span></span>
+<span class="line"><span style="color:#B5E853">    ldy</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">COMPRESSED_LENGTH</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> lz4_init</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#FF79C6">$6000</span><span style="color:#8F8F8F;font-style:italic">                 ; where it goes</span></span>
+<span class="line"><span style="color:#B5E853">    ldy</span><span style="color:#B5E853"> #></span><span style="color:#FF79C6">$6000</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> lz4_to_ram</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">@more:</span></span>
+<span class="line"><span style="color:#B5E853">    clc</span><span style="color:#8F8F8F;font-style:italic">                         ; the next 512 compressed bytes</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> lz4_decompress</span></span>
+<span class="line"><span style="color:#B5E853">    bcc</span><span style="color:#EAEAEA"> @more                   </span><span style="color:#8F8F8F;font-style:italic">; carry set once it's all done</span></span></code></pre>

@@ -1,0 +1,37 @@
+; Builds the Lz4 library on its own, with a small API a ca65 program can call, for exporting to ca65.
+import Lz4="Libraries/Lz4/lz4.bmasm";
+
+; the source address is set at run time by lz4_init, so FromRam only needs a label to start with
+Lz4.Create().FromRam("Main:lz4_init").ToRam().WithReadLength(512).Build();
+
+!segment ZP, $22
+!segment Bss, $0400
+
+.segment Code, $2000, _, LZ4CODE.BIN
+
+; r0 = the compressed data, .YYXX = its length
+.proc lz4_init
+    jsr Lz4:decompress_init
+    lda KERNAL:r0L
+    sta Lz4:getbyte:read_pos
+    lda KERNAL:r0H
+    sta Lz4:getbyte:read_pos + 1
+    rts
+.endproc
+
+; .YYXX = where to write the output
+.proc lz4_to_ram
+    Lz4.ChangeToRam(0);
+    stx Lz4:writebyte_ram:write_pos
+    sty Lz4:writebyte_ram:write_pos + 1
+    rts
+.endproc
+
+; carry clear to read the next 512 compressed bytes. Returns carry set once it's all done.
+.proc lz4_decompress
+    jmp Lz4:decompress
+.endproc
+
+place Lz4.code
+
+.endsegment

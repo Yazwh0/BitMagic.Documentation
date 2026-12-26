@@ -1,0 +1,37 @@
+<pre class="shiki"><code><span class="line"><span style="color:#8F8F8F;font-style:italic">; Builds the Lz4 library on its own, with a small API a ca65 program can call, for exporting to ca65.</span></span>
+<span class="line"><span style="color:#B5E853">import</span><span style="color:#EAEAEA"> Lz4=</span><span style="color:#E6DB74">"Libraries/Lz4/lz4.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">; the source address is set at run time by lz4_init, so FromRam only needs a label to start with</span></span>
+<span class="line"><span style="color:#EAEAEA">Lz4.Create().FromRam(</span><span style="color:#E6DB74">"Main:lz4_init"</span><span style="color:#EAEAEA">).ToRam().WithReadLength(</span><span style="color:#FF79C6">512</span><span style="color:#EAEAEA">).Build()</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">!segment</span><span style="color:#EAEAEA"> ZP, </span><span style="color:#FF79C6">$22</span></span>
+<span class="line"><span style="color:#B5E853">!segment</span><span style="color:#EAEAEA"> Bss, </span><span style="color:#FF79C6">$0400</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> Code, </span><span style="color:#FF79C6">$2000</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">_</span><span style="color:#EAEAEA">, LZ4CODE.BIN</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">; r0 = the compressed data, .YYXX = its length</span></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> lz4_init</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> Lz4:decompress_init</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> KERNAL:r0L</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> Lz4:getbyte:read_pos</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> KERNAL:r0H</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> Lz4:getbyte:read_pos </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">; .YYXX = where to write the output</span></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> lz4_to_ram</span></span>
+<span class="line"><span style="color:#EAEAEA">    Lz4.ChangeToRam(</span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">)</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">    stx</span><span style="color:#EAEAEA"> Lz4:writebyte_ram:write_pos</span></span>
+<span class="line"><span style="color:#B5E853">    sty</span><span style="color:#EAEAEA"> Lz4:writebyte_ram:write_pos </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">; carry clear to read the next 512 compressed bytes. Returns carry set once it's all done.</span></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> lz4_decompress</span></span>
+<span class="line"><span style="color:#B5E853">    jmp</span><span style="color:#EAEAEA"> Lz4:decompress</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">place</span><span style="color:#EAEAEA"> Lz4.code</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.endsegment</span></span></code></pre>

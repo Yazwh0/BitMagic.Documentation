@@ -1,0 +1,6 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">!segment</span><span style="color:#EAEAEA"> ZP, </span><span style="color:#FF79C6">$22</span><span style="color:#8F8F8F;font-style:italic">                ; zero page variables, for ZEROPAGE</span></span>
+<span class="line"><span style="color:#B5E853">!segment</span><span style="color:#EAEAEA"> Bss, </span><span style="color:#FF79C6">$0400</span><span style="color:#8F8F8F;font-style:italic">             ; uninitialised variables, for BSS</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> Code, </span><span style="color:#FF79C6">$2000</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">_</span><span style="color:#EAEAEA">, CODE.BIN   </span><span style="color:#8F8F8F;font-style:italic">; code and data, for CODE</span></span>
+<span class="line"><span style="color:#B5E853">    place</span><span style="color:#EAEAEA"> Lz4.code</span></span>
+<span class="line"><span style="color:#B5E853">.endsegment</span></span></code></pre>

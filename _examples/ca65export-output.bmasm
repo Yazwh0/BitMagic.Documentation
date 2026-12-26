@@ -1,0 +1,17 @@
+.segment "BSS"
+__bm_Bss:
+    .res 10
+
+.segment "CODE"
+__bm_Code:
+    .dbg line, "../../../Libraries/Lz4/lz4.bmasm", 39
+    stx a:__bm_Bss + $0005          ; stx source_length
+    .dbg line, "../../../Libraries/Lz4/lz4.bmasm", 40
+    sty a:__bm_Bss + $0006          ; sty source_length + 1
+    ...
+    lda #<(__bm_Code + $01F4)       ; lda #<Lz4:writebyte_ram
+    lda z:$02                       ; lda KERNAL:r0L, a fixed address
+    bne L2078                       ; branches go to labels
+
+lz4_init := __bm_Code               ; the exports, as places in the segments
+lz4_to_ram := __bm_Code + $000E
