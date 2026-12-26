@@ -1,0 +1,11 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.struct</span><span style="color:#B5E853"> Sprite</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> x            </span><span style="color:#8F8F8F;font-style:italic">; Sprite:x is 0</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> y            </span><span style="color:#8F8F8F;font-style:italic">; Sprite:y is 2</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">   frame        </span><span style="color:#8F8F8F;font-style:italic">; Sprite:frame is 4</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">[</span><span style="color:#FF79C6">4</span><span style="color:#EAEAEA">] flags       </span><span style="color:#8F8F8F;font-style:italic">; Sprite:flags is 5</span></span>
+<span class="line"><span style="color:#B5E853">.endstruct</span><span style="color:#8F8F8F;font-style:italic">                      ; Sprite:structsize is 9</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.segment</span><span style="color:#EAEAEA"> BSS </span><span style="color:#FF79C6">$0400</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> Sprite</span><span style="color:#EAEAEA">    player    </span><span style="color:#8F8F8F;font-style:italic">; $0400, 9 bytes</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> Sprite</span><span style="color:#EAEAEA">[</span><span style="color:#FF79C6">8</span><span style="color:#EAEAEA">] enemies   </span><span style="color:#8F8F8F;font-style:italic">; $0409, 72 bytes</span></span>
+<span class="line"><span style="color:#B5E853">.endsegment</span></span></code></pre>

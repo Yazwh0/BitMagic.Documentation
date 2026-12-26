@@ -1,0 +1,11 @@
+.struct Token
+    .padvar byte kind
+    .union
+        .padvar ushort big      ; Token:big is 1
+        .padvar byte   small    ; Token:small is 1 too
+        .padvar byte[3] text    ; and Token:text
+    .endunion
+    .padvar byte next           ; Token:next is 4, after the largest
+.endstruct                      ; Token:structsize is 5
+
+    .var Token t = 2, $1234, 7  ; kind, big (the union's first field), next

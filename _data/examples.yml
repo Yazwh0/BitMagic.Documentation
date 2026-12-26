@@ -12,6 +12,12 @@
   description: "A small text library that keeps most of itself private, and exports an operand label so `main` can change what it prints."
   source: https://github.com/Yazwh0/BitMagic.Examples/tree/main/Visibility
 
+- title: "Structs"
+  url: /examples/structs
+  group: "BitMagic assembly"
+  description: "Four balls bouncing round the text screen, kept in an array of structs and walked with a struct pointer."
+  source: https://github.com/Yazwh0/BitMagic.Examples/tree/main/Structs
+
 - title: "Data Generation"
   url: /examples/data-generation
   group: "BitMagic assembly"

@@ -1,0 +1,10 @@
+.struct Ym
+    .padvar byte ADDRESS
+    .padvar byte DATA
+.endstruct
+
+    .constvar Ym YM = $9F40     ; nothing reserved, just names
+
+    lda #$08                    ; key on/off
+    sta YM:ADDRESS
+    stz YM:DATA

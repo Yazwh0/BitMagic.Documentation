@@ -1,0 +1,20 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.struct</span><span style="color:#B5E853"> SpriteAttr</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> address      </span><span style="color:#8F8F8F;font-style:italic">; address bits and mode</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> x</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> y</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">   flags        </span><span style="color:#8F8F8F;font-style:italic">; collision, z depth, flips</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">   size         </span><span style="color:#8F8F8F;font-style:italic">; size and palette offset</span></span>
+<span class="line"><span style="color:#B5E853">.endstruct</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    .vramvar</span><span style="color:#B5E853"> SpriteAttr</span><span style="color:#EAEAEA">[</span><span style="color:#FF79C6">128</span><span style="color:#EAEAEA">] sprites </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> $1FC00</span><span style="color:#8F8F8F;font-style:italic">   ; nothing reserved, VRAM is VERA's</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; point VERA at sprite 3's x, stepping one byte at a time</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;(</span><span style="color:#EAEAEA">sprites:x </span><span style="color:#B5E853">+</span><span style="color:#EAEAEA"> SpriteAttr:structsize </span><span style="color:#B5E853">*</span><span style="color:#FF79C6"> 3</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> VERA:ADDRx_L</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #>(</span><span style="color:#EAEAEA">sprites:x </span><span style="color:#B5E853">+</span><span style="color:#EAEAEA"> SpriteAttr:structsize </span><span style="color:#B5E853">*</span><span style="color:#FF79C6"> 3</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> VERA:ADDRx_M</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #((</span><span style="color:#EAEAEA">sprites </span><span style="color:#B5E853">>></span><span style="color:#FF79C6"> 16</span><span style="color:#B5E853">)</span><span style="color:#B5E853"> |</span><span style="color:#FF79C6"> $10</span><span style="color:#B5E853">)</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> VERA:ADDRx_H</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> VERA:DATA0              </span><span style="color:#8F8F8F;font-style:italic">; x low</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> VERA:DATA0              </span><span style="color:#8F8F8F;font-style:italic">; x high</span></span></code></pre>

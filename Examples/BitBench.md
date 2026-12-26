@@ -61,8 +61,8 @@ Each library splits its code into two **sections**: `setup`, for its segments, s
 <span class="line"></span>
 <span class="line"><span style="color:#B5E853">section</span><span style="color:#EAEAEA"> setup</span></span>
 <span class="line"><span style="color:#B5E853">    .segment</span><span style="color:#EAEAEA"> bench_memory, scope</span><span style="color:#B5E853">=</span><span style="color:#EAEAEA">bench_memory</span></span>
-<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">[256] blocks</span></span>
-<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">[256] banks</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">[</span><span style="color:#FF79C6">256</span><span style="color:#EAEAEA">] blocks</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">[</span><span style="color:#FF79C6">256</span><span style="color:#EAEAEA">] banks</span></span>
 <span class="line"><span style="color:#B5E853">    .endsegment</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#B5E853">section</span><span style="color:#EAEAEA"> code</span></span>

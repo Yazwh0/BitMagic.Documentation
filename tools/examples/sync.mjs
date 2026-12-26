@@ -41,6 +41,12 @@ const examples = [
     description: "A small text library that keeps most of itself private, and exports an operand label so `main` can change what it prints.",
   },
   {
+    folder: "Structs",
+    slug: "structs",
+    group: "BitMagic assembly",
+    description: "Four balls bouncing round the text screen, kept in an array of structs and walked with a struct pointer.",
+  },
+  {
     folder: "DataGeneration",
     slug: "data-generation",
     group: "BitMagic assembly",

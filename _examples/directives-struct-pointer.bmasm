@@ -1,0 +1,6 @@
+.segment ZP $22
+    .padvar Sprite ptr current  ; 2 bytes, the address of a Sprite
+.endsegment
+
+    ldy #Sprite:frame
+    lda (current),y             ; the frame of the Sprite it points at

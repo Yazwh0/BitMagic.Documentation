@@ -47,6 +47,7 @@ const theme = {
         "entity.name.function.bmasm",
         "keyword.control.block.bmasm",
         "keyword.type.bmasm",
+        "entity.name.type.bmasm",
       ],
       settings: { foreground: "#b5e853" },
     },
