@@ -70,7 +70,7 @@ The tools are my own, under the [GPL v3](https://github.com/Yazwh0/BitMagic.Vera
 | 1bpp palette offset | 1bpp bitmap layers ignored the palette offset, and were always colour 1. | [#40](https://github.com/X16Community/vera-module/pull/40) |
 | 65C816 back to back accesses | 16-bit loads and stores from a 65C816 read or wrote the wrong register for the second byte. | [#41](https://github.com/X16Community/vera-module/pull/41) |
 
-Each one is tested in simulation with [VERA Testing](/veratest/).
+[The VERA Fixes](/veraimages/fixes) has pictures of each, what to do without them, and a fourth that isn't in an image yet. Each one is tested in simulation with [VERA Testing](/veratest/).
 
 ## The image selector
 

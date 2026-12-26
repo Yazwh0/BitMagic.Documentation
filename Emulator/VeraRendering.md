@@ -324,6 +324,8 @@ VERA only starts lines while there's a picture to draw. After the last one the b
 
 ### How to avoid it
 
+I've [a fix for the layers](/veraimages/fixes#layers-that-move), but no released VERA has it, so for now:
+
 - **Put the heavy layer on layer 0.** With 8bpp 8 × 8 tiles on layer 0 and 1bpp or 4bpp tiles on layer 1, both finish every line, scrolled or not, even with the CPU reading VRAM every 9 cycles.
 - **Or use 16-wide tiles for it.** 8bpp 16-wide tiles on layer 1 finish every line over the same layer 0 tiles, with the CPU reading too.
 - **Leave VRAM alone while a heavy layer is showing.** Do big updates in the blank lines.
