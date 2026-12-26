@@ -1,0 +1,4 @@
+    jsr CHROUT        ; BSOUT, the kernal routine
+    lda VERA_DATA0    ; DATA0, the VERA register at $9F23
+    sta $9F20         ; ADDRx_L
+    bne loop          ; the branch instructions

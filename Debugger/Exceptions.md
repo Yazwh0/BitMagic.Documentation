@@ -34,12 +34,7 @@ Here a `LOAD` of a file that isn't on the SD card has stopped on the line after 
 
 Put `.exception` on a path your program should never take. It stops the debugger there, with a message if you give one:
 
-```bmasm
-    cmp #MAX_SPRITES
-    bcc ok
-    .exception "too many sprites: {CPU.A}"
-.ok:
-```
+{% include generated/exceptions-directive.html %}
 
 The message can include values from the machine, written as for [`.log`](/compiler/directives#log). See [`.exception`](/compiler/directives#exception) for the details. Like the other debugging directives it only affects a debug session, not the program you build, so it costs nothing on the X16.
 

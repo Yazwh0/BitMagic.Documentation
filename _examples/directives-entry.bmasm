@@ -1,0 +1,7 @@
+.proc decompress_loop
+.padvar byte low_count
+.padvar byte high_count
+
+.entry
+    sty high_count
+    stx low_count

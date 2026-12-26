@@ -109,9 +109,12 @@ Then:
 Every concept gets a worked example. Examples are the primary teaching tool here, not
 an afterthought.
 
-- **Always tag the fence** with a language: ` ```bmasm `, ` ```asm `, ` ```json `,
-  ` ```text `, ` ```c# `. Use `bmasm` for BitMagic assembly with directives or C#
-  macros; `asm` for plain 65c02.
+- **Assembly goes in `_examples`, not a fence.** Jekyll doesn't know bmasm, so a
+  ` ```bmasm ` or ` ```asm ` fence shows with no colour. Put the code in
+  `_examples/<page>-<topic>.bmasm`, run `node tools/highlight/render.mjs`, and use
+  `{% include generated/<page>-<topic>.html %}` on the page. That's coloured with the
+  extension's own grammar. Commit the `.bmasm` and the generated `.html` together.
+- **Always tag any other fence** with a language: ` ```json `, ` ```text `, ` ```c# `.
 - **Show the result inline** with a comment:
 
   ```bmasm

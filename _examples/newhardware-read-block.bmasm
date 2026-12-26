@@ -1,0 +1,12 @@
+.proc read_block
+    ldx #0
+.loop:
+    lda CARD_DATA     ; each byte the card sends...
+    sta trace, x      ; ...ends up in trace, shown in Globals as byte[16]
+    inx
+    cpx #16
+    bne -loop
+    rts
+.endproc
+
+.var byte[16] trace

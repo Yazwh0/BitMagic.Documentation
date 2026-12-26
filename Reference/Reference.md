@@ -28,10 +28,7 @@ The guide is downloaded from GitHub (about 5 MB, a couple of seconds), and the v
 
 To try a look up, open some code, put the cursor on a kernal call:
 
-```asm
-    lda #'A'
-    jsr CHROUT   ; put the cursor here and press Ctrl+F1
-```
+{% include generated/reference-chrout.html %}
 
 The reader opens beside your code at `BSOUT` (`CHROUT` is its other name), with what it does and what it takes.
 

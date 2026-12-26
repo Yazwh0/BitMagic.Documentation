@@ -1,0 +1,7 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> init_scene</span></span>
+<span class="line"><span style="color:#B5E853">    .capturevideo</span><span style="color:#EAEAEA"> start </span><span style="color:#E6DB74">"recordings/intro.mp4"</span></span>
+<span class="line"><span style="color:#EAEAEA">main_loop:</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> draw_frame</span></span>
+<span class="line"><span style="color:#B5E853">    dec</span><span style="color:#EAEAEA"> frames</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> main_loop</span></span>
+<span class="line"><span style="color:#B5E853">    .capturevideo</span><span style="color:#EAEAEA"> stop        </span><span style="color:#8F8F8F;font-style:italic">; the MP4 is written in the background</span></span></code></pre>

@@ -1,0 +1,5 @@
+.proc explosion
+    .capturevideo call "recordings/explosion.mp4"
+    ; ... every frame until the rts is recorded
+    rts
+.endproc

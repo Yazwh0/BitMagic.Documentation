@@ -39,25 +39,11 @@ While the whole session is being recorded, `.capturevideo` in your code is ignor
 
 The `.capturevideo` directive marks where to start and stop. Like the other [debugging directives](/compiler/directives#debugging-directives) it emits nothing: the debugger acts when the next line runs, and the X16 never knows.
 
-```bmasm
-    jsr init_scene
-    .capturevideo start "recordings/intro.mp4"
-main_loop:
-    jsr draw_frame
-    dec frames
-    bne main_loop
-    .capturevideo stop        ; the MP4 is written in the background
-```
+{% include generated/videorecording-start-stop.html %}
 
 To record a routine, put `.capturevideo call` on its first line. The recording stops when that call returns, so there's no matching stop to place.
 
-```bmasm
-.proc explosion
-    .capturevideo call "recordings/explosion.mp4"
-    ; ... every frame until the rts is recorded
-    rts
-.endproc
-```
+{% include generated/videorecording-call.html %}
 
 | Name | Type | Optional | Description |
 | ---- | ---- | -------- | ----------- |

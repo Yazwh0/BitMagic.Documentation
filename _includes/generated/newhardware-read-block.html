@@ -1,0 +1,12 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> read_block</span></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#EAEAEA">.loop:</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> CARD_DATA     </span><span style="color:#8F8F8F;font-style:italic">; each byte the card sends...</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> trace, x      </span><span style="color:#8F8F8F;font-style:italic">; ...ends up in trace, shown in Globals as byte[16]</span></span>
+<span class="line"><span style="color:#B5E853">    inx</span></span>
+<span class="line"><span style="color:#B5E853">    cpx</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">16</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#B5E853"> -</span><span style="color:#EAEAEA">loop</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.var</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA">[</span><span style="color:#FF79C6">16</span><span style="color:#EAEAEA">] trace</span></span></code></pre>

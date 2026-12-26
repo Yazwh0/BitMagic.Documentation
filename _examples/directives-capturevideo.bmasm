@@ -1,0 +1,6 @@
+.proc title_screen
+    .capturevideo call "recordings/title.mp4"   ; records until the rts
+    jsr fade_in
+    jsr wait_for_key
+    rts
+.endproc

@@ -1,0 +1,4 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> CHROUT        </span><span style="color:#8F8F8F;font-style:italic">; BSOUT, the kernal routine</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> VERA_DATA0    </span><span style="color:#8F8F8F;font-style:italic">; DATA0, the VERA register at $9F23</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $9F20</span><span style="color:#8F8F8F;font-style:italic">         ; ADDRx_L</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> loop          </span><span style="color:#8F8F8F;font-style:italic">; the branch instructions</span></span></code></pre>

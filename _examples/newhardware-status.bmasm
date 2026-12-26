@@ -1,0 +1,3 @@
+    lda CARD_STATUS   ; step over this, then A in the CPU view is the status
+    and #$80
+    beq -wait
