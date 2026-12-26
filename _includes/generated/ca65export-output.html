@@ -1,0 +1,17 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.segment</span><span style="color:#E6DB74"> "BSS"</span></span>
+<span class="line"><span style="color:#EAEAEA">__bm_Bss:</span></span>
+<span class="line"><span style="color:#EAEAEA">    .res </span><span style="color:#FF79C6">10</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.segment</span><span style="color:#E6DB74"> "CODE"</span></span>
+<span class="line"><span style="color:#EAEAEA">__bm_Code:</span></span>
+<span class="line"><span style="color:#EAEAEA">    .dbg line, </span><span style="color:#E6DB74">"../../../Libraries/Lz4/lz4.bmasm"</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">39</span></span>
+<span class="line"><span style="color:#B5E853">    stx</span><span style="color:#EAEAEA"> a:__bm_Bss </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> $0005</span><span style="color:#8F8F8F;font-style:italic">          ; stx source_length</span></span>
+<span class="line"><span style="color:#EAEAEA">    .dbg line, </span><span style="color:#E6DB74">"../../../Libraries/Lz4/lz4.bmasm"</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">40</span></span>
+<span class="line"><span style="color:#B5E853">    sty</span><span style="color:#EAEAEA"> a:__bm_Bss </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> $0006</span><span style="color:#8F8F8F;font-style:italic">          ; sty source_length + 1</span></span>
+<span class="line"><span style="color:#EAEAEA">    ...</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;(</span><span style="color:#EAEAEA">__bm_Code </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> $01F4</span><span style="color:#B5E853">)</span><span style="color:#8F8F8F;font-style:italic">       ; lda #&#x3C;Lz4:writebyte_ram</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> z:</span><span style="color:#FF79C6">$02</span><span style="color:#8F8F8F;font-style:italic">                       ; lda KERNAL:r0L, a fixed address</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> L2078                       </span><span style="color:#8F8F8F;font-style:italic">; branches go to labels</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">lz4_init :</span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> __bm_Code               </span><span style="color:#8F8F8F;font-style:italic">; the exports, as places in the segments</span></span>
+<span class="line"><span style="color:#EAEAEA">lz4_to_ram :</span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> __bm_Code </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> $000E</span></span></code></pre>

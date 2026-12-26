@@ -10,7 +10,7 @@ A library is a file other files `import`. This page covers writing one in plain 
 
 A library splits its code into named **sections**, such as `setup` for declarations and `code` for procedures. Each section is written wherever the program **places** it. If you don't place it, it goes in a sensible default spot. You can make your own sections, decide how they're written, and even define new kinds of file.
 
-For libraries built this way that are ready to use, such as a ZSM player and an LZ4 decompressor, see [X16 Libraries](/x16libraries).
+For libraries built this way that are ready to use, such as a ZSM player and an LZ4 decompressor, see [X16 Libraries](/x16libraries). To use one from a ca65 or cc65 project, see [BitMagic Libraries in ca65](/ca65export/).
 
 ## Write a library in plain bmasm
 

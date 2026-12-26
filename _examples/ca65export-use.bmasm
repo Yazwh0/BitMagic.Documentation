@@ -1,0 +1,20 @@
+.import lz4_init, lz4_to_ram, lz4_decompress
+
+r0 = $02
+
+    lda #<compressed            ; the compressed data, in r0
+    sta r0
+    lda #>compressed
+    sta r0 + 1
+    ldx #<COMPRESSED_LENGTH     ; its length
+    ldy #>COMPRESSED_LENGTH
+    jsr lz4_init
+
+    ldx #<$6000                 ; where it goes
+    ldy #>$6000
+    jsr lz4_to_ram
+
+@more:
+    clc                         ; the next 512 compressed bytes
+    jsr lz4_decompress
+    bcc @more                   ; carry set once it's all done

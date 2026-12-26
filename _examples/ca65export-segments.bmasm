@@ -1,0 +1,6 @@
+!segment ZP, $22                ; zero page variables, for ZEROPAGE
+!segment Bss, $0400             ; uninitialised variables, for BSS
+
+.segment Code, $2000, _, CODE.BIN   ; code and data, for CODE
+    place Lz4.code
+.endsegment
