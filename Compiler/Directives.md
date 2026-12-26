@@ -279,6 +279,19 @@ They only add names. The plain names are unchanged, and a name of your own wins 
 
 {% include generated/directives-struct-registers.html %}
 
+### .vramvar
+
+| Parameter | Type | Optional | Description |
+| --------- | ---- | -------- | ----------- |
+| `visibility` | keyword | true | `public` or `private`, straight after the directive. Defaults to the scope's default, normally `public`. See [Public and private](/compiler/scope#public-and-private). |
+| `type` | type | false | See [Types](#types). A struct, an array of them, or any other type. |
+| `name` | string | false | Name. |
+| `value` | expression | false | The address in VRAM, up to `$1FFFF`. |
+
+Names a typed location in VRAM, such as the sprite attributes or a tile map, without reserving anything. The CPU can't reach VRAM, so an instruction can't use the name as an address (`lda sprites:x` is an error), but its address works in any expression, which is how you point VERA at it. In the debugger it's listed in the Variables view and read from VRAM, so `sprites` below expands to all 128 sprites with their current values, and they can be edited there.
+
+{% include generated/directives-vramvar.html %}
+
 In the debugger, a struct expands in the Variables view to its fields, an array of structs to its elements and a pointer to the fields where it points now (`null` if it's 0), so a list can be walked by expanding `next`. Fields and pointers can be edited there. Hovering a struct's name shows its layout, and hovering an instance shows its fields' values.
 
 ## Segment layout

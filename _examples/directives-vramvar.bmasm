@@ -1,0 +1,20 @@
+.struct SpriteAttr
+    .padvar ushort address      ; address bits and mode
+    .padvar ushort x
+    .padvar ushort y
+    .padvar byte   flags        ; collision, z depth, flips
+    .padvar byte   size         ; size and palette offset
+.endstruct
+
+    .vramvar SpriteAttr[128] sprites = $1FC00   ; nothing reserved, VRAM is VERA's
+
+    ; point VERA at sprite 3's x, stepping one byte at a time
+    lda #<(sprites:x + SpriteAttr:structsize * 3)
+    sta VERA:ADDRx_L
+    lda #>(sprites:x + SpriteAttr:structsize * 3)
+    sta VERA:ADDRx_M
+    lda #((sprites >> 16) | $10)
+    sta VERA:ADDRx_H
+
+    stz VERA:DATA0              ; x low
+    stz VERA:DATA0              ; x high
