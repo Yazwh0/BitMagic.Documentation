@@ -2,7 +2,7 @@
 layout: page
 title: Using an Exported Library
 permalink: /ca65/using-an-export
-description: A worked example: export BitMagic's LZ4 decompressor to ca65, link it into a ca65 program with cc65's stock config, run it, and debug it in BitMagic down into the library's own source.
+description: "A worked example: export BitMagic's LZ4 decompressor to ca65, link it into a ca65 program with cc65's stock config, run it, and debug it in BitMagic down into the library's own source."
 ---
 # Using an Exported Library
 
