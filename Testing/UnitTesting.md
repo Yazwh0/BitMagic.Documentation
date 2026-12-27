@@ -12,17 +12,21 @@ A test can start from a blank machine, from a machine that has booted the ROM so
 
 ## Setting up a test project
 
-Make an MSTest project, and add the test helper and the emulator from NuGet:
+Make an MSTest project, and add the test helper from NuGet:
 
 ```text
 dotnet new mstest -n MyGameTests
 cd MyGameTests
-dotnet add package MSTest --version 3.11.1
 dotnet add package BitMagic.X16Emulator.TestHelper
-dotnet add package BitMagic.X16Emulator
 ```
 
-The MSTest line matters: a new project uses MSTest 4, which the test helper doesn't work with yet. Tests build, then fail with "Could not load file or assembly".
+The test helper comes with everything it needs, the emulator included. It uses MSTest 4, as a new project does, so an older test project has to move to 4 first.
+
+A new project also runs its tests in parallel, which tests that use [templates](#template-code) can't do yet: they fail now and then with a file in use. Turn it off by changing the line in `MSTestSettings.cs` to:
+
+```csharp
+[assembly: DoNotParallelize]
+```
 
 The emulator is x64 only, so set the platform in the `.csproj`:
 
@@ -32,8 +36,6 @@ The emulator is x64 only, so set the platform in the `.csproj`:
   <PlatformTarget>x64</PlatformTarget>
 </PropertyGroup>
 ```
-
-Reference `BitMagic.X16Emulator` directly, as above, even though the test helper depends on it: the emulator's native core comes with it and NuGet only copies it for a direct reference.
 
 Then add `using BitMagic.X16Emulator.TestHelper;` and `using BitMagic.X16Emulator.Snapshot;` to your tests.
 
