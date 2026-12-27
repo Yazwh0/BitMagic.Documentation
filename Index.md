@@ -35,6 +35,10 @@ Install it from the [VSCode marketplace](vscode:extension/yazwh0.bitmagic) or [O
 - [The Emulator](/emulator): running the X16 standalone.
 - [MCP Agent](/mcpagent): letting an AI agent drive a debug session, or just compile `.bmasm`, for you.
 
+## News
+
+BitMagic is on [Bluesky](https://bsky.app/profile/bitmagic.bsky.social), where I post what's new.
+
 ## Support
 
 This is a one-person project, so support is limited.
