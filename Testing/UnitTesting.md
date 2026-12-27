@@ -22,12 +22,6 @@ dotnet add package BitMagic.X16Emulator.TestHelper
 
 The test helper comes with everything it needs, the emulator included. It uses MSTest 4, as a new project does, so an older test project has to move to 4 first.
 
-A new project also runs its tests in parallel, which tests that use [templates](#template-code) can't do yet: they fail now and then with a file in use. Turn it off by changing the line in `MSTestSettings.cs` to:
-
-```csharp
-[assembly: DoNotParallelize]
-```
-
 The emulator is x64 only, so set the platform in the `.csproj`:
 
 ```xml
