@@ -7,6 +7,8 @@ image: /Images/DebuggerExample.png
 ---
 # What is BitMagic?
 
+Follow BitMagic on [Bluesky](https://bsky.app/profile/bitmagic.bsky.social) for news and updates.
+
 BitMagic is a development suite for the Commander X16, delivered as a VSCode extension. It brings together three things:
 
 - a **compiler** for 65c02 assembly, with a C# macro system for generating code;
@@ -34,10 +36,6 @@ Install it from the [VSCode marketplace](vscode:extension/yazwh0.bitmagic) or [O
 - [X16 Reference](/reference/): the Commander X16 Programmer's Reference Guide inside VSCode, to read, search and look things up from your code, with the X16 Documentation extension.
 - [The Emulator](/emulator): running the X16 standalone.
 - [MCP Agent](/mcpagent): letting an AI agent drive a debug session, or just compile `.bmasm`, for you.
-
-## News
-
-BitMagic is on [Bluesky](https://bsky.app/profile/bitmagic.bsky.social), where I post what's new.
 
 ## Support
 
