@@ -73,6 +73,9 @@
     - title: How VERA Draws the Screen
       url: /emulator/vera-rendering
 
+- title: Unit Testing
+  url: /unittesting
+
 - title: BASIC
   url: /basic/
   children:

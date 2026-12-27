@@ -8,7 +8,7 @@ description: Defining labels, using them in expressions, resolving repeated (amb
 
 A label is a name for a point in your code or data. Use it as the target of a branch or jump, or in an [expression](#labels-in-expressions) like any other constant.
 
-A label goes on its own line: a single word starting with `.` and ending with `:`, with nothing but whitespace before the `.`. A comment may follow the `:`; anything else on the line, an instruction included, is dropped without warning. To name the operand of an instruction instead, use an [operand label](#operand-labels).
+A label goes on its own line: a single word starting with `.` and ending with `:`, with nothing but whitespace before the `.`. A comment may follow the `:`; anything else on the line, an instruction or data included, is an error, as it would otherwise be lost. To name the operand of an instruction instead, use an [operand label](#operand-labels).
 
 {% include generated/labels-basic.html %}
 
