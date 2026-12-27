@@ -114,6 +114,7 @@ an afterthought.
   `_examples/<page>-<topic>.bmasm`, run `node tools/highlight/render.mjs`, and use
   `{% include generated/<page>-<topic>.html %}` on the page. That's coloured with the
   extension's own grammar. Commit the `.bmasm` and the generated `.html` together.
+  C# with assembly in a `"""` string, as in the unit tests, goes in `_examples` as a `.cs`.
 - **Always tag any other fence** with a language: ` ```json `, ` ```text `, ` ```c# `.
 - **Show the result inline** with a comment:
 

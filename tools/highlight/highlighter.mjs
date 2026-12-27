@@ -107,14 +107,14 @@ export async function createBmasmHighlighter() {
 
   const highlighter = await createHighlighter({
     themes: [theme],
-    langs: [bmasmLang, csasmLang],
+    langs: [bmasmLang, csasmLang, "csharp"],
   });
 
-  return (src) => {
-    const html = highlighter.codeToHtml(src.replace(/\n$/, ""), {
-      lang: "bmasm",
-      theme: "bitmagic-docs",
-    });
+  const render = (src, lang) =>
+    highlighter.codeToHtml(src.replace(/\n$/, ""), { lang, theme: "bitmagic-docs" });
+
+  return (src, lang = "bmasm") => {
+    const html = lang === "csharp" ? renderCsharp(src, render) : render(src, lang);
 
     // Drop Shiki's own inline background/foreground on the wrapping <pre> --
     // #main_content pre already supplies that chrome, so a highlighted block
@@ -122,4 +122,27 @@ export async function createBmasmHighlighter() {
     // alone; that's the actual highlighting.
     return html.replace(/<pre[^>]*>/, '<pre class="shiki">');
   };
+}
+
+// C# with bmasm in its raw strings, as the unit tests have: the C# is coloured
+// as C#, and the lines between a pair of """ as bmasm. Shiki writes a line of
+// html for each line of source, so the bmasm lines are swapped in by number.
+function renderCsharp(src, render) {
+  const lines = src.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n");
+  const html = render(lines.join("\n"), "csharp").split("\n");
+
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i].endsWith('"""')) continue;
+
+    const end = lines.findIndex((line, n) => n > i && line.trimStart().startsWith('"""'));
+    if (end === -1) break;
+
+    const asm = render(lines.slice(i + 1, end).join("\n"), "bmasm")
+      .replace(/^<pre[^>]*><code>/, "")
+      .replace(/<\/code><\/pre>$/, "");
+    html.splice(i + 1, end - i - 1, ...asm.split("\n"));
+    i = end;
+  }
+
+  return html.join("\n");
 }

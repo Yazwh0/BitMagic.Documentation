@@ -36,27 +36,13 @@ Then add `using BitMagic.X16Emulator.TestHelper;` and `using BitMagic.X16Emulato
 
 ## A first test
 
-```csharp
-[TestMethod]
-public async Task AddsTen()
-{
-    var run = await X16Test.Code("""
-        .machine CommanderX16R40
-        .org $810
-            lda #5
-            clc
-            adc #10
-            sta total
-            stp
-        .total:
-            .byte 0
-        """).Run();
-
-    Assert.AreEqual(15, run.Byte("total"));
-}
-```
+{% include generated/unittesting-first-test.html %}
 
 `X16Test.Code` assembles the code, puts it at `$0801` and runs it from `$0810`. `Run` carries on until the first `stp`, and fails the test if it stops any other way, for example at an unknown opcode or after 10 seconds.
+
+**There's no BASIC header to add.** The test starts the CPU at `$0810` itself, so `.org $810` is all your code needs, in a template too. If you copy `BM.X16Header()` over from a program, keep a `.org $810` after it: without one your code starts at `$080d`, and the test would begin three bytes into it.
+
+Tests run flat out, like X16E with `--warp`, and don't wait for the X16's clock.
 
 What comes back is the run. Its `Emulator` is the machine, stopped, so `run.Emulator.A`, `run.Emulator.Memory[$9000]` and `run.Emulator.Vera.Vram` are all there to check. Names from your code can be used too:
 
@@ -88,21 +74,7 @@ It's a good way to catch a routine writing somewhere it shouldn't. By name, ther
 
 A test doesn't have to stop at the first `stp`. `run.Run()` carries on to the next, and `Compare` then shows only what changed since. This is the usual shape: set up, `stp`, call the routine being tested, `stp`.
 
-```csharp
-var run = await X16Test.Code("""
-    .machine CommanderX16R40
-    .org $810
-        jsr init
-        stp
-        jsr update
-        stp
-    ...
-    """).Run();          // to the first stp, after init
-
-run.Run();               // on to the second, after update
-
-run.Compare().Is("frame", 1).IgnoreVera().IgnoreVia().AssertNoOtherChanges();
-```
+{% include generated/unittesting-carrying-on.html %}
 
 There are two more ways to carry on:
 
@@ -113,15 +85,7 @@ There are two more ways to carry on:
 
 A blank machine has no ROM, so `jsr CHROUT` goes nowhere. To use the kernal, boot first:
 
-```csharp
-var run = await X16Test.Code("""
-    .machine CommanderX16R40
-    .org $810
-        lda #'A'
-        jsr CHROUT
-        stp
-    """).Booted().Run();
-```
+{% include generated/unittesting-booted.html %}
 
 `Booted` starts the machine the way your program would start on a real X16. It puts an `AUTOBOOT.X16` on the SD card, the ROM boots, BASIC loads and runs a small program, and the machine is saved at that program's `stp`. Your test's code is then loaded into that machine and run from `$0810`, with the kernal, BASIC and the interrupt handler all set up. Interrupts are on, as they would be, so the kernal's VSYNC handler runs during your test too.
 
@@ -133,17 +97,9 @@ The ROM is found the way the emulator finds it: `X16TestBoot.RomFile` if you set
 
 `Booted` can take some setup code of its own. It runs as the boot program, and the machine is saved at its `stp`:
 
-```csharp
-const string Setup = """
-    .machine CommanderX16R40
-    .org $810
-        lda #$0e        ; lower case
-        jsr CHROUT
-        stp
-    """;
+{% include generated/unittesting-setup.html %}
 
-var run = await X16Test.Code(test).Booted(Setup).Run();
-```
+BASIC does run this one, so it needs a header, but a `SYS 2064` is put in for you if you leave `$0801` to `$080F` empty, as here.
 
 The setup is booted once and kept like the plain boot, so a slow setup only costs its time once.
 
@@ -151,37 +107,7 @@ The setup is booted once and kept like the plain boot, so a slow setup only cost
 
 Setting up for a test often takes longer than the test. Initialising a memory manager, a scheduler and a process, say, before testing one call. Do the setup once, save the machine, and start each test from it:
 
-```csharp
-private static X16TestState _initialised = null!;
-
-[ClassInitialize]
-public static async Task Setup(TestContext _)
-{
-    var setup = await X16Test.Template("""
-        import Scheduler="..\..\..\..\src\scheduler.bmasm";
-        .machine CommanderX16R40
-        .org $810
-            jsr scheduler:initialise
-            stp
-            jsr scheduler:enable_process
-            stp
-        place code
-        """).Run();                                 // to the first stp
-
-    _initialised = setup.SaveState();
-}
-
-[TestMethod]
-public async Task EnableProcess()
-{
-    var run = await X16Test.From(_initialised).Run();   // on from the first stp to the second
-
-    run.Compare()
-        .Is("scheduler:active", 1)
-        .IgnoreNumericCpuFlags().IgnoreVera().IgnoreVia().IgnoreStackHistory()
-        .AssertNoOtherChanges();
-}
-```
+{% include generated/unittesting-saved-state.html %}
 
 A saved state is the whole machine, and it doesn't change when the run it came from carries on, so every test starts from the same point. Its names come with it. Restoring one is a memory copy, a few milliseconds however long the setup took.
 
@@ -227,17 +153,7 @@ The card a booted test gets is laid out the same as the one it booted from, as t
 
 `X16Test.Template` runs the code through the [template engine](/templateengine/) first, so tests can use C#, `import` your source files, and use libraries:
 
-```csharp
-var run = await X16Test.Template("""
-    import Maths="..\..\..\..\src\maths.bmasm";
-    .machine CommanderX16R40
-    .org $810
-        lda #@(6 * 7)
-        jsr maths:double
-        stp
-    place code
-    """).Run();
-```
+{% include generated/unittesting-template.html %}
 
 An `import` is found from the folder the test runs in, usually `bin\Debug\net10.0` under the test project. So `..\..\..` is the test project's own folder, and `..\..\..\..\src` is a `src` folder next to it.
 

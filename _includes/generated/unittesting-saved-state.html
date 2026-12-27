@@ -1,0 +1,29 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">private</span><span style="color:#B5E853"> static</span><span style="color:#EAEAEA"> X16TestState _initialised </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> null</span><span style="color:#B5E853">!</span><span style="color:#EAEAEA">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">[ClassInitialize]</span></span>
+<span class="line"><span style="color:#B5E853">public</span><span style="color:#B5E853"> static</span><span style="color:#B5E853"> async</span><span style="color:#EAEAEA"> Task Setup(TestContext _)</span></span>
+<span class="line"><span style="color:#EAEAEA">{</span></span>
+<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> setup </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.Template(</span><span style="color:#E6DB74">"""</span></span>
+<span class="line"><span style="color:#B5E853">        import</span><span style="color:#EAEAEA"> Scheduler=</span><span style="color:#E6DB74">"..\..\..\..\src\scheduler.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
+<span class="line"><span style="color:#B5E853">        .machine</span><span style="color:#EAEAEA"> CommanderX16R40</span></span>
+<span class="line"><span style="color:#B5E853">        .org</span><span style="color:#FF79C6"> $810</span></span>
+<span class="line"><span style="color:#B5E853">            jsr</span><span style="color:#EAEAEA"> scheduler:initialise</span></span>
+<span class="line"><span style="color:#B5E853">            stp</span></span>
+<span class="line"><span style="color:#B5E853">            jsr</span><span style="color:#EAEAEA"> scheduler:enable_process</span></span>
+<span class="line"><span style="color:#B5E853">            stp</span></span>
+<span class="line"><span style="color:#B5E853">        place</span><span style="color:#EAEAEA"> code</span></span>
+<span class="line"><span style="color:#E6DB74">        """</span><span style="color:#EAEAEA">).Run();                                 </span><span style="color:#8F8F8F;font-style:italic">// to the first stp</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">    _initialised </span><span style="color:#B5E853">=</span><span style="color:#EAEAEA"> setup.SaveState();</span></span>
+<span class="line"><span style="color:#EAEAEA">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">[TestMethod]</span></span>
+<span class="line"><span style="color:#B5E853">public</span><span style="color:#B5E853"> async</span><span style="color:#EAEAEA"> Task EnableProcess()</span></span>
+<span class="line"><span style="color:#EAEAEA">{</span></span>
+<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> run </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.From(_initialised).Run();   </span><span style="color:#8F8F8F;font-style:italic">// on from the first stp to the second</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">    run.Compare()</span></span>
+<span class="line"><span style="color:#EAEAEA">        .Is(</span><span style="color:#E6DB74">"scheduler:active"</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">1</span><span style="color:#EAEAEA">)</span></span>
+<span class="line"><span style="color:#EAEAEA">        .IgnoreNumericCpuFlags().IgnoreVera().IgnoreVia().IgnoreStackHistory()</span></span>
+<span class="line"><span style="color:#EAEAEA">        .AssertNoOtherChanges();</span></span>
+<span class="line"><span style="color:#EAEAEA">}</span></span></code></pre>

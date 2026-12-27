@@ -1,0 +1,17 @@
+<pre class="shiki"><code><span class="line"><span style="color:#EAEAEA">[TestMethod]</span></span>
+<span class="line"><span style="color:#B5E853">public</span><span style="color:#B5E853"> async</span><span style="color:#EAEAEA"> Task AddsTen()</span></span>
+<span class="line"><span style="color:#EAEAEA">{</span></span>
+<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> run </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.Code(</span><span style="color:#E6DB74">"""</span></span>
+<span class="line"><span style="color:#B5E853">        .machine</span><span style="color:#EAEAEA"> CommanderX16R40</span></span>
+<span class="line"><span style="color:#B5E853">        .org</span><span style="color:#FF79C6"> $810</span></span>
+<span class="line"><span style="color:#B5E853">            lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">5</span></span>
+<span class="line"><span style="color:#B5E853">            clc</span></span>
+<span class="line"><span style="color:#B5E853">            adc</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">10</span></span>
+<span class="line"><span style="color:#B5E853">            sta</span><span style="color:#EAEAEA"> total</span></span>
+<span class="line"><span style="color:#B5E853">            stp</span></span>
+<span class="line"><span style="color:#EAEAEA">        .total:</span></span>
+<span class="line"><span style="color:#B5E853">            .byte</span><span style="color:#FF79C6"> 0</span></span>
+<span class="line"><span style="color:#E6DB74">        """</span><span style="color:#EAEAEA">).Run();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">    Assert.AreEqual(</span><span style="color:#FF79C6">15</span><span style="color:#EAEAEA">, run.Byte(</span><span style="color:#E6DB74">"total"</span><span style="color:#EAEAEA">));</span></span>
+<span class="line"><span style="color:#EAEAEA">}</span></span></code></pre>

@@ -5,6 +5,7 @@
 // BitMagic.Documentation): `node tools/highlight/render.mjs`.
 //
 // For every _examples/<name>.bmasm this writes _includes/generated/<name>.html,
+// and the same for a .cs, C# with bmasm in its raw strings (the unit tests),
 // which pages pull in with `{% include generated/<name>.html %}`. Re-run after
 // editing any .bmasm source or after the grammar itself changes; commit the
 // regenerated .html alongside the .bmasm change.
@@ -20,17 +21,17 @@ const highlight = await createBmasmHighlighter();
 
 await mkdir(outDir, { recursive: true });
 
-const files = (await readdir(examplesDir)).filter((f) => f.endsWith(".bmasm"));
+const files = (await readdir(examplesDir)).filter((f) => /\.(bmasm|cs)$/.test(f));
 
 if (files.length === 0) {
-  console.warn(`No .bmasm files found in ${examplesDir}`);
+  console.warn(`No .bmasm or .cs files found in ${examplesDir}`);
 }
 
 for (const file of files) {
   const src = await readFile(path.join(examplesDir, file), "utf8");
-  const html = highlight(src);
+  const html = highlight(src, file.endsWith(".cs") ? "csharp" : "bmasm");
 
-  const outName = file.replace(/\.bmasm$/, ".html");
+  const outName = file.replace(/\.(bmasm|cs)$/, ".html");
   await writeFile(path.join(outDir, outName), html + "\n", "utf8");
   console.log(`${file} -> _includes/generated/${outName}`);
 }
