@@ -17,9 +17,12 @@ Make an MSTest project, and add the test helper and the emulator from NuGet:
 ```text
 dotnet new mstest -n MyGameTests
 cd MyGameTests
+dotnet add package MSTest --version 3.11.1
 dotnet add package BitMagic.X16Emulator.TestHelper
 dotnet add package BitMagic.X16Emulator
 ```
+
+The MSTest line matters: a new project uses MSTest 4, which the test helper doesn't work with yet. Tests build, then fail with "Could not load file or assembly".
 
 The emulator is x64 only, so set the platform in the `.csproj`:
 
