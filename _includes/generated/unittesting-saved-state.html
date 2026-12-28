@@ -24,6 +24,6 @@
 <span class="line"></span>
 <span class="line"><span style="color:#EAEAEA">    run.Compare()</span></span>
 <span class="line"><span style="color:#EAEAEA">        .Is(</span><span style="color:#E6DB74">"scheduler:active"</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">1</span><span style="color:#EAEAEA">)</span></span>
-<span class="line"><span style="color:#EAEAEA">        .IgnoreNumericCpuFlags().IgnoreVera().IgnoreVia().IgnoreStackHistory()</span></span>
-<span class="line"><span style="color:#EAEAEA">        .AssertNoOtherChanges();</span></span>
+<span class="line"><span style="color:#EAEAEA">        .IgnoreNumericCpuFlags().IgnoreStackHistory()</span></span>
+<span class="line"><span style="color:#EAEAEA">        .AssertNoOtherChangesExceptIo();</span></span>
 <span class="line"><span style="color:#EAEAEA">}</span></span></code></pre>

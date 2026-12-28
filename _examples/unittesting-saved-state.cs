@@ -24,6 +24,6 @@ public async Task EnableProcess()
 
     run.Compare()
         .Is("scheduler:active", 1)
-        .IgnoreNumericCpuFlags().IgnoreVera().IgnoreVia().IgnoreStackHistory()
-        .AssertNoOtherChanges();
+        .IgnoreNumericCpuFlags().IgnoreStackHistory()
+        .AssertNoOtherChangesExceptIo();
 }

@@ -45,7 +45,7 @@ Tests run flat out, like X16E with `--warp`, and don't wait for the X16's clock.
 
 Use `using var run`, as here. A run holds a whole X16, which takes a fair bit of memory, and that gives it back when the test finishes.
 
-What comes back is the run. Its `Emulator` is the machine, stopped, so `run.Emulator.A`, `run.Emulator.Memory[$9000]` and `run.Emulator.Vera.Vram` are all there to check. Names from your code can be used too:
+What comes back is the run. Its `Emulator` is the machine, stopped, so `run.Emulator.A`, `run.Emulator.Memory[0x9000]` and `run.Emulator.Vera.Vram` are all there to check. Names from your code can be used too:
 
 | | |
 | --- | --- |
@@ -68,18 +68,35 @@ It's also the place for options. A `brk` normally stops the test, and fails it. 
 
 ## Checking what changed
 
-`run.Compare()` lists everything that changed since the run started: registers, flags, RAM, banked RAM, VRAM. Say what should have changed, and `AssertNoOtherChanges` fails the test if anything else did:
+`run.Compare()` lists everything that changed since the run started: registers, flags, RAM, banked RAM, VRAM. Say what should have changed, and the last line fails the test if anything else did:
 
 ```csharp
 run.Compare()
     .Is("total", 15)                  // by name
     .Is(Registers.A, 15)
-    .IgnoreNumericCpuFlags()          // the flags adc and clc change
-    .IgnoreVera().IgnoreVia()         // the I/O registers
-    .AssertNoOtherChanges();
+    .Flags()                          // no CPU flags are set
+    .StoppedAt(0x819, cycles: 10)
+    .AssertNoOtherChangesExceptIo();
 ```
 
 It's a good way to catch a routine writing somewhere it shouldn't. By name, there's `Is(name, value)`, `Is(name, bytes)`, `IsWord(name, value)` and `CanChange(name, length)`. A name in `$A000-$BFFF` is in banked RAM, in the bank selected at the time. The same checks take a `MemoryAreas` and an address, for memory without a name.
+
+Some checks cover several things at once:
+
+| | |
+| --- | --- |
+| `.Flags(CpuFlags.Zero, CpuFlags.Carry)` | These CPU flags are set, and all the others are clear. `Flags()` is for none set. |
+| `.StoppedAt(0x819, cycles: 10)` | Where the code stopped, and how many cycles it took. After a `stp` that's the address after it, and the `stp`'s own cycles aren't counted. Leave `cycles` out if they don't matter. |
+| `.Data0(0x1B002, step: 2, reads: 0x20)` | Where VERA's data port 0 is, how far it steps, and the byte waiting to be read. The step and the byte are optional. `Data1` is the same for port 1. |
+| `.InterruptLines(irq: true)` | Whether anything is holding the CPU's IRQ and NMI lines. `InterruptLines()` is for neither. |
+
+If you don't mind what a routine does to the flags, `IgnoreNumericCpuFlags()` lets zero, negative and overflow change. `CanChange` does the same for one flag, register or piece of memory, and `IgnoreStackHistory()` for what's left below the stack pointer after a `jsr`.
+
+### The I/O registers
+
+The registers at `$9F00-$9FFF` can change without your code touching them, and VERA's are only filled in once the machine starts running. So most tests should end with `AssertNoOtherChangesExceptIo`, which doesn't mind what happens there. You can still check one with `Is`.
+
+If the I/O is what you're testing, end with `AssertNoOtherChanges` instead, which counts those changes too. `IgnoreVera()` and `IgnoreVia()` leave out just the part you're not interested in. Put a `stp` before the code being tested and use [`run.Run()`](#carrying-on) to carry on from it, so that VERA's registers are already filled in.
 
 ## Carrying on
 
@@ -97,10 +114,12 @@ To run some different code in the same machine, give `Run` the emulator. Everyth
 ```csharp
 using var run = await X16Test.Code(initialise).Run();
 
-await X16Test.Code(update).Run(run.Emulator);
+var second = await X16Test.Code(update).Run(run.Emulator);
+
+second.Compare().Is(MemoryAreas.Ram, 0x30, 6).AssertNoOtherChangesExceptIo();
 ```
 
-The emulator still belongs to the first run, so the second doesn't need a `using`.
+The second run's `Compare` only has what the second run changed. The emulator still belongs to the first run, so the second doesn't need a `using`.
 
 ## Using the kernal
 
@@ -246,3 +265,17 @@ If the code stays one colour, it's because Microsoft's C# extension colours stri
 | `run.SaveState()`, `run.SaveToFile(file)` | Keep the machine. |
 | `run.Template` | What the template engine made, for a template. |
 | `run.Emulator` | The machine itself. |
+
+| Checking, after `Compare()` | |
+| --- | --- |
+| `.Is(...)`, `.IsWord(name, value)` | A name, register, flag or piece of memory has this value. |
+| `.Flags(...)` | These flags are set, the rest are clear. |
+| `.StoppedAt(address, cycles)` | Where it stopped, and how long it took. |
+| `.Data0(address, step, reads)`, `.Data1(...)` | VERA's data ports. |
+| `.InterruptLines(irq, nmi)` | The IRQ and NMI lines. |
+| `.CanChange(...)` | This can change, to anything. |
+| `.IgnoreNumericCpuFlags()`, `.IgnoreStackHistory()` | The zero, negative and overflow flags, or old data below the stack pointer, can change. |
+| `.IgnoreIo()`, `.IgnoreVera()`, `.IgnoreVia()` | All the I/O registers, or just VERA's or the first VIA's, can change. |
+| `.AssertNoOtherChanges()` | Do the checks, and fail if anything else changed. |
+| `.AssertNoOtherChangesExceptIo()` | The same, but the I/O registers can have changed. |
+| `.Assert()` | Only do the checks, whatever else changed. |
