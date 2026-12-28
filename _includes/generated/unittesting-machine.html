@@ -1,0 +1,24 @@
+<pre class="shiki"><code><span class="line"><span style="color:#EAEAEA">[TestMethod]</span></span>
+<span class="line"><span style="color:#B5E853">public</span><span style="color:#B5E853"> async</span><span style="color:#EAEAEA"> Task Damage_StopsAtZero()</span></span>
+<span class="line"><span style="color:#EAEAEA">{</span></span>
+<span class="line"><span style="color:#B5E853">    using</span><span style="color:#B5E853"> var</span><span style="color:#EAEAEA"> run </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.Code(</span><span style="color:#E6DB74">"""</span></span>
+<span class="line"><span style="color:#B5E853">        .machine</span><span style="color:#EAEAEA"> CommanderX16R40</span></span>
+<span class="line"><span style="color:#B5E853">        .org</span><span style="color:#FF79C6"> $810</span></span>
+<span class="line"><span style="color:#B5E853">            lda</span><span style="color:#FF79C6"> $30</span><span style="color:#8F8F8F;font-style:italic">         ; health</span></span>
+<span class="line"><span style="color:#B5E853">            sec</span></span>
+<span class="line"><span style="color:#B5E853">            sbc</span><span style="color:#FF79C6"> $31</span><span style="color:#8F8F8F;font-style:italic">         ; damage</span></span>
+<span class="line"><span style="color:#B5E853">            bcs</span><span style="color:#EAEAEA"> store</span></span>
+<span class="line"><span style="color:#B5E853">            lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#EAEAEA">        .store:</span></span>
+<span class="line"><span style="color:#B5E853">            sta</span><span style="color:#FF79C6"> $30</span></span>
+<span class="line"><span style="color:#B5E853">            stp</span></span>
+<span class="line"><span style="color:#E6DB74">        """</span><span style="color:#EAEAEA">)</span></span>
+<span class="line"><span style="color:#EAEAEA">        .Setup(e </span><span style="color:#B5E853">=></span></span>
+<span class="line"><span style="color:#EAEAEA">        {</span></span>
+<span class="line"><span style="color:#EAEAEA">            e.Memory[</span><span style="color:#FF79C6">0x30</span><span style="color:#EAEAEA">] </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> 5</span><span style="color:#EAEAEA">;</span></span>
+<span class="line"><span style="color:#EAEAEA">            e.Memory[</span><span style="color:#FF79C6">0x31</span><span style="color:#EAEAEA">] </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> 8</span><span style="color:#EAEAEA">;</span></span>
+<span class="line"><span style="color:#EAEAEA">        })</span></span>
+<span class="line"><span style="color:#EAEAEA">        .Run();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">    Assert.AreEqual(</span><span style="color:#FF79C6">0</span><span style="color:#EAEAEA">, run.Emulator.Memory[</span><span style="color:#FF79C6">0x30</span><span style="color:#EAEAEA">]);</span></span>
+<span class="line"><span style="color:#EAEAEA">}</span></span></code></pre>

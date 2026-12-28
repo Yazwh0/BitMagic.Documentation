@@ -3,7 +3,7 @@
 <span class="line"><span style="color:#EAEAEA">[ClassInitialize]</span></span>
 <span class="line"><span style="color:#B5E853">public</span><span style="color:#B5E853"> static</span><span style="color:#B5E853"> async</span><span style="color:#EAEAEA"> Task Setup(TestContext _)</span></span>
 <span class="line"><span style="color:#EAEAEA">{</span></span>
-<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> setup </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.Template(</span><span style="color:#E6DB74">"""</span></span>
+<span class="line"><span style="color:#B5E853">    using</span><span style="color:#B5E853"> var</span><span style="color:#EAEAEA"> setup </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.Template(</span><span style="color:#E6DB74">"""</span></span>
 <span class="line"><span style="color:#B5E853">        import</span><span style="color:#EAEAEA"> Scheduler=</span><span style="color:#E6DB74">"..\..\..\..\src\scheduler.bmasm"</span><span style="color:#8F8F8F;font-style:italic">;</span></span>
 <span class="line"><span style="color:#B5E853">        .machine</span><span style="color:#EAEAEA"> CommanderX16R40</span></span>
 <span class="line"><span style="color:#B5E853">        .org</span><span style="color:#FF79C6"> $810</span></span>
@@ -20,7 +20,7 @@
 <span class="line"><span style="color:#EAEAEA">[TestMethod]</span></span>
 <span class="line"><span style="color:#B5E853">public</span><span style="color:#B5E853"> async</span><span style="color:#EAEAEA"> Task EnableProcess()</span></span>
 <span class="line"><span style="color:#EAEAEA">{</span></span>
-<span class="line"><span style="color:#B5E853">    var</span><span style="color:#EAEAEA"> run </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.From(_initialised).Run();   </span><span style="color:#8F8F8F;font-style:italic">// on from the first stp to the second</span></span>
+<span class="line"><span style="color:#B5E853">    using</span><span style="color:#B5E853"> var</span><span style="color:#EAEAEA"> run </span><span style="color:#B5E853">=</span><span style="color:#B5E853"> await</span><span style="color:#EAEAEA"> X16Test.From(_initialised).Run();   </span><span style="color:#8F8F8F;font-style:italic">// on from the first stp to the second</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#EAEAEA">    run.Compare()</span></span>
 <span class="line"><span style="color:#EAEAEA">        .Is(</span><span style="color:#E6DB74">"scheduler:active"</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">1</span><span style="color:#EAEAEA">)</span></span>

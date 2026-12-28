@@ -1,4 +1,4 @@
-var run = await X16Test.Template("""
+using var run = await X16Test.Template("""
     import Maths="..\..\..\..\src\maths.bmasm";
     .machine CommanderX16R40
     .org $810
