@@ -10,4 +10,4 @@ using var run = await X16Test.Code("""
 
 run.Run();               // on to the second, after update
 
-run.Compare().Is("frame", 1).IgnoreVera().IgnoreVia().AssertNoOtherChanges();
+run.Compare().Is("frame", 1).AssertNoOtherChangesExceptIo();
