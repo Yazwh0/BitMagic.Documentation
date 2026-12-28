@@ -201,6 +201,26 @@ using var run = await X16Test.TemplateFiles(new Dictionary<string, string>
 }).Run();
 ```
 
+## Colours in VS Code
+
+With the BitMagic extension installed, the X16 code in your tests is coloured as it is in a `.bmasm` file. That's done for strings given straight to `X16Test`, and for the `.bmasm` files in `TemplateFiles`. For a string anywhere else, such as a constant, put `/*lang=bmasm*/` in front of it. Any kind of string will do:
+
+```csharp
+private const string Setup = /*lang=bmasm*/ """
+    .machine CommanderX16R40
+    .org $810
+        stp
+    """;
+```
+
+If the code stays one colour, it's because Microsoft's C# extension colours strings as well, and with some themes, VS Code's own included, its colour wins. To see BitMagic's, turn those colours off for C# in your `settings.json`. You'll lose a little of the other C# colouring:
+
+```json
+"[csharp]": {
+    "editor.semanticHighlighting.enabled": false
+}
+```
+
 ## Quick reference
 
 | Starting | |
