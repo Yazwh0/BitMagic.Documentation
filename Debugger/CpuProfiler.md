@@ -22,7 +22,7 @@ Add a rule with `Add`, remove one with the bin icon next to it, and drag a rule 
 
 Each rule has:
 
-- a **predicate**: a C# expression using any of `PC`, `OpCode`, `RomBank`, `RamBank`, `A`, `X`, `Y`, `Params`, `Flags`, `SP`, `CpuY`, `Clock`;
+- a **predicate**: a C# expression using any of `PC`, `OpCode`, `RomBank`, `RamBank`, `A`, `X`, `Y`, `Params`, `Flags`, `SP`, `CpuY`, `Clock`, `D`, `E`. On a 65816 `A`, `X` and `Y` can be 16 bit; `D` (the direct page) and `E` (`1` in emulation mode) are `0` on a 65c02;
 - a **colour**, one of:
   - `Built In`: `PC` (colour by address) or `Op Code` (colour by opcode);
   - `Colour`: picked from a colour swatch, stored as hex, e.g. `#ff8800`;

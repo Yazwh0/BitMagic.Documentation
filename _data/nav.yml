@@ -20,6 +20,8 @@
       url: /compiler/labels
     - title: Expressions
       url: /compiler/expressions
+    - title: "65816"
+      url: /compiler/65816
 
 - title: Template Engine
   url: /templateengine/

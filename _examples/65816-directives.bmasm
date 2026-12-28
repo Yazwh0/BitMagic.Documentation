@@ -1,0 +1,3 @@
+.next_row:
+    .a16            ; A is 16 bit whenever the code gets here
+    lda #$1234      ; three bytes

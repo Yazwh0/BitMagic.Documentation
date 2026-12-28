@@ -250,6 +250,7 @@ If the code stays one colour, it's because Microsoft's C# extension colours stri
 | `.Booted()`, `.Booted(setup)` | Boot first. |
 | `.WithCode(code)`, `.WithCode(code, template: true)` | The code to run, when starting from a state or snapshot. |
 | `.WithRom(file)` | The ROM to use. |
+| `.WithCpu("WDC65c816")` | The CPU to build for and run on. |
 | `.Setup(e => ...)` | Set registers, memory or options before the code runs. |
 | `.Wifi(modem)` | Fit the WiFi card, with a stand-in for the modem. |
 | `.Load(...)`, `.LoadPrg(...)`, `.SdCardFile(...)`, `.SdCardFolder(...)` | Data and files. |

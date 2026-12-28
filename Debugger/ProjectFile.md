@@ -84,7 +84,8 @@ Relative paths in a project file are resolved against one of two folders:
 | `romBankNames` | string[] | *(the 16 standard banks)* | Display names for the ROM banks. Defaults to `Kernal, Keymap, Dos, Fat32, Basic, Monitor, Charset, Diag, Graph, Demo, Audio, Util, Bannex, X16Edit1, X16Edit2, Basload`. |
 | `romBankSymbols` | string[] | `[]` | Per-bank symbol files that override the defaults. |
 | `ramBankNames` | string[] | `[]` | Display names for the RAM banks. |
-| `machine` | string | `"CommanderX16"` | Machine to load globals from when there is no `.bmasm` source. |
+| `machine` | string | `"CommanderX16"` | The machine the project is for. See [Machine and CPU](#machine-and-cpu). |
+| `cpu` | string | *(the machine's own)* | The CPU the project is for: `WDC65c02` or `WDC65c816`. See [Machine and CPU](#machine-and-cpu). |
 | `keyboardBuffer` | byte[] | `[]` | Prefill the keyboard buffer. 16 bytes max; the rest are discarded. |
 | `mouseBuffer` | byte[] | `[]` | Prefill the mouse buffer. 8 bytes max; the rest are discarded. |
 | `nvRam` | [RtcNvram](#rtcnvram) | `{}` | RTC NVRAM contents. |
@@ -112,6 +113,24 @@ Relative paths in a project file are resolved against one of two folders:
 | `hotKeys` | bool | `false` | Let the emulator window use the [hot keys](/emulator#nmi-button-and-hot-keys), eg Menu + Left Ctrl + N to press the NMI button. Off by default, so every key goes to the X16. |
 | `basePath` | string | *(workspace folder)* | Base path that other relative paths are resolved against. A relative `basePath` is itself relative to the workspace folder. See [Paths](#paths). |
 | `files` | [file](#files)[] | `[]` | Additional files to compile and debug. |
+
+## Machine and CPU
+
+`machine` and `cpu` say what the project is for. The code is compiled for that CPU, the emulator has it, and the debugger and the editor follow. Without them it's a Commander X16 with its 65c02.
+
+For an X16 with a 65816:
+
+```json
+{
+    "source": "main.bmasm",
+    "machine": "CommanderX16",
+    "cpu": "WDC65c816"
+}
+```
+
+The settings page offers `CSG65ce02` too. The compiler can build for that, but the emulator doesn't have it.
+
+[65816](/compiler/65816) covers writing for one. To run the same project on the other CPU, to check it works on both, put a `cpu` in a second [launch configuration](/debugger/#the-launch-config).
 
 ## FX fixed mode
 
@@ -181,6 +200,7 @@ Each entry has a `type` of either `bitmagic` or `cc65`, with different fields.
 | ---- | ---- | ----------- |
 | `type` | `"bitmagic"` | |
 | `filename` | string | The `.bmasm` file. |
+| `cpu` | string \| string[] | Optional. The CPU this file is compiled for, if it isn't the project's. A list is for a file that has to run on any of them, which can only use the instructions they share. See [Support both CPUs](/compiler/65816#support-both-cpus). |
 | `outputFilename` | string | Optional. The file to write the main output to, eg `GAME.PRG` or `BIN/GAME.PRG`. Defaults to the source name with a `.prg` extension, so `main.bmasm` writes `MAIN.PRG`. It's written with a two-byte load address header, so it can be loaded with `LOAD`, unless the name ends `.bin`. Two files can't write the same output, so give each a different source name or `outputFilename`. |
 
 ### cc65

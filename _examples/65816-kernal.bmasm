@@ -1,0 +1,4 @@
+    sep #$30        ; the kernal needs 8 bit registers
+    lda #'!'
+    jsr CHROUT
+    rep #$30        ; and back to 16 bit

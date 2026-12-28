@@ -29,6 +29,8 @@ Which matches up to the Variables window:
 
 ![CPU registers and flags in the Variables window](/Images/Variables-Cpu.png)
 
+A 65816 has its own too: `CPU.D` is the direct page, `CPU.Flags.Memory8Bit` and `CPU.Flags.Index8Bit` are the register sizes, and `CPU.Mode` says how it's set in words, eg `Native, A 16 bit, X/Y 8 bit`.
+
 Memory can be queried as an array. For example to read a single byte:
 
 ```c#

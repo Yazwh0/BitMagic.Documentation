@@ -1,0 +1,21 @@
+.proc add_score a16 i16             ; called with 16 bit registers
+    clc
+    adc score
+    sta score
+    rts
+.endproc
+
+.proc get_tile a16 returns a8       ; called with A at 16 bit, and comes back with it at 8 bit
+    tax
+    sep #$20
+    lda tiles, x
+    rts
+.endproc
+
+.proc save_state any                ; can be called with any
+    php
+    rep #$30
+    sta saved
+    plp                             ; puts them back as they were
+    rts
+.endproc

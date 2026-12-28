@@ -30,6 +30,6 @@ The registers, flags and the RAM/ROM bank are as they were *before* the instruct
 
 The opcode column shows both the decompiled instruction and its raw bytes, including any symbols. Grey names mark where the PC lands on a known label; in the example above you can see execution jump to `kbdbuf_get`, confirming the jump landed.
 
-Each entry holds the PC, opcode and its operand bytes, the ROM and RAM bank, `A`/`X`/`Y`, the flags, `SP`, and the master clock at that point.
+Each entry holds the PC, opcode and its operand bytes, the ROM and RAM bank, the CPU's registers, the flags, and the master clock at that point. For a 65816 that includes the direct page (`D`) and whether it's in emulation mode (`E`).
 
 ![History View](/Images/historyclick.gif)

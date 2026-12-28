@@ -1,0 +1,11 @@
+    lda 3, s        ; stack relative
+    lda (3, s), y   ; through a pointer on the stack
+    lda [$12]       ; through a three byte pointer in the direct page
+    lda [$12], y
+    lda $001234     ; absolute long
+    jsr (table, x)
+    jmp [vector]    ; or jml
+    pea $1234
+    pei ($12)
+    per table
+    mvn #0, #0      ; from bank, to bank

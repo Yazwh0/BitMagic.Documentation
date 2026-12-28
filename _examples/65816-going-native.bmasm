@@ -1,0 +1,7 @@
+    clc
+    xce             ; native mode, the registers are still 8 bit
+    rep #$30        ; A, X and Y are 16 bit
+    lda #$1234
+    sep #$20        ; A is 8 bit, X and Y are still 16 bit
+    lda #$12
+    ldx #$1234

@@ -1,0 +1,3 @@
+    lda.b $12       ; direct page, one byte: D + $12
+    lda.w $12       ; absolute, two bytes: always $0012
+    lda.l $12       ; absolute long, three bytes: $000012
