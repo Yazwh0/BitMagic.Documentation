@@ -6,4 +6,4 @@ const string Setup = """
         stp
     """;
 
-var run = await X16Test.Code(test).Booted(Setup).Run();
+using var run = await X16Test.Code(test).Booted(Setup).Run();

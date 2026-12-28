@@ -6,7 +6,7 @@ description: "Write unit tests for your X16 code in C#: run it in the emulator, 
 ---
 # Unit Testing X16 Code
 
-BitMagic's emulator can run your code inside an ordinary C# unit test. A test assembles some code, runs it to a `stp`, and checks what it did: registers, memory, VRAM, the screen. It's how BitMagic tests its own emulator, about 2,600 tests, and it works just as well for your program's routines.
+BitMagic's emulator can run your code inside an ordinary C# unit test. A test assembles some code, runs it to a `stp`, and checks what it did: registers, memory, VRAM, the screen. It's how BitMagic tests its own emulator, about 2,700 tests, and it works just as well for your program's routines.
 
 A test can start from a blank machine, from a machine that has booted the ROM so the kernal is there to call, or from a snapshot you saved in the debugger. It can put data in memory or files on the SD card first, and it checks memory by the names in your code, not by addresses that move each time the program changes.
 
@@ -43,6 +43,8 @@ Then add `using BitMagic.X16Emulator.TestHelper;` and `using BitMagic.X16Emulato
 
 Tests run flat out, like X16E with `--warp`, and don't wait for the X16's clock.
 
+Use `using var run`, as here. A run holds a whole X16, which takes a fair bit of memory, and that gives it back when the test finishes.
+
 What comes back is the run. Its `Emulator` is the machine, stopped, so `run.Emulator.A`, `run.Emulator.Memory[$9000]` and `run.Emulator.Vera.Vram` are all there to check. Names from your code can be used too:
 
 | | |
@@ -53,6 +55,16 @@ What comes back is the run. Its `Emulator` is the machine, stopped, so `run.Emul
 | `run.Evaluate("table + 2")` | An expression, worked out with your names. |
 
 A name can be given from any scope down, `total`, `player:x`, as long as only one name in the build ends that way; otherwise the test says which ones it could be. The machine's own names, such as `DATA0`, work as well.
+
+## Setting registers and memory first
+
+A routine often needs something to work on. `Setup` gives you the machine before the code runs, so you can set registers, flags, memory, VRAM or anything else on the `Emulator`:
+
+{% include generated/unittesting-machine.html %}
+
+It's done after a [saved state](#starting-from-a-saved-state) or any [data](#data-and-files) is loaded and before the code is, and the test then starts the CPU at `$0810`. What you set up is there when the run starts, so `Compare` doesn't count it as a change.
+
+It's also the place for options. A `brk` normally stops the test, and fails it. To test your own `brk` handler, use `.Setup(e => e.Brk_Causes_Stop = false)`.
 
 ## Checking what changed
 
@@ -79,6 +91,16 @@ There are two more ways to carry on:
 
 - `run.RunTo("done")` runs until the CPU gets to a label, without a `stp` in the code. The address has to be in the first 40K of RAM.
 - `run.RunFrames(10)` runs for ten frames. Handy for a program with its own main loop, such as a game started from a snapshot.
+
+To run some different code in the same machine, give `Run` the emulator. Everything is left as the first run finished, apart from the new code at `$0801`:
+
+```csharp
+using var run = await X16Test.Code(initialise).Run();
+
+await X16Test.Code(update).Run(run.Emulator);
+```
+
+The emulator still belongs to the first run, so the second doesn't need a `using`.
 
 ## Using the kernal
 
@@ -117,7 +139,7 @@ A saved state is the whole machine, and it doesn't change when the run it came f
 Any [snapshot](/debugger/snapshots) saved from the debugger can be a test's starting point. Run your program in the debugger to the point you care about, a level loaded, a menu open, take a snapshot, save it into the test project, and:
 
 ```csharp
-var run = await X16Test.FromSnapshot("Snapshots/level3.x16snap").Run();
+using var run = await X16Test.FromSnapshot("Snapshots/level3.x16snap").Run();
 ```
 
 With no code, the program carries on from where the snapshot was taken, so you'll usually want `RunFrames` or `RunTo` next rather than waiting for a `stp`. A snapshot taken with a ROM needs the same ROM, which is found as for booting, or given with `.WithRom("rom.bin")`.
@@ -143,10 +165,23 @@ Put data in the machine before the code runs:
 Data goes in after the starting state and before the code. Files on the SD card need the kernal to read them, so use them with `Booted`:
 
 ```csharp
-var run = await X16Test.Code(loadLevel).Booted().SdCardFile("LEVEL1.BIN", level).Run();
+using var run = await X16Test.Code(loadLevel).Booted().SdCardFile("LEVEL1.BIN", level).Run();
 ```
 
 The card a booted test gets is laid out the same as the one it booted from, as the kernal remembers what it read from it, so different files on the card means a separate boot. That's also done once and kept.
+
+## The WiFi card
+
+`Wifi` fits the WiFi card at `$9FE0`. There's no real modem or network behind it. Give it a `MockZiModemHost` to play the modem's part, so you can send bytes to your code and see what it sends back:
+
+```csharp
+var modem = new MockZiModemHost();
+modem.EnqueueInbound("OK\r\n"u8.ToArray());
+
+using var run = await X16Test.Code(readReply).Wifi(modem).Run();
+
+CollectionAssert.AreEqual("ATI\r\n"u8.ToArray(), modem.SentBytes.ToArray());
+```
 
 ## Template code
 
@@ -156,12 +191,23 @@ The card a booted test gets is laid out the same as the one it booted from, as t
 
 An `import` is found from the folder the test runs in, usually `bin\Debug\net10.0` under the test project. So `..\..\..` is the test project's own folder, and `..\..\..\..\src` is a `src` folder next to it.
 
+To test a library on its own, `X16Test.TemplateFiles` takes the files as text, by name, and runs `main.bmasm`. The files can import each other, and nothing has to be on disk:
+
+```csharp
+using var run = await X16Test.TemplateFiles(new Dictionary<string, string>
+{
+    ["main.bmasm"] = main,
+    ["lib.bmasm"] = library
+}).Run();
+```
+
 ## Quick reference
 
 | Starting | |
 | --- | --- |
 | `X16Test.Code(code)` | Assemble and run code on a blank machine. |
 | `X16Test.Template(code)` | The same, through the template engine. |
+| `X16Test.TemplateFiles(files, main)` | The same, from several files that import each other. |
 | `X16Test.Boot(setup)` | Start from the ROM booted, with optional setup code. |
 | `X16Test.From(state)` | Start from a state saved by an earlier run. |
 | `X16Test.FromSnapshot(file)` | Start from a `.x16snap`. |
@@ -171,9 +217,12 @@ An `import` is found from the folder the test runs in, usually `bin\Debug\net10.
 | `.Booted()`, `.Booted(setup)` | Boot first. |
 | `.WithCode(code)`, `.WithCode(code, template: true)` | The code to run, when starting from a state or snapshot. |
 | `.WithRom(file)` | The ROM to use. |
+| `.Setup(e => ...)` | Set registers, memory or options before the code runs. |
+| `.Wifi(modem)` | Fit the WiFi card, with a stand-in for the modem. |
 | `.Load(...)`, `.LoadPrg(...)`, `.SdCardFile(...)`, `.SdCardFolder(...)` | Data and files. |
 | `.Expect(EmulatorResult.BrkHit)` | Stop some other way than a `stp`. |
 | `.Run()` | Run to the first `stp`. |
+| `.Run(emulator)` | The same, in an emulator you already have. |
 
 | After | |
 | --- | --- |
@@ -181,6 +230,5 @@ An `import` is found from the folder the test runs in, usually `bin\Debug\net10.
 | `run.Address(name)`, `run.Byte(name)`, `run.Word(name)`, `run.Evaluate(expression)` | Names. |
 | `run.Compare()` | What changed since the run started. |
 | `run.SaveState()`, `run.SaveToFile(file)` | Keep the machine. |
+| `run.Template` | What the template engine made, for a template. |
 | `run.Emulator` | The machine itself. |
-
-The older `X16TestHelper.Emulate` methods, which BitMagic's own tests use, are still there and work as before.

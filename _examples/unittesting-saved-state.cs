@@ -3,7 +3,7 @@ private static X16TestState _initialised = null!;
 [ClassInitialize]
 public static async Task Setup(TestContext _)
 {
-    var setup = await X16Test.Template("""
+    using var setup = await X16Test.Template("""
         import Scheduler="..\..\..\..\src\scheduler.bmasm";
         .machine CommanderX16R40
         .org $810
@@ -20,7 +20,7 @@ public static async Task Setup(TestContext _)
 [TestMethod]
 public async Task EnableProcess()
 {
-    var run = await X16Test.From(_initialised).Run();   // on from the first stp to the second
+    using var run = await X16Test.From(_initialised).Run();   // on from the first stp to the second
 
     run.Compare()
         .Is("scheduler:active", 1)
