@@ -1,0 +1,19 @@
+.const POINTER = $22
+
+    lda #<message
+    sta POINTER
+    lda #>message
+    sta POINTER + 1
+
+    ldy #0
+.next:
+    lda (POINTER), y ; the byte at message + y
+    beq done
+    jsr CHROUT
+    iny
+    bne next
+.done:
+    rts
+
+.message:
+    .byte $48, $45, $4c, $4c, $4f, $00

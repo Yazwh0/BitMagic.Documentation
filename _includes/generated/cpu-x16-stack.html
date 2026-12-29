@@ -1,0 +1,10 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    stz</span><span style="color:#FF79C6"> $01</span><span style="color:#8F8F8F;font-style:italic">         ; from native mode with an 8 bit A. This needs ROM bank 0</span></span>
+<span class="line"><span style="color:#B5E853">    rep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$30</span></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$9eff</span><span style="color:#8F8F8F;font-style:italic">      ; the new stack goes down from here</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">1</span><span style="color:#8F8F8F;font-style:italic">          ; stack_push</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#FF79C6"> $fea8</span><span style="color:#8F8F8F;font-style:italic">       ; extapi16</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8F8F8F;font-style:italic">    ; a bigger stack, and interrupts still work</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">2</span><span style="color:#8F8F8F;font-style:italic">          ; stack_pop</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#FF79C6"> $fea8</span><span style="color:#8F8F8F;font-style:italic">       ; back to the one in page 1</span></span></code></pre>

@@ -1,0 +1,14 @@
+.proc swap_halves a16 i16
+    phd             ; keep the caller's direct page
+    pha             ; two bytes of room, with A in them
+    tsc
+    tcd             ; the direct page is the stack, and the last byte pushed is at 1
+
+    lda.b 1
+    xba
+    sta.b 1
+
+    pla             ; the result, and the room is gone
+    pld
+    rts
+.endproc

@@ -1,0 +1,21 @@
+.proc install
+    sei             ; no interrupts while it's half changed
+    lda $0314
+    sta old_handler
+    lda $0315
+    sta old_handler + 1
+    lda #<handler
+    sta $0314
+    lda #>handler
+    sta $0315
+    cli
+    rts
+.endproc
+
+.proc handler
+    inc frame_count
+    jmp (old_handler) ; the kernal's, which puts A, X and Y back and does the rti
+.endproc
+
+    .var ushort old_handler
+    .var byte frame_count

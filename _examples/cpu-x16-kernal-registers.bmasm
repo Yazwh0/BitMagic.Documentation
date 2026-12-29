@@ -1,0 +1,4 @@
+    lda #my_variables
+    tcd
+    lda.b KERNAL:r0 ; wrong: it's at D + $02
+    lda.w KERNAL:r0 ; right: it's always at $0002

@@ -22,7 +22,8 @@ developer who wants to use them. Keep that.
 - **Assume 6502 / X16 literacy.** The reader knows what the accumulator, zero page and
   an IRQ are. Don't re-teach the machine. Link to the
   [X16Community docs](https://github.com/X16Community/x16-docs) for hardware behaviour
-  and spend the words on BitMagic.
+  and spend the words on BitMagic. The exception is the CPU pages (`Cpu/`), which are
+  there to teach it. Link to them rather than explaining a CPU feature again.
 - **A short aside is welcome** where it helps, in parentheses or after a comma. "Yes,
   that is an empty json file!" is on-brand. A paragraph of backstory is only worth it
   when it motivates a feature (see the ca65 origin story in *Made With BitMagic*).

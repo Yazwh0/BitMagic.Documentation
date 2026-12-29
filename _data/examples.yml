@@ -18,6 +18,18 @@
   description: "Four balls bouncing round the text screen, kept in an array of structs and walked with a struct pointer."
   source: https://github.com/Yazwh0/BitMagic.Examples/tree/main/Structs
 
+- title: "Native 65816"
+  url: /examples/native-65816
+  group: "BitMagic assembly"
+  description: "Six balls bouncing round the screen in the 65816's native mode, with 16 bit maths and the direct page moved to each ball in turn."
+  source: https://github.com/Yazwh0/BitMagic.Examples/tree/main/Native65816
+
+- title: "65816 Check"
+  url: /examples/native-65816-check
+  group: "BitMagic assembly"
+  description: "Checks the 65816 in a real X16 against the one in the emulator, and shows what's different."
+  source: https://github.com/Yazwh0/BitMagic.Examples/tree/main/Native65816Check
+
 - title: "Data Generation"
   url: /examples/data-generation
   group: "BitMagic assembly"

@@ -1,0 +1,5 @@
+    rep #$30
+    lda #256 - 1    ; how many bytes, less one
+    ldx #tiles      ; from
+    ldy #buffer     ; to
+    mvn #0, #0      ; from bank 0 to bank 0

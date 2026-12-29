@@ -1,0 +1,12 @@
+.struct Player
+    .padvar ushort x
+    .padvar ushort score
+    .padvar byte   lives
+.endstruct
+
+    lda #player_1
+    tcd
+    jsr update      ; this one for both, without a pointer or an index
+    lda #player_2
+    tcd
+    jsr update

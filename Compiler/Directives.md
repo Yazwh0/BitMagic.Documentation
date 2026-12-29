@@ -50,6 +50,34 @@ Array and pointer combine, with the bracket first: `byte[16] ptr` is an array of
 
 A [struct](#structs) is a type too, and takes arrays and pointers the same way: `Sprite`, `Sprite[8]`, `Sprite ptr`.
 
+## Machine and CPU
+
+The machine and CPU normally come from the [project file](/debugger/projectfile#machine-and-cpu), and a file doesn't need to say. These are for a `.bmasm` file you build or run on its own.
+
+{% include generated/directives-cpu.html %}
+
+### .machine
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `name` | string | `CommanderX16`, one version of it such as `CommanderX16R48`, or `NoMachine` for no names but your own. |
+
+The machine the code is for, whose names it can use, such as `VERA` and `CHROUT`. It's `CommanderX16` if there's no `.machine` or `.cpu`.
+
+### .cpu
+
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `name` | string | `WDC65c02` or `WDC65c816`. |
+
+The CPU the code is for. If it isn't given it's the machine's own, a 65c02 on the X16. With a `.cpu` and no `.machine` you don't get the X16's names, so give both.
+
+In a project, a file that has one of these has to agree with `project.json`, or it's an error.
+
+### .a8, .a16, .i8, .i16
+
+No parameters. For a 65816, say what size `A` (`.a8`, `.a16`) or `X` and `Y` (`.i8`, `.i16`) are from here on, where the compiler can't work it out. They don't change the CPU. See [Use 16 bit registers](/compiler/65816#use-16-bit-registers).
+
 ## Segments
 
 See [Segment](/compiler/segment) for the full picture.
@@ -99,6 +127,7 @@ No parameters. Returns to the enclosing procedure's scope.
 | --------- | ---- | -------- | ----------- |
 | `visibility` | keyword | true | `public` or `private`, straight after the directive. Defaults to the scope's default, normally `public`. See [Public and private](/compiler/scope#public-and-private). |
 | `name` | string | true | Procedure name. If omitted, an anonymous name is generated. A private procedure needs a name. |
+| `a8`, `a16`, `i8`, `i16`, `any`, `returns` | keywords | true | For a 65816, after the name: the register sizes it's called with and returns with. See [Say what a procedure needs](/compiler/65816#say-what-a-procedure-needs). |
 
 A named block with its own scope and an entry-point constant of the same name, so `jmp myproc` works. Procedures **can** be nested: a `.proc` inside a `.proc` becomes a child of it.
 

@@ -1,0 +1,15 @@
+<pre class="shiki"><code><span class="line"><span style="color:#8F8F8F;font-style:italic">; Prints the character in A, from 16 bit code with the direct page anywhere.</span></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> print_char</span><span style="color:#B5E853"> a16 i16</span></span>
+<span class="line"><span style="color:#B5E853">    phx</span></span>
+<span class="line"><span style="color:#B5E853">    phy</span></span>
+<span class="line"><span style="color:#B5E853">    phd</span></span>
+<span class="line"><span style="color:#B5E853">    pea</span><span style="color:#FF79C6"> $0000</span></span>
+<span class="line"><span style="color:#B5E853">    pld</span><span style="color:#8F8F8F;font-style:italic">             ; the direct page back to $0000</span></span>
+<span class="line"><span style="color:#B5E853">    sep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$30</span><span style="color:#8F8F8F;font-style:italic">        ; 8 bit registers</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> CHROUT</span></span>
+<span class="line"><span style="color:#B5E853">    rep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$30</span></span>
+<span class="line"><span style="color:#B5E853">    pld</span></span>
+<span class="line"><span style="color:#B5E853">    ply</span></span>
+<span class="line"><span style="color:#B5E853">    plx</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span></code></pre>

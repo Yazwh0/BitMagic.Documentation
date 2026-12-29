@@ -1,0 +1,19 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.const</span><span style="color:#EAEAEA"> POINTER </span><span style="color:#B5E853">=</span><span style="color:#FF79C6"> $22</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">message</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> POINTER</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">message</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> POINTER </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    ldy</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#EAEAEA">.next:</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> (</span><span style="color:#EAEAEA">POINTER</span><span style="color:#B5E853">)</span><span style="color:#EAEAEA">, y </span><span style="color:#8F8F8F;font-style:italic">; the byte at message + y</span></span>
+<span class="line"><span style="color:#B5E853">    beq</span><span style="color:#EAEAEA"> done</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> CHROUT</span></span>
+<span class="line"><span style="color:#B5E853">    iny</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> next</span></span>
+<span class="line"><span style="color:#EAEAEA">.done:</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.message:</span></span>
+<span class="line"><span style="color:#B5E853">    .byte</span><span style="color:#FF79C6"> $48</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">$45</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">$4c</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">$4c</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">$4f</span><span style="color:#EAEAEA">, </span><span style="color:#FF79C6">$00</span></span></code></pre>

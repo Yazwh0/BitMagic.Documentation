@@ -1,0 +1,24 @@
+; Points DATA0 at the address in A, and DATA1 at the byte after it. Both go up in twos.
+.proc set_vram a16 i16
+    tax
+    sep #$20
+    stz CTRL
+    stx ADDRx_L     ; and ADDRx_M, as X is 16 bit
+    lda #$20
+    sta ADDRx_H
+
+    lda #1          ; the same for DATA1
+    sta CTRL
+    inx
+    stx ADDRx_L
+    lda #$20
+    sta ADDRx_H
+    stz CTRL
+    rep #$20
+    rts
+.endproc
+
+    lda #$1000
+    jsr set_vram
+    lda #$3412
+    sta DATA0       ; $12 to $01000, by DATA0, and $34 to $01001, by DATA1

@@ -1,0 +1,5 @@
+    clc
+    xce             ; to native mode. The carry is now what E was: 1 for emulation
+
+    sec
+    xce             ; and back to emulation mode

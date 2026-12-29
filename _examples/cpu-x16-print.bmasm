@@ -1,0 +1,15 @@
+; Prints the character in A, from 16 bit code with the direct page anywhere.
+.proc print_char a16 i16
+    phx
+    phy
+    phd
+    pea $0000
+    pld             ; the direct page back to $0000
+    sep #$30        ; 8 bit registers
+    jsr CHROUT
+    rep #$30
+    pld
+    ply
+    plx
+    rts
+.endproc

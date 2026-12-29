@@ -1,0 +1,24 @@
+<pre class="shiki"><code><span class="line"><span style="color:#8F8F8F;font-style:italic">; Points DATA0 at the address in A, and DATA1 at the byte after it. Both go up in twos.</span></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> set_vram</span><span style="color:#B5E853"> a16 i16</span></span>
+<span class="line"><span style="color:#B5E853">    tax</span></span>
+<span class="line"><span style="color:#B5E853">    sep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$20</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    stx</span><span style="color:#EAEAEA"> ADDRx_L     </span><span style="color:#8F8F8F;font-style:italic">; and ADDRx_M, as X is 16 bit</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$20</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_H</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">1</span><span style="color:#8F8F8F;font-style:italic">          ; the same for DATA1</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    inx</span></span>
+<span class="line"><span style="color:#B5E853">    stx</span><span style="color:#EAEAEA"> ADDRx_L</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$20</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> ADDRx_H</span></span>
+<span class="line"><span style="color:#B5E853">    stz</span><span style="color:#EAEAEA"> CTRL</span></span>
+<span class="line"><span style="color:#B5E853">    rep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$20</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$1000</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> set_vram</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$3412</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> DATA0       </span><span style="color:#8F8F8F;font-style:italic">; $12 to $01000, by DATA0, and $34 to $01001, by DATA1</span></span></code></pre>

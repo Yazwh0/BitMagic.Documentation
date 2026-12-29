@@ -26,7 +26,7 @@ Continue, step over, step into and step out all work against your `.bmasm` sourc
 - **Conditional**, **hit-count** and **logpoints**: see [Watches and Breakpoints](/debugger/watchesandbreakpoints).
 - **Function breakpoints**: not a named procedure, but a call typed into VSCode's function breakpoint box. `vram(0x1b000)` breaks on any read or write to that VRAM address; add a second address for a range, and `"R"`, `"W"` or `"RW"` to limit the direction, for example `vram(0x1b000, 0x1b200, "W")`. `vsync()` breaks on the next frame, and `vsync(100)` on a specific frame number. `beam(320, 100)` breaks every frame when the beam reaches that point, and `line(240)` is the same as `beam(0, 240)`. Beam coordinates are in the full 800x525 scan, not the scaled display mode: the visible area is x 0-639 and y 0-479, the rest is blanking. The stop lands on the first instruction at or after that point, and up to 32 distinct beam positions can be set.
 - **Instruction breakpoints**: set in the disassembly view.
-- **Exception breakpoints**: four checkboxes in the Breakpoints panel stop the debugger when your program does something wrong: an [`.exception`](/compiler/directives#exception) in your code, a kernal file call that returns an error, a misused SD card, or a `BRK`. See [Exceptions](/debugger/exceptions).
+- **Exception breakpoints**: checkboxes in the Breakpoints panel stop the debugger when your program does something wrong: an [`.exception`](/compiler/directives#exception) in your code, a kernal file call that returns an error, a misused SD card, 65816 registers that are the wrong size, or a `BRK`. See [Exceptions](/debugger/exceptions).
 - **Startup breakpoints**: the `breakpoints` array in the [project file](/debugger/projectfile#properties) is a list of addresses to break on as soon as the machine starts.
 
 ## Frame Control
@@ -45,6 +45,7 @@ While you're editing, the hover comes from the last build that worked, which Bit
 
 - **A name** shows its full path, its type (constant, label, procedure, `byte`, `ushort` and so on), whether it's private, and its value. Names are looked up from the line you're on, so `loop` inside a procedure finds that procedure's `loop`. Private names in other scopes still show, as in the debugger.
 - **An operand** shows the value the build used and the addressing mode, then each name in it with its value, and the expression with the values put in.
+- **An opcode** shows what it does and which flags it changes, then the addressing mode and bytes on this line. For a 65816 it also says what size the registers are here.
 - **A directive** such as `.const` or `.byte` shows what its expression works out to, the same way.
 - **Template code** (`@(...)`) shows the line it compiled to, and that line's value.
 - **A KERNAL routine** also shows its documentation.
@@ -57,6 +58,7 @@ While a session is paused, the hover is the value now, and expanding it shows ho
 
 - **A variable** shows its current value, read as its type.
 - **An indexed or indirect operand** shows the value it loads now. Expanding it shows the register, the pointer for `(ptr),y` and `(ptr,x)`, and the address it ends up at.
+- **A zero page operand that's a plain number**, such as a constant, shows the value at that address. On a 65816 the direct page is added to it, so with `D` at an element of an array of structs, `lda Ball:x` shows that ball's `x`. Expanding it shows the direct page, and the address with the variable it's in, eg `$095B (balls[0]:dx)`.
 - **An address from `$a000` up** is read from the current RAM or ROM bank, and says which.
 - **IO registers (`$9f00` to `$9fff`)** aren't read, as reading some of them changes the machine (`VERA_DATA0` moves VERA's address on). The hover shows the address and says so.
 

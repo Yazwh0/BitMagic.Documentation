@@ -1,0 +1,21 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> add_score</span><span style="color:#B5E853"> a16 i16</span><span style="color:#8F8F8F;font-style:italic">             ; called with 16 bit registers</span></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#EAEAEA"> score</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> score</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> get_tile</span><span style="color:#B5E853"> a16 returns a8</span><span style="color:#8F8F8F;font-style:italic">       ; called with A at 16 bit, and comes back with it at 8 bit</span></span>
+<span class="line"><span style="color:#B5E853">    tax</span></span>
+<span class="line"><span style="color:#B5E853">    sep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$20</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> tiles, x</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> save_state</span><span style="color:#B5E853"> any</span><span style="color:#8F8F8F;font-style:italic">                ; can be called with any</span></span>
+<span class="line"><span style="color:#B5E853">    php</span></span>
+<span class="line"><span style="color:#B5E853">    rep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$30</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> saved</span></span>
+<span class="line"><span style="color:#B5E853">    plp</span><span style="color:#8F8F8F;font-style:italic">                             ; puts them back as they were</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span></code></pre>

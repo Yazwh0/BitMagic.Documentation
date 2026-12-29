@@ -50,7 +50,7 @@ If you downloaded a build, `check-prerequisites.sh` in its folder checks all of 
 
 ## Emulator state
 
-The emulator is under active development. The CPU, VERA (including PSG, PCM and FX), the YM2151, the VIA, the SMC, the RTC, the SD card and the [WiFi card](/emulator/wificard) (the serial modem, via ZiModem) are all emulated. It aims to match the official X16 emulator; it is close but not exact. Open gaps and differences are tracked on the [issue tracker](https://github.com/Yazwh0/BitMagic/issues).
+The emulator is under active development. The CPU (a 65c02, or a [65816](/compiler/65816)), VERA (including PSG, PCM and FX), the YM2151, the VIA, the SMC, the RTC, the SD card and the [WiFi card](/emulator/wificard) (the serial modem, via ZiModem) are all emulated. It aims to match the official X16 emulator; it is close but not exact. Open gaps and differences are tracked on the [issue tracker](https://github.com/Yazwh0/BitMagic/issues).
 
 A write to VERA changes the screen on the same dot as on the hardware: the 65C02 writes on an instruction's last cycle, and VERA shows it a clock or two after that (two for the palette). This is checked against VERA's own Verilog with [VERA Testing](/veratest/), so mid-line raster effects line up to the dot. The layers, the sprites and the CPU share VRAM a clock at a time as they do on VERA, so a layer that runs out of time, and how many sprites fit on a line, match the hardware too.
 
@@ -81,6 +81,7 @@ Hot keys are off by default, so every key combination reaches the X16. With `--h
 | `--fetch-rom` | Download the latest [ROM](/emulator/rom) into your BitMagic folder, then exit. |
 | `-c`<br>`--code` | Code file to compile. The result is loaded at `0x801` and run from `0x810`. |
 | `-w`<br>`--write` | Write the result of the compilation. Requires `--code`. |
+| `--cpu` | The CPU: `65c02` (the default) or `65c816`. |
 | `--warp` | Run as fast as possible. |
 | `--scale` | Window scale, e.g. `2` for double size. Default `1`. |
 | `--mute` | Don't play audio. Only the output is silenced, emulation is unaffected. |

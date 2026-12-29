@@ -1,0 +1,34 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.struct</span><span style="color:#B5E853"> Ball</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> x</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> y</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> short</span><span style="color:#EAEAEA">  dx</span></span>
+<span class="line"><span style="color:#B5E853">    .padvar</span><span style="color:#B5E853"> short</span><span style="color:#EAEAEA">  dy</span></span>
+<span class="line"><span style="color:#B5E853">.endstruct</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> move_all</span><span style="color:#B5E853"> a16 i16</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#EAEAEA">balls</span></span>
+<span class="line"><span style="color:#EAEAEA">.next:</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span><span style="color:#8F8F8F;font-style:italic">             ; the direct page starts at this ball</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> Ball:x      </span><span style="color:#8F8F8F;font-style:italic">; its x, at D + 0</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#EAEAEA"> Ball:dx     </span><span style="color:#8F8F8F;font-style:italic">; its dx, at D + 4</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> Ball:x</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> Ball:y</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#EAEAEA"> Ball:dy</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> Ball:y</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    tdc</span><span style="color:#8F8F8F;font-style:italic">             ; on to the next ball</span></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#B5E853"> #</span><span style="color:#EAEAEA">Ball:structsize</span></span>
+<span class="line"><span style="color:#B5E853">    cmp</span><span style="color:#B5E853"> #</span><span style="color:#EAEAEA">balls </span><span style="color:#B5E853">+</span><span style="color:#EAEAEA"> Ball:structsize </span><span style="color:#B5E853">*</span><span style="color:#FF79C6"> 6</span></span>
+<span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> next</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span><span style="color:#8F8F8F;font-style:italic">          ; and back where it was</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    .var</span><span style="color:#B5E853"> Ball</span><span style="color:#EAEAEA">[</span><span style="color:#FF79C6">6</span><span style="color:#EAEAEA">] balls</span></span></code></pre>

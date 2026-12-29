@@ -1,0 +1,12 @@
+.proc clear_tiles a8 i16
+    pea $9f00
+    pld             ; the direct page is over IO
+    ldx #$2000
+.next:
+    stz.b <DATA0    ; 3 clocks, not 4
+    dex
+    bne next
+    pea $0000
+    pld
+    rts
+.endproc

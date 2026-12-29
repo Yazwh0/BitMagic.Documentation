@@ -67,6 +67,7 @@ To add one, either use **Run > Add Configuration** and choose the BitMagic entry
 
 - **`type`** is always `bmasm`. It is what hands the session to the BitMagic debugger.
 - **`program`** is the [project file](/debugger/projectfile), normally `project.json` at the workspace root. It can instead point straight at a `.bmasm` file, which then becomes the only source. An empty `project.json` (`{}`) is valid and boots to the BASIC prompt.
+- **`cpu`** is optional, and runs the project on `WDC65c02` or `WDC65c816` whichever its [project file](/debugger/projectfile#machine-and-cpu) says. The code is built for it too, other than files with a `cpu` of their own.
 - **`debugArgs`** passes extra arguments through to X16D.
 - **`stopOnEntry`** pauses the session at its very first instruction instead of running straight through. Off by default.
 - **`cwd`** is the working directory for the session.

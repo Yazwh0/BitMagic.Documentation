@@ -20,15 +20,16 @@ VSCode gets the list from the debugger when a session starts, and shows the last
 | Code Exception | yes | your code reaches an [`.exception`](/compiler/directives#exception) |
 | File IO Exception | yes | a kernal file call returns an error |
 | SD Card Misuse | yes | your program sends the SD card a command while it's reading a block |
+| CPU Settings | yes | on a 65816, the registers aren't the size the code was compiled for, or the kernal needs |
 | BRK Hit | no | a `BRK` instruction runs |
 
 ## What you see
 
-The debugger stops with VSCode's exception box over the line, titled with the exception's short name (`EXP`, `FIO`, `SPI` or `BRK`) and showing the message, and writes the message to the Debug Console too. The call stack, variables and memory are as they were at that moment, so you can look around before you carry on. Continue goes on from there, as the X16 would.
+The debugger stops with VSCode's exception box over the line, titled with the exception's short name (`EXP`, `FIO`, `SPI`, `CPU` or `BRK`) and showing the message, and writes the message to the Debug Console too. The call stack, variables and memory are as they were at that moment, so you can look around before you carry on. Continue goes on from there, as the X16 would.
 
-Here a `LOAD` of a file that isn't on the SD card has stopped on the line after the call. The four exceptions are at the bottom of the Breakpoints panel, on the left:
+Here a `LOAD` of a file that isn't on the SD card has stopped on the line after the call. The exceptions are at the bottom of the Breakpoints panel, on the left:
 
-![A File IO Exception: the exception box over the line after the LOAD, the message on the call stack and in the Debug Console, and the four exception checkboxes in the Breakpoints panel](/Images/Exception-Stop.png)
+![A File IO Exception: the exception box over the line after the LOAD, the message on the call stack and in the Debug Console, and the exception checkboxes in the Breakpoints panel](/Images/Exception-Stop.png)
 
 ## Code Exception
 
@@ -64,6 +65,22 @@ CMD17 was sent to the SD card while it was reading a block. The card rejects it 
 
 The kernal always reads whole blocks, so this only comes up for code that talks to the card directly.
 
+## CPU Settings
+
+This is for a 65816, where `lda #1` is two bytes or three depending on whether `A` is 8 or 16 bit. If the CPU isn't set as the compiler expected, it reads the wrong number of bytes and everything after goes astray. This stops before that happens, on the line that would have gone wrong:
+
+```text
+This is compiled for A as 16 bit, but it's 8 bit. 'rep #$20' sets it.
+```
+
+It stops at a call to a kernal routine too, if the kernal wouldn't cope. It needs 8 bit registers, the direct page at `$0000` and the stack in page 1:
+
+```text
+The kernal routine at $FFD2 needs A as 8 bit, and it's 16 bit ('sep #$20' sets it).
+```
+
+The compiler warns about most of these as you build: see [Say what a procedure needs](/compiler/65816#say-what-a-procedure-needs).
+
 ## BRK Hit
 
 This stops when a `BRK` runs. On the X16 a `BRK` goes to the monitor, which some programs use on purpose, so it's off by default. Turn it on to catch a jump into data or a stray `$00` byte, which usually ends in a `BRK`. Continue goes on to the monitor, as it would on the machine.
@@ -78,4 +95,4 @@ When you debug [BASIC](/basic/debugging), [C](/oscar64/debugging) or [Prog8](/pr
 
 ## From an agent
 
-An AI agent can do the same through the [MCP server](/mcpagent): `set_exception_breakpoints` turns them on and off by their short names, `EXP`, `FIO`, `SPI` and `BRK`, and `get_exception_info` says which one stopped the program and why. In Copilot, [`#x16ExceptionInfo`](/mcpagent/copilottools) does the same.
+An AI agent can do the same through the [MCP server](/mcpagent): `set_exception_breakpoints` turns them on and off by their short names, `EXP`, `FIO`, `SPI`, `CPU` and `BRK`, and `get_exception_info` says which one stopped the program and why. In Copilot, [`#x16ExceptionInfo`](/mcpagent/copilottools) does the same.

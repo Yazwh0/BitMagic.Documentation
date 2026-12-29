@@ -1,0 +1,7 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    xce</span><span style="color:#8F8F8F;font-style:italic">             ; native mode, the registers are still 8 bit</span></span>
+<span class="line"><span style="color:#B5E853">    rep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$30</span><span style="color:#8F8F8F;font-style:italic">        ; A, X and Y are 16 bit</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$1234</span></span>
+<span class="line"><span style="color:#B5E853">    sep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$20</span><span style="color:#8F8F8F;font-style:italic">        ; A is 8 bit, X and Y are still 16 bit</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$12</span></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$1234</span></span></code></pre>

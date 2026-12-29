@@ -14,7 +14,7 @@ Every BitMagic build runs this stage first. The debugger passes your source thro
 
 Each line of a `.bmasm` file is emitted as **assembly** if it is:
 
-- a 6502 or 65c02 opcode, optionally with operands, such as `lda #$00` or `bra loop`;
+- an opcode [the CPU](/debugger/projectfile#machine-and-cpu) has, optionally with operands, such as `lda #$00` or `bra loop`;
 - a line starting with `.` or `;`, meaning a [directive](/compiler/directives), [label](/compiler/labels) or comment.
 
 **Any other line is C#.** So `for (var i = 0; i < 8; i++)`, `{`, `}` and `var x = …` are just run.
