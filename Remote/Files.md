@@ -42,7 +42,7 @@ Transfers are binary, so files arrive exactly as they are. Names are kept as you
 
 The WiFi card talks to the X16 at 115200 baud, about 11.5KB a second. Files are streamed, with the card's own flow control pacing the data, so in the emulator they get close to that: around 8KB a second writing and 10KB a second reading, so a 100KB file takes about 12 seconds.
 
-Reading can be much slower on a real X16, as it depends on how quickly the card passes the data on. The one we've tested manages about 300 bytes a second, so a 100KB file takes over five minutes.
+On the real X16 we've tested, copying a file to it runs at about 5KB a second, so 100KB takes about 20 seconds. Reading one back is much slower, at about 300 bytes a second, or over five minutes for 100KB. That's the card's ZiModem firmware, which sends each byte to the PC in a network packet of its own.
 
 Windows Explorer gives up waiting on large files (a few megabytes); a dedicated FTP client is the better choice for those.
 
