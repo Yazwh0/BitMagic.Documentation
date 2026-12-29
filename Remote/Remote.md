@@ -22,7 +22,7 @@ The emulator is the quickest way to work, so use it while you can. Some things c
 
 - **Breakpoints** on source lines, and on addresses in the disassembly view.
 - **Step** into, over and out, **continue** and **pause**. The X16's NMI button stops the program too.
-- **Variables** in the same layout as the [debugger](/debugger/): CPU (registers and flags), Kernal (R0 to R15), Locals and Globals, with your `.var` and `.padvar` data typed and read from the X16. Change numbers while it's stopped.
+- **Variables** in the same layout as the [debugger](/debugger/): CPU (registers and flags, with the [65816's](/remote/howitworks#on-a-65816) if you have one), Kernal (R0 to R15), Locals and Globals, with your `.var` and `.padvar` data typed and read from the X16. Change numbers while it's stopped.
 - **Your hardware's registers**, in an *I/O* view, for the parts of the I/O area you allow. See [Debugging New Hardware](/remote/newhardware).
 - **The call stack**, from the `jsr` return addresses on the X16's stack.
 - **Memory and disassembly views**, read from the X16, and hovers that show a label's address and value.
@@ -70,6 +70,7 @@ The BitMagic emulator has the [WiFi card](/emulator/wificard) too, so you can tr
 - **It needs the BRK vector.** Breakpoints and stepping go through it, so a program that replaces it takes the debugger with it. The IRQ and NMI vectors are only for pausing: replace the IRQ one without chaining on and Pause stops working, replace the NMI one and the NMI button does. [How It Works](/remote/howitworks) lists everything it uses.
 - **It needs 23 bytes of fixed RAM** for its interrupt handler: `$0342` to `$0358` on ROM R47 and later, `$07E9` to `$07FF` on R46 and earlier. Your program mustn't use them, or move the handler with `x16remote.handlerAddress`. See [How It Works](/remote/howitworks).
 - **Breakpoints can't go in ROM**, and stepping treats a `jsr` into ROM as a single step.
+- **Native mode on a 65816 needs ROM R47 or later.** Older ROMs crash on a breakpoint there. See [On a 65816](/remote/howitworks#on-a-65816).
 - **I/O is only read where you say.** The memory view, variables and watches skip `$9f00` to `$9fff`, as reading a register can change it, unless you list a range in `ioAccess`. The WiFi card is always off limits. See [Debugging New Hardware](/remote/newhardware).
 
 It's been tested with ROM R46, as shipped on many X16s, and R49. If something doesn't work on your X16, let me know.

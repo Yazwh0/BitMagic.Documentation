@@ -56,18 +56,35 @@ There are three ways into the debugger, all through the handler:
 | IRQ | The UART has data, which means VSCode wants a pause. Every other IRQ goes straight on to the previous handler. |
 | NMI | The NMI button. |
 
-When it stops, the stub saves the registers, sends them to the PC and waits for commands. It doesn't touch VERA, so the screen and VRAM stay as your program left them; reading VRAM saves and restores VERA's address registers.
+When it stops, the kernal has already saved the registers on the stack. The stub sends them to the PC and waits for commands. It doesn't touch VERA, so the screen and VRAM stay as your program left them; reading VRAM saves and restores VERA's address registers.
 
 The I/O area is left alone too. The PC only asks for addresses in `$9f00` to `$9fff` that are in `ioAccess`, and never the WiFi card's, so nothing reads a register unless you've said it can.
 
 ## How breakpoints and stepping work
 
-The 65c02 has no breakpoint or single step hardware, so the debugger uses `brk`:
+The CPU has no breakpoint or single step hardware, so the debugger uses `brk`:
 
 - **A breakpoint** replaces the first byte of an instruction with `brk` (`$00`), and the stub keeps the original. While stopped, every original byte is back in place, so memory reads, the disassembly and your program only ever see the real code.
-- **A step** decodes the instruction on the PC and puts a temporary `brk` wherever it can go next: both sides of a branch, the target of a `jmp` or `jsr`, or the return address for `rts`.
+- **A step** decodes the instruction on the PC and puts a temporary `brk` wherever it can go next: both sides of a branch, the target of a `jmp` or `jsr`, or the return address for `rts`. It knows both the 65c02's instructions and the 65816's, and uses the ones for the CPU in the X16.
 - **Step over** treats a `jsr` as one step, by putting the `brk` after it. A `jsr` into ROM is always stepped over, as there's nowhere to put a `brk` in ROM.
 - **Continuing from a breakpoint** first steps once without stopping, so the breakpoint doesn't stop it straight away.
+
+## On a 65816
+
+The kernal saves more registers on a 65816 from R47, and saves them somewhere else in native mode. The stub works out which it's been left with, so `brk`, Pause and the NMI button all work in both modes:
+
+| ROM | Emulation mode | Native mode |
+| --- | -------------- | ----------- |
+| R47 and later | Yes, with B, D and the data bank | Yes, with 16 bit registers |
+| R46 and earlier | Yes, without B, D and the data bank | No. These ROMs crash on any interrupt in native mode, and a `brk` is one |
+
+In native mode, there are three things to know:
+
+- **If you move the stack**, ask the kernal to do it, as in [Move the stack safely](/cpu/65816-on-the-x16#move-the-stack-safely). The kernal needs that for any interrupt, and stopping is one. If you just use `tcs`, stopping will crash the X16.
+- **On R47 itself, the NMI button doesn't work in native mode.** Its kernal doesn't save the registers for one. R48 and later do.
+- **If the NMI button lands in the first few instructions of another interrupt**, the program can't carry on afterwards, as the ROM bank it was using is lost. It's rare, and the same happens with any NMI handler.
+
+A program that finishes in native mode is put back into emulation mode, as BASIC and the debugger need it.
 
 ## When the connection drops
 
