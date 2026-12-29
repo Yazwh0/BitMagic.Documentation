@@ -1,0 +1,17 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> handler</span></span>
+<span class="line"><span style="color:#B5E853">    rep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$30</span><span style="color:#8F8F8F;font-style:italic">        ; they could be any size, so save all of each</span></span>
+<span class="line"><span style="color:#B5E853">    pha</span></span>
+<span class="line"><span style="color:#B5E853">    phx</span></span>
+<span class="line"><span style="color:#B5E853">    phy</span></span>
+<span class="line"><span style="color:#B5E853">    phd</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    inc</span><span style="color:#EAEAEA"> frame_count</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    pld</span></span>
+<span class="line"><span style="color:#B5E853">    ply</span></span>
+<span class="line"><span style="color:#B5E853">    plx</span></span>
+<span class="line"><span style="color:#B5E853">    pla</span></span>
+<span class="line"><span style="color:#B5E853">    rti</span><span style="color:#8F8F8F;font-style:italic">             ; puts the sizes back too, as they're in the flags</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span></code></pre>

@@ -1,0 +1,4 @@
+    sec             ; carry set means nothing to borrow
+    lda lives
+    sbc #1
+    sta lives

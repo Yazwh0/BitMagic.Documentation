@@ -1,0 +1,20 @@
+; 65c02, with a pointer to the ball in zero page: 46 clocks
+    clc
+    ldy #Ball:x
+    lda (ball), y
+    ldy #Ball:dx
+    adc (ball), y
+    ldy #Ball:x
+    sta (ball), y
+    ldy #Ball:x + 1
+    lda (ball), y
+    ldy #Ball:dx + 1
+    adc (ball), y
+    ldy #Ball:x + 1
+    sta (ball), y
+
+; 65816, with the direct page at the ball: 17 clocks, or 14 on a page boundary
+    clc
+    lda Ball:x
+    adc Ball:dx
+    sta Ball:x

@@ -7,6 +7,16 @@
 - title: Getting Started
   url: /getting-started
 
+- title: The CPU
+  url: /cpu/
+  children:
+    - title: The 65c02
+      url: /cpu/65c02
+    - title: The 65816
+      url: /cpu/65816
+    - title: The 65816 on the X16
+      url: /cpu/65816-on-the-x16
+
 - title: Compiler
   url: /compiler/
   children:

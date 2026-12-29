@@ -1,0 +1,7 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> state       </span><span style="color:#8F8F8F;font-style:italic">; 0, 1 or 2</span></span>
+<span class="line"><span style="color:#B5E853">    asl</span><span style="color:#8F8F8F;font-style:italic">             ; two bytes an address</span></span>
+<span class="line"><span style="color:#B5E853">    tax</span></span>
+<span class="line"><span style="color:#B5E853">    jmp</span><span style="color:#B5E853"> (</span><span style="color:#EAEAEA">states, x</span><span style="color:#B5E853">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#EAEAEA">.states:</span></span>
+<span class="line"><span style="color:#B5E853">    .word</span><span style="color:#EAEAEA"> title_screen, playing, game_over</span></span></code></pre>

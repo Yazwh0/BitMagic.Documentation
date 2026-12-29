@@ -1,0 +1,14 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> swap_halves</span><span style="color:#B5E853"> a16 i16</span></span>
+<span class="line"><span style="color:#B5E853">    phd</span><span style="color:#8F8F8F;font-style:italic">             ; keep the caller's direct page</span></span>
+<span class="line"><span style="color:#B5E853">    pha</span><span style="color:#8F8F8F;font-style:italic">             ; two bytes of room, with A in them</span></span>
+<span class="line"><span style="color:#B5E853">    tsc</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span><span style="color:#8F8F8F;font-style:italic">             ; the direct page is the stack, and the last byte pushed is at 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda.b</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"><span style="color:#B5E853">    xba</span></span>
+<span class="line"><span style="color:#B5E853">    sta.b</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    pla</span><span style="color:#8F8F8F;font-style:italic">             ; the result, and the room is gone</span></span>
+<span class="line"><span style="color:#B5E853">    pld</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span></code></pre>

@@ -1,0 +1,6 @@
+    rep #$30        ; A, X and Y are 16 bit
+    lda #$1234
+    sep #$20        ; A is 8 bit
+    lda #$56        ; the top half is still there
+    rep #$20
+    sta $3000       ; stores $1256

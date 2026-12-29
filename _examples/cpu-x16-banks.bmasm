@@ -1,0 +1,3 @@
+    rep #$20
+    lda #$0305      ; low byte to $00, high byte to $01
+    sta.w $00       ; RAM bank 5 and ROM bank 3

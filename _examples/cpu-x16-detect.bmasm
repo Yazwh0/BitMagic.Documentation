@@ -1,0 +1,5 @@
+    clc
+    xce             ; a 65c02 does nothing here, and the carry stays clear
+    bcc is_65c02
+    sec
+    xce             ; back to emulation mode, for now

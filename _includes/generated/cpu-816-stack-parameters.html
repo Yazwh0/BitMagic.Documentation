@@ -1,0 +1,12 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    pea</span><span style="color:#FF79C6"> $1234</span></span>
+<span class="line"><span style="color:#B5E853">    pea</span><span style="color:#FF79C6"> $0111</span></span>
+<span class="line"><span style="color:#B5E853">    jsr</span><span style="color:#EAEAEA"> add_words   </span><span style="color:#8F8F8F;font-style:italic">; A is $1345</span></span>
+<span class="line"><span style="color:#B5E853">    plx</span><span style="color:#8F8F8F;font-style:italic">             ; take the parameters off again</span></span>
+<span class="line"><span style="color:#B5E853">    plx</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> add_words</span><span style="color:#B5E853"> a16 i16</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#FF79C6"> 3</span><span style="color:#EAEAEA">, s        </span><span style="color:#8F8F8F;font-style:italic">; $0111. The return address is at 1 and 2</span></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#FF79C6"> 5</span><span style="color:#EAEAEA">, s        </span><span style="color:#8F8F8F;font-style:italic">; $1234</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span></code></pre>

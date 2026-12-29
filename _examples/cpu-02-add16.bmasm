@@ -1,0 +1,7 @@
+    clc
+    lda score       ; the low bytes
+    adc bonus
+    sta score
+    lda score + 1   ; the high bytes, with the carry from the low ones
+    adc bonus + 1
+    sta score + 1

@@ -1,0 +1,5 @@
+    lda lives
+    cmp #3
+    beq equal       ; lives = 3
+    bcc less        ; lives < 3
+    bcs same_or_more ; lives >= 3

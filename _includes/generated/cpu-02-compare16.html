@@ -1,0 +1,5 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> x_position</span></span>
+<span class="line"><span style="color:#B5E853">    cmp</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#FF79C6">640</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> x_position </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"><span style="color:#B5E853">    sbc</span><span style="color:#B5E853"> #></span><span style="color:#FF79C6">640</span><span style="color:#8F8F8F;font-style:italic">       ; carries on from the cmp, and only the flags matter</span></span>
+<span class="line"><span style="color:#B5E853">    bcs</span><span style="color:#EAEAEA"> off_screen  </span><span style="color:#8F8F8F;font-style:italic">; x_position >= 640</span></span></code></pre>

@@ -1,0 +1,2 @@
+    lda tile        ; reads the byte after it as well
+    and #$00ff      ; so take that off

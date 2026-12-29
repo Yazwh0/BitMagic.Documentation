@@ -1,0 +1,10 @@
+    stz $01         ; from native mode with an 8 bit A. This needs ROM bank 0
+    rep #$30
+    ldx #$9eff      ; the new stack goes down from here
+    lda #1          ; stack_push
+    jsr $fea8       ; extapi16
+
+    ; a bigger stack, and interrupts still work
+
+    lda #2          ; stack_pop
+    jsr $fea8       ; back to the one in page 1

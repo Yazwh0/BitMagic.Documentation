@@ -53,6 +53,12 @@ const examples = [
     description: "Six balls bouncing round the screen in the 65816's native mode, with 16 bit maths and the direct page moved to each ball in turn.",
   },
   {
+    folder: "Native65816Check",
+    slug: "native-65816-check",
+    group: "BitMagic assembly",
+    description: "Checks the 65816 in a real X16 against the one in the emulator, and shows what's different.",
+  },
+  {
     folder: "DataGeneration",
     slug: "data-generation",
     group: "BitMagic assembly",

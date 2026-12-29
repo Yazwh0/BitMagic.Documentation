@@ -11,7 +11,7 @@ Follow BitMagic on [Bluesky](https://bsky.app/profile/bitmagic.bsky.social) for 
 
 BitMagic is a development suite for the Commander X16, delivered as a VSCode extension. It brings together three things:
 
-- a **compiler** for 65c02 assembly, with a C# macro system for generating code;
+- a **compiler** for 65c02 and 65816 assembly, with a C# macro system for generating code;
 - a source-level **debugger**, so you step, breakpoint and inspect the X16 like any modern language;
 - an **emulator** for the X16, which the debugger runs and which also ships standalone.
 
@@ -24,6 +24,7 @@ Install it from the [VSCode marketplace](vscode:extension/yazwh0.bitmagic) or [O
 ## Start here
 
 - [Getting Started](/getting-started): install, scaffold a project, run it, set a breakpoint.
+- [The CPU](/cpu/): how the 65c02 and the 65816 work, and what to know about a 65816 in an X16.
 - [The Compiler](/compiler/): assembling `.bmasm` source, segments and scopes.
 - [The Template Engine](/templateengine/): generating code with C#.
 - [The Debugger](/debugger/): debugging the X16 inside VSCode.

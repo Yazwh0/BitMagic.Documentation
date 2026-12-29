@@ -1,0 +1,7 @@
+    lda state       ; 0, 1 or 2
+    asl             ; two bytes an address
+    tax
+    jmp (states, x)
+
+.states:
+    .word title_screen, playing, game_over

@@ -1,0 +1,21 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> install</span></span>
+<span class="line"><span style="color:#B5E853">    sei</span><span style="color:#8F8F8F;font-style:italic">             ; no interrupts while it's half changed</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#FF79C6"> $0314</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> old_handler</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#FF79C6"> $0315</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> old_handler </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #&#x3C;</span><span style="color:#EAEAEA">handler</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $0314</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #></span><span style="color:#EAEAEA">handler</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#FF79C6"> $0315</span></span>
+<span class="line"><span style="color:#B5E853">    cli</span></span>
+<span class="line"><span style="color:#B5E853">    rts</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">.proc</span><span style="color:#EAEAEA"> handler</span></span>
+<span class="line"><span style="color:#B5E853">    inc</span><span style="color:#EAEAEA"> frame_count</span></span>
+<span class="line"><span style="color:#B5E853">    jmp</span><span style="color:#B5E853"> (</span><span style="color:#EAEAEA">old_handler</span><span style="color:#B5E853">)</span><span style="color:#8F8F8F;font-style:italic"> ; the kernal's, which puts A, X and Y back and does the rti</span></span>
+<span class="line"><span style="color:#B5E853">.endproc</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    .var</span><span style="color:#B5E853"> ushort</span><span style="color:#EAEAEA"> old_handler</span></span>
+<span class="line"><span style="color:#B5E853">    .var</span><span style="color:#B5E853"> byte</span><span style="color:#EAEAEA"> frame_count</span></span></code></pre>

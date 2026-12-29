@@ -1,0 +1,17 @@
+.proc handler
+    rep #$30        ; they could be any size, so save all of each
+    pha
+    phx
+    phy
+    phd
+    lda #0
+    tcd
+
+    inc frame_count
+
+    pld
+    ply
+    plx
+    pla
+    rti             ; puts the sizes back too, as they're in the flags
+.endproc

@@ -1,0 +1,4 @@
+    clc
+    lda score       ; both bytes
+    adc bonus
+    sta score

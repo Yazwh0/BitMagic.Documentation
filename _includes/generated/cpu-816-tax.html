@@ -1,0 +1,9 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    sep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$20</span><span style="color:#8F8F8F;font-style:italic">        ; A is 8 bit</span></span>
+<span class="line"><span style="color:#B5E853">    rep</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$10</span><span style="color:#8F8F8F;font-style:italic">        ; X is 16 bit</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> tile</span></span>
+<span class="line"><span style="color:#B5E853">    tax</span><span style="color:#8F8F8F;font-style:italic">             ; X gets all 16 bits of A, and the top half could be anything</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#B5E853">    xba</span><span style="color:#8F8F8F;font-style:italic">             ; so clear it first. xba swaps the two halves</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> tile</span></span>
+<span class="line"><span style="color:#B5E853">    tax</span><span style="color:#8F8F8F;font-style:italic">             ; X is just the tile</span></span></code></pre>

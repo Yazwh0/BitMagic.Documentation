@@ -1,0 +1,4 @@
+<pre class="shiki"><code><span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#EAEAEA">my_variables</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span></span>
+<span class="line"><span style="color:#B5E853">    lda.b</span><span style="color:#EAEAEA"> KERNAL:r0 </span><span style="color:#8F8F8F;font-style:italic">; wrong: it's at D + $02</span></span>
+<span class="line"><span style="color:#B5E853">    lda.w</span><span style="color:#EAEAEA"> KERNAL:r0 </span><span style="color:#8F8F8F;font-style:italic">; right: it's always at $0002</span></span></code></pre>

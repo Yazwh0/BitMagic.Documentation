@@ -1,0 +1,5 @@
+    lda x_position
+    cmp #<640
+    lda x_position + 1
+    sbc #>640       ; carries on from the cmp, and only the flags matter
+    bcs off_screen  ; x_position >= 640

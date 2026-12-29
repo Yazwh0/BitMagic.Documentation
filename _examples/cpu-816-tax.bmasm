@@ -1,0 +1,9 @@
+    sep #$20        ; A is 8 bit
+    rep #$10        ; X is 16 bit
+    lda tile
+    tax             ; X gets all 16 bits of A, and the top half could be anything
+
+    lda #0
+    xba             ; so clear it first. xba swaps the two halves
+    lda tile
+    tax             ; X is just the tile

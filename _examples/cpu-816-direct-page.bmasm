@@ -1,0 +1,34 @@
+.struct Ball
+    .padvar ushort x
+    .padvar ushort y
+    .padvar short  dx
+    .padvar short  dy
+.endstruct
+
+.proc move_all a16 i16
+    lda #balls
+.next:
+    tcd             ; the direct page starts at this ball
+
+    clc
+    lda Ball:x      ; its x, at D + 0
+    adc Ball:dx     ; its dx, at D + 4
+    sta Ball:x
+
+    clc
+    lda Ball:y
+    adc Ball:dy
+    sta Ball:y
+
+    tdc             ; on to the next ball
+    clc
+    adc #Ball:structsize
+    cmp #balls + Ball:structsize * 6
+    bne next
+
+    lda #0          ; and back where it was
+    tcd
+    rts
+.endproc
+
+    .var Ball[6] balls
