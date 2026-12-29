@@ -1,0 +1,19 @@
+; Adds up the even bytes in A, and the odd ones in B. A is 8 bit and X is 16 bit.
+    lda #0
+    xba
+    lda #0
+    ldx #254
+.loop:
+    clc
+    adc source, x
+    xba             ; the other total
+    clc
+    adc source + 1, x
+    xba
+    dex
+    dex
+    bpl loop
+
+    sta total
+    xba
+    sta total + 1
