@@ -1,0 +1,19 @@
+<pre class="shiki"><code><span class="line"><span style="color:#8F8F8F;font-style:italic">; Copies 128 words, adding them up on the way. The total is in D.</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">254</span></span>
+<span class="line"><span style="color:#EAEAEA">.loop:</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#EAEAEA"> source, x</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> dest, x</span></span>
+<span class="line"><span style="color:#B5E853">    tdc</span><span style="color:#8F8F8F;font-style:italic">             ; the total so far</span></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#EAEAEA"> source, x</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span></span>
+<span class="line"><span style="color:#B5E853">    dex</span></span>
+<span class="line"><span style="color:#B5E853">    dex</span></span>
+<span class="line"><span style="color:#B5E853">    bpl</span><span style="color:#EAEAEA"> loop</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    tdc</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> total</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span><span style="color:#8F8F8F;font-style:italic">          ; the direct page back where it was</span></span>
+<span class="line"><span style="color:#B5E853">    tcd</span></span></code></pre>

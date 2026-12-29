@@ -1,0 +1,19 @@
+; Copies 128 words, adding them up on the way. The total is in D.
+    lda #0
+    tcd
+    ldx #254
+.loop:
+    lda source, x
+    sta dest, x
+    tdc             ; the total so far
+    clc
+    adc source, x
+    tcd
+    dex
+    dex
+    bpl loop
+
+    tdc
+    sta total
+    lda #0          ; the direct page back where it was
+    tcd

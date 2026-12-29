@@ -83,17 +83,17 @@ function vera() {
   let s = text(24, 32, "sta DATA0, with a 16 bit A", { anchor: "start", fill: colour.muted, size: 14 });
   s += text(60, 82, "A", { fill: colour.text }) + box(80, 58, cell, h, "$34", { stroke: colour.blue }) + box(80 + cell, 58, cell, h, "$12", { stroke: colour.green });
   s += text(80 + cell / 2, 50, "high", { size: 12, fill: colour.muted }) + text(80 + cell * 1.5, 50, "low", { size: 12, fill: colour.muted });
-  s += box(330, 44, 190, h, "$9F23  DATA0", { stroke: colour.green }) + box(330, 104, 190, h, "$9F24  DATA1", { stroke: colour.blue });
-  s += arrow(224, 70, 324, 63, colour.green) + text(274, 56, "first", { size: 13, fill: colour.green });
-  s += `<path d="M115 98 V123" stroke="${colour.blue}" stroke-width="2" fill="none"/>` + arrow(115, 123, 324, 123, colour.blue) + text(250, 143, "one clock later", { size: 13, fill: colour.blue });
+  s += box(330, 58, 190, h, "$9F23  DATA0", { stroke: colour.green }) + box(330, 114, 190, h, "$9F24  DATA1", { stroke: colour.blue });
+  s += arrow(224, 77, 324, 77, colour.green) + text(274, 68, "first", { size: 13, fill: colour.green });
+  s += `<path d="M115 98 V133" stroke="${colour.blue}" stroke-width="2" fill="none"/>` + arrow(115, 133, 324, 133, colour.blue) + text(220, 153, "one clock later", { size: 13, fill: colour.blue });
   const left = 150, y = 214;
   for (let i = 0; i < 6; i++) {
     const even = i % 2 === 0, now = i < 2;
     s += box(left + i * cell, y, cell, h, i === 0 ? "$12" : i === 1 ? "$34" : "", { stroke: even ? colour.green : colour.blue, dash: now ? "" : "4 3" }) + text(left + (i + 0.5) * cell, y + h + 18, `$0100${i}`, { size: 12, fill: colour.muted });
   }
   s += text(left - 14, y + 24, "VRAM", { anchor: "end" });
-  s += `<path d="M520 63 H550 V178 H${left + cell / 2}" stroke="${colour.green}" stroke-width="2" fill="none"/>` + arrow(left + cell / 2, 178, left + cell / 2, y - 4, colour.green);
-  s += `<path d="M425 142 V194 H${left + cell * 1.5}" stroke="${colour.blue}" stroke-width="2" fill="none"/>` + arrow(left + cell * 1.5, 194, left + cell * 1.5, y - 4, colour.blue);
+  s += `<path d="M520 77 H550 V178 H${left + cell / 2}" stroke="${colour.green}" stroke-width="2" fill="none"/>` + arrow(left + cell / 2, 178, left + cell / 2, y - 4, colour.green);
+  s += `<path d="M425 152 V194 H${left + cell * 1.5}" stroke="${colour.blue}" stroke-width="2" fill="none"/>` + arrow(left + cell * 1.5, 194, left + cell * 1.5, y - 4, colour.blue);
   s += text(left, y + h + 44, "Both ports go up in twos, so the next store carries on from here", { anchor: "start", size: 13, fill: colour.muted });
   return page(640, 312, s);
 }

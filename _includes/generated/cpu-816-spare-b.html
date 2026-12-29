@@ -1,0 +1,19 @@
+<pre class="shiki"><code><span class="line"><span style="color:#8F8F8F;font-style:italic">; Adds up the even bytes in A, and the odd ones in B. A is 8 bit and X is 16 bit.</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#B5E853">    xba</span></span>
+<span class="line"><span style="color:#B5E853">    lda</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">0</span></span>
+<span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">254</span></span>
+<span class="line"><span style="color:#EAEAEA">.loop:</span></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#EAEAEA"> source, x</span></span>
+<span class="line"><span style="color:#B5E853">    xba</span><span style="color:#8F8F8F;font-style:italic">             ; the other total</span></span>
+<span class="line"><span style="color:#B5E853">    clc</span></span>
+<span class="line"><span style="color:#B5E853">    adc</span><span style="color:#EAEAEA"> source </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span><span style="color:#EAEAEA">, x</span></span>
+<span class="line"><span style="color:#B5E853">    xba</span></span>
+<span class="line"><span style="color:#B5E853">    dex</span></span>
+<span class="line"><span style="color:#B5E853">    dex</span></span>
+<span class="line"><span style="color:#B5E853">    bpl</span><span style="color:#EAEAEA"> loop</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> total</span></span>
+<span class="line"><span style="color:#B5E853">    xba</span></span>
+<span class="line"><span style="color:#B5E853">    sta</span><span style="color:#EAEAEA"> total </span><span style="color:#B5E853">+</span><span style="color:#FF79C6"> 1</span></span></code></pre>
