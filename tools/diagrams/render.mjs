@@ -85,7 +85,7 @@ function vera() {
   s += text(80 + cell / 2, 50, "high", { size: 12, fill: colour.muted }) + text(80 + cell * 1.5, 50, "low", { size: 12, fill: colour.muted });
   s += box(330, 58, 190, h, "$9F23  DATA0", { stroke: colour.green }) + box(330, 114, 190, h, "$9F24  DATA1", { stroke: colour.blue });
   s += arrow(224, 77, 324, 77, colour.green) + text(274, 68, "first", { size: 13, fill: colour.green });
-  s += `<path d="M115 98 V133" stroke="${colour.blue}" stroke-width="2" fill="none"/>` + arrow(115, 133, 324, 133, colour.blue) + text(220, 153, "one clock later", { size: 13, fill: colour.blue });
+  s += `<path d="M115 98 V133" stroke="${colour.blue}" stroke-width="2" fill="none"/>` + arrow(115, 133, 324, 133, colour.blue) + text(220, 153, "one CPU cycle later", { size: 13, fill: colour.blue });
   const left = 150, y = 214;
   for (let i = 0; i < 6; i++) {
     const even = i % 2 === 0, now = i < 2;

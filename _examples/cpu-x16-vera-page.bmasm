@@ -3,7 +3,7 @@
     pld             ; the direct page is over IO
     ldx #$2000
 .next:
-    stz.b <DATA0    ; 3 clocks, not 4
+    stz.b <DATA0    ; 3 CPU cycles, not 4
     dex
     bne next
     pea $0000
