@@ -1,2 +1,2 @@
-    lda tile        ; reads the byte after it as well
-    and #$00ff      ; so take that off
+    lda tile        ; tile is the low byte, and the byte after it is the high one
+    and #$00ff      ; clear the high byte, which leaves just tile
