@@ -1,4 +1,4 @@
-; 65c02, with a pointer to the ball in zero page: 46 clocks
+; 65c02, with a pointer to the ball in zero page: 46 CPU cycles
     clc
     ldy #Ball:x
     lda (ball), y
@@ -13,7 +13,7 @@
     ldy #Ball:x + 1
     sta (ball), y
 
-; 65816, with the direct page at the ball: 17 clocks, or 14 on a page boundary
+; 65816, with the direct page at the ball: 17 cycles, or 14 on a page boundary
     clc
     lda Ball:x
     adc Ball:dx

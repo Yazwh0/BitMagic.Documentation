@@ -3,7 +3,7 @@
 <span class="line"><span style="color:#B5E853">    pld</span><span style="color:#8F8F8F;font-style:italic">             ; the direct page is over IO</span></span>
 <span class="line"><span style="color:#B5E853">    ldx</span><span style="color:#B5E853"> #</span><span style="color:#FF79C6">$2000</span></span>
 <span class="line"><span style="color:#EAEAEA">.next:</span></span>
-<span class="line"><span style="color:#B5E853">    stz.b</span><span style="color:#B5E853"> &#x3C;</span><span style="color:#EAEAEA">DATA0    </span><span style="color:#8F8F8F;font-style:italic">; 3 clocks, not 4</span></span>
+<span class="line"><span style="color:#B5E853">    stz.b</span><span style="color:#B5E853"> &#x3C;</span><span style="color:#EAEAEA">DATA0    </span><span style="color:#8F8F8F;font-style:italic">; 3 CPU cycles, not 4</span></span>
 <span class="line"><span style="color:#B5E853">    dex</span></span>
 <span class="line"><span style="color:#B5E853">    bne</span><span style="color:#EAEAEA"> next</span></span>
 <span class="line"><span style="color:#B5E853">    pea</span><span style="color:#FF79C6"> $0000</span></span>

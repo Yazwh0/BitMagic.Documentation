@@ -28,7 +28,7 @@ if (files.length === 0) {
 }
 
 for (const file of files) {
-  const src = await readFile(path.join(examplesDir, file), "utf8");
+  const src = (await readFile(path.join(examplesDir, file), "utf8")).replace(/\r\n/g, "\n");
   const html = highlight(src, file.endsWith(".cs") ? "csharp" : "bmasm");
 
   const outName = file.replace(/\.(bmasm|cs)$/, ".html");

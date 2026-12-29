@@ -157,6 +157,7 @@ an afterthought.
   | zero page (prose), ZP (code/tables) | zeropage |
   | GitHub Pages | GitLab Pages (the site is on **GitHub** Pages) |
   | 65c02 | 6502c02, 65C02 (lowercase c) |
+  | CPU cycles | clocks (which could be the CPU's or VERA's) |
 
 - **BitMagic** is always one word, capital B, capital M.
 
