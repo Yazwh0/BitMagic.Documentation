@@ -31,7 +31,30 @@ The LZ4 decompressor is exported in [BitMagic.X16.Libraries](https://github.com/
 
 ## Getting bmca65
 
-There isn't a download yet, so build it from the repository, which needs the [.NET 10 SDK](https://dotnet.microsoft.com/download):
+`bmca65` runs on x64 Windows and Linux. With the [.NET 10 SDK](https://dotnet.microsoft.com/download) installed, get it as a .NET tool:
+
+```bash
+dotnet tool install -g BitMagic.Ca65Export
+```
+
+This puts `bmca65` on your PATH, so you can run it from any folder. It brings the BitMagic compiler with it, so there's nothing else to install, although `--verify` needs ca65 and ld65.
+
+A .NET tool doesn't auto-update. To pick up a newer version later, run `dotnet tool update -g BitMagic.Ca65Export`.
+
+### Keep a project on one version
+
+If `bmca65` is part of your build, you can install it for just that project, so everyone who builds it has the same version. From the project's folder:
+
+```bash
+dotnet new tool-manifest
+dotnet tool install BitMagic.Ca65Export
+```
+
+Commit the `dotnet-tools.json` that makes. After that `dotnet tool restore` installs the version it lists, and `dotnet bmca65` runs it.
+
+### Build it yourself
+
+You can also build it from the repository:
 
 ```text
 git clone https://github.com/Yazwh0/BitMagic.Ca65Export.git
@@ -39,6 +62,6 @@ cd BitMagic.Ca65Export
 dotnet build src/BitMagic.Ca65Export.Tool -c Release -p:Platform=x64
 ```
 
-`bmca65` is then in `src/BitMagic.Ca65Export.Tool/bin/x64/Release/net10.0`. It uses BitMagic's NuGet packages, so there's nothing else to install. If you have a BitMagic checkout next to it (`../BitMagic`), it builds against that instead, which needs the checkout's emulator core and `zimodem_host.dll` built first (see BitMagic's build steps).
+`bmca65` is then in `src/BitMagic.Ca65Export.Tool/bin/x64/Release/net10.0`. It uses BitMagic's NuGet packages. If you have a BitMagic checkout next to it (`../BitMagic`), it builds against that instead, which needs the checkout's emulator core and `zimodem_host.dll` built first (see BitMagic's build steps).
 
 Next: [writing a harness](/ca65/export/harness), the [command line](/ca65/export/commandline), and [using an exported library](/ca65/using-an-export).
