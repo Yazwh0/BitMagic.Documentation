@@ -26,11 +26,13 @@ In the emulator they all pass.
 
 Each line says `PASS` in green, or `FAIL` in red with what this X16 got and what the emulator gets. The last line is `ALL PASS` if there's nothing to look at. On an X16 with a 65C02 it only says that it needs a 65816.
 
+On a real X16 with a 65816 they pass too, with VERA 48.0.120 and 48.0.121. With VERA 0.3.2 the 16 bit loads and stores to it fail.
+
 ## What it checks
 
-- **CPU**: register sizes, the direct page, the stack, block moves and the new instructions. The kernal's interrupt runs while the registers are 16 bit, and has to put them back.
+- **CPU**: register sizes, the direct page, the stack, block moves and the new instructions. The kernal's interrupt runs while the registers are 16 bit, and has to put them back. That needs an R47 ROM, so it's skipped on older ones.
 - **Clocks**: how many CPU cycles instructions take, timed with one of the VIA's timers. Each number is the cycles for eight of them, in hex.
-- **The bus**: a 65816 has CPU cycles where it isn't using the bus, but it still puts an address on it. These check whether the X16 takes those for real reads. The emulator does, but nobody had checked it on hardware.
+- **The bus**: a 65816 has CPU cycles where it isn't using the bus, but it still puts an address on it. These check that the X16 takes those for real reads, as the emulator does.
 - **VERA**: 16 bit loads and stores, which are two accesses one straight after the other. VERA gets these wrong [before version 48.0.110](/veraimages/fixes#65c816-16-bit-accesses), so failures here can be VERA's and not the CPU's.
 
 [View the source on GitHub](https://github.com/Yazwh0/BitMagic.Examples/tree/main/Native65816Check)
