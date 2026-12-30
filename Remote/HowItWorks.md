@@ -44,7 +44,7 @@ Where the 23 bytes go depends on the ROM, and `DEBUG.PRG` says where when it sta
 | R46 and earlier | `$07E9` to `$07FF`, the top of golden RAM | The screen editor keeps a byte per screen row at `$0334` to `$0371`, and `$0200` to `$03FF` has no other room. |
 | Any, with `x16remote.handlerAddress` set | wherever you say | For a program that needs the RAM it would take. Anywhere in fixed RAM from `$0200` to `$9EFF`. |
 
-`DEBUG.PRG` reads the ROM's version from the KERNAL to choose. On R46 and earlier, a handler at `$0342` would sit in the screen editor's row table: rows would look joined, so a carriage return skips a row, and clearing or scrolling the screen would overwrite the handler.
+`DEBUG.PRG` reads the ROM's version from the KERNAL to choose. On R46 and earlier, a handler at `$0342` would sit in the screen editor's row table: rows would look joined, so a carriage return skips a row, and clearing or scrolling the screen would overwrite the handler. Pre-release builds of R47 count as R46 here, as some of them still have that table.
 
 ## How it stops
 
