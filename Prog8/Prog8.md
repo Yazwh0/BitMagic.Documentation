@@ -75,30 +75,28 @@ It writes these files:
 | File | What it is |
 | ---- | ---------- |
 | `main.p8` | A small program with a struct, an array, a subroutine and a loop, to try breakpoints, stepping and the *Variables* pane on. |
-| `.vscode/launch.json` | A launch configuration that compiles and debugs `main.p8`. |
+| `prog8.bitmagic.json` | The [project file](/prog8/settings#the-project-file): builds and debugs `main.p8`. It opens in a settings page, where you add the SD card's files, compiler arguments and the rest. |
+| `.vscode/launch.json` | A launch configuration that debugs the project. |
 | `.vscode/extensions.json` | Recommends this extension and the [X16 Reference](/reference/), so VSCode offers them when someone opens the project without them. |
 | `.gitignore` | Leaves the `build` folder out of git, as it's all made again on each build. |
 | `cspell.json` and `.vscode/prog8-words.txt` | Prog8's words (`ubyte`, `asmsub`, `kernalsafe`, `textio` and the rest) for [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker), so it doesn't flag them. Add your own words to the list, or let its *Add to dictionary* quick fix do it. |
 
 Files that are already there are left alone, and you're told which. Open `main.p8`, set a breakpoint and press `F5`.
 
-The `launch.json` is the simplest there is:
+The project file is as small as it can be, as settings at their default stay out of it:
 
 ```json
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "prog8",
-            "request": "launch",
-            "name": "Debug main.p8 on the X16",
-            "program": "${workspaceFolder}/main.p8"
+    "debugMode": {
+        "package": "BitMagic.X16Prog8.Debugger",
+        "settings": {
+            "source": "main.p8"
         }
-    ]
+    }
 }
 ```
 
-You don't need one to debug a Prog8 file (`F5` works without), but it's where you add [settings](/prog8/settings) such as extra compiler arguments.
+You don't need one to debug a Prog8 file (`F5` works without), but it's where a project's [settings](/prog8/settings) go, such as extra compiler arguments or files to put on the SD card.
 
 ## Help on subroutines, variables and constants
 
@@ -157,6 +155,6 @@ The banked audio routines (`cx16.audio_init` and the rest) have no entries of th
 ## Find out more
 
 - [Debugging](/prog8/debugging): breakpoints, stepping, the call stack, variables and watches, and what Prog8 does that you'll notice.
-- [Settings](/prog8/settings): the `launch.json` settings, the extension's own, and the tools it uses.
+- [Settings](/prog8/settings): the project file, the `launch.json` settings, the extension's own, and the tools it uses.
 
-The debugger is made and tested with Prog8 12.3.5, which is what the extension downloads. Other versions may work, but the files it reads aren't a fixed format, so a newer Prog8 can change them.
+The debugger is made and tested with Prog8 14.0, which is what the extension downloads. Other versions may work, but the files it reads aren't a fixed format, so a newer Prog8 can change them.
