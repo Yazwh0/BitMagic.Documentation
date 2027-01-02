@@ -7,6 +7,8 @@ image: /Images/Oscar64Icon.png
 ---
 # C with Oscar64
 
+**[Install BitMagic X16 Oscar64](vscode:extension/yazwh0.bitmagic-x16oscar64)** opens the extension straight in VSCode. It's also on the [VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=yazwh0.bitmagic-x16oscar64), and on [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16oscar64) for VSCodium.
+
 You can debug C for the X16 in VSCode at the level of the C source: breakpoints on C lines, stepping a line at a time, the call stack of C functions, and your locals, parameters and globals shown with their real types. The programs are compiled with [Oscar64](https://github.com/drmortalwombat/oscar64) and run on the BitMagic emulator.
 
 It's a separate extension, *BitMagic X16 Oscar64*, built on the [debugger](/debugger/). The debugger reads the debug information Oscar64 writes (its `.dbj` file) and checks it against the compiled code, as there are a few places it gets wrong.
@@ -29,7 +31,7 @@ Compiler errors and warnings show in the *Problems* view.
 
 ## Getting started
 
-1. Install *BitMagic X16 Oscar64* from the VSCode Marketplace, or from Open VSX for VSCodium. It installs the [BitMagic extension](/getting-started) too, if you don't have it already.
+1. Install *BitMagic X16 Oscar64* from the [VSCode Marketplace](vscode:extension/yazwh0.bitmagic-x16oscar64), or from [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16oscar64) for VSCodium. It installs the [BitMagic extension](/getting-started) too, if you don't have it already.
 2. Open a folder with a C file.
 3. Press `F5`.
 
