@@ -6,6 +6,8 @@ description: Debug programs on a real Commander X16 from VSCode over its WiFi ca
 ---
 # Remote Debugging
 
+**[Install BitMagic X16 Remote](vscode:extension/yazwh0.bitmagic-x16remote)** opens the extension straight in VSCode. It's also on the [VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=yazwh0.bitmagic-x16remote), and on [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16remote) for VSCodium.
+
 You can debug a program running on a real X16 from VSCode, the same way you'd debug it in the emulator. Set breakpoints on source lines, step, watch your variables and look at memory, while the code runs on the machine itself. The X16 talks to VSCode over its WiFi card.
 
 It's a separate extension, *BitMagic X16 Remote*. It builds your BitMagic project as normal, sends it to the X16 and runs it there.
@@ -32,7 +34,7 @@ The emulator is the quickest way to work, so use it while you can. Some things c
 
 ## Getting started
 
-1. Install *BitMagic X16 Remote* from the VSCode Marketplace, or from Open VSX for VSCodium. It installs the [BitMagic extension](/getting-started) too.
+1. Install *BitMagic X16 Remote* from the [VSCode Marketplace](vscode:extension/yazwh0.bitmagic-x16remote), or from [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16remote) for VSCodium. It installs the [BitMagic extension](/getting-started) too.
 2. Put the debugger on the X16's SD card with *X16 Remote: Write the Debugger to an SD Card*. See [Setting Up](/remote/setup) for that and the WiFi card.
 3. Open your BitMagic project in VSCode. While a workspace with `.bmasm` files is open, VSCode waits for the X16 in the background, and the status bar says so.
 4. On the X16, `LOAD "DEBUG.PRG"` and `RUN`. It dials VSCode, and the status bar changes to show the X16 has connected.

@@ -6,6 +6,8 @@ description: Debug Commander X16 BASIC in VSCode, with breakpoints, stepping, GO
 ---
 # BASIC
 
+**[Install BitMagic X16 BASIC](vscode:extension/yazwh0.bitmagic-x16basic)** opens the extension straight in VSCode. It's also on the [VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=yazwh0.bitmagic-x16basic), and on [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16basic) for VSCodium.
+
 You can debug X16 BASIC in VSCode, the same way you'd debug any modern language. Set a breakpoint on a line, step a statement at a time, watch the GOSUBs on the call stack and see your variables and arrays change as the program runs.
 
 It's a separate extension, *BitMagic X16 BASIC*, built on the [debugger](/debugger/). The BASIC program runs on the BitMagic emulator in the real X16 ROM, so it behaves exactly as it would on the machine; the debugger follows the interpreter as it goes.
@@ -26,7 +28,7 @@ The editor gets syntax colouring for every X16 keyword, problems shown as you ty
 
 ## Getting started
 
-1. Install *BitMagic X16 BASIC* from the VSCode Marketplace, or from Open VSX for VSCodium. It installs the [BitMagic extension](/getting-started) too, if you don't have it already.
+1. Install *BitMagic X16 BASIC* from the [VSCode Marketplace](vscode:extension/yazwh0.bitmagic-x16basic), or from [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16basic) for VSCodium. It installs the [BitMagic extension](/getting-started) too, if you don't have it already.
 2. Open a `.bas` file written with line numbers.
 3. Press `F5`.
 

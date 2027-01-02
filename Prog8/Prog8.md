@@ -7,6 +7,8 @@ image: /Images/Prog8Icon.png
 ---
 # Prog8
 
+**[Install BitMagic X16 Prog8](vscode:extension/yazwh0.bitmagic-x16prog8)** opens the extension straight in VSCode. It's also on the [VSCode Marketplace](https://marketplace.visualstudio.com/items?itemName=yazwh0.bitmagic-x16prog8), and on [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16prog8) for VSCodium.
+
 You can debug [Prog8](https://github.com/irmen/prog8) programs for the X16 in VSCode at the level of the Prog8 source: breakpoints on Prog8 lines, stepping a line at a time, the call stack of subroutines, and your variables shown with their real types. The programs are compiled with Prog8 and run on the BitMagic emulator.
 
 It's a separate extension, *BitMagic X16 Prog8*, built on the [debugger](/debugger/). Prog8 doesn't write debug information as such, so the debugger puts it together from what the compiler leaves behind: the source lines it writes into the assembly, the assembler's listing and labels, and its dump of the variables.
@@ -30,7 +32,7 @@ Compiler errors and warnings show in the *Problems* view each time you save.
 
 Prog8 needs Java 17 or later and the [64tass](https://sourceforge.net/projects/tass64/) assembler, so install those first if you haven't already. The extension finds them on your `PATH`, or you can tell it where they are in [Settings](/prog8/settings).
 
-1. Install *BitMagic X16 Prog8* from the VSCode Marketplace, or from Open VSX for VSCodium. It installs the [BitMagic extension](/getting-started) too, if you don't have it already.
+1. Install *BitMagic X16 Prog8* from the [VSCode Marketplace](vscode:extension/yazwh0.bitmagic-x16prog8), or from [Open VSX](https://open-vsx.org/extension/yazwh0/bitmagic-x16prog8) for VSCodium. It installs the [BitMagic extension](/getting-started) too, if you don't have it already.
 2. Open a folder with a `.p8` file.
 3. Press `F5`.
 
